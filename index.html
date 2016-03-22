@@ -58,14 +58,50 @@
             <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
         <![endif]-->
 
+        <script>
+          window.fbAsyncInit = function() {
+            FB.init({
+              appId      : '957943190956881',
+              xfbml      : true,
+              version    : 'v2.5'
+            });
+          };
+
+          (function(d, s, id){
+             var js, fjs = d.getElementsByTagName(s)[0];
+             if (d.getElementById(id)) {return;}
+             js = d.createElement(s); js.id = id;
+             js.src = "//connect.facebook.net/en_US/sdk.js";
+             fjs.parentNode.insertBefore(js, fjs);
+           }(document, 'script', 'facebook-jssdk'));
+        </script>
+
         <div id="wrapper">
             <nav class="nav">
-                
+                <div class="social">
+                    <ul class="share">
+                    <li>
+                        <a href="https://www.facebook.com/TMNT" target="_blank">
+                            Facebook
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/TMNTmovie" target="_blank">
+                            Instagram
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.twitter.com/TMNTmovie" target="_blank">
+                            Twitter
+                        </a>
+                    </li>
+                </ul>
+                </div>
             </nav>
             
             <div class="main">
                 <h1>Teenage Mutant Ninja Turtles: Out of the Shadows</h1>
-                <img src="img/social/shareimage.jpg" alt="TMNT2">
+                <iframe width="640" height="480" src="http://www.youtube.com/embed/HeaugHGd1Kw?rel=0" frameborder="0" allowfullscreen></iframe>
             </div>
             
 

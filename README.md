@@ -20,4 +20,3 @@
 * Jquery
 * Modernizer
 * Normalize.css
-
