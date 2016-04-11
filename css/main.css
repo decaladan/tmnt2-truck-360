@@ -52,19 +52,83 @@ textarea {
 }
 
 
+
 /* ==========================================================================
    Author's custom styles
    ========================================================================== */
+html{overflow: hidden;}
 
 body{
     font-family: 'Play', sans-serif;
+    overflow: hidden;
+    margin: 0;
 }
 
+a{
+    text-decoration: none;
+    color:black;
+}
 
+#container{
+    /* position: fixed; */
+    width: 100vw;
+    height: 100vh;
+}
 
+video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: 97%;
+    z-index: -100;
+    -ms-transform: translateX(-50%) translateY(-50%);
+    -moz-transform: translateX(-50%) translateY(-50%);
+    -webkit-transform: translateX(-50%) translateY(-50%);
+    transform: translateX(-50%) translateY(-50%);
+    background-size: cover;
+    background: black;
+}
 
+.hotspot{ 
+    cursor: pointer;
+    position: absolute;
+    z-index: 3;
+    width:30px;
+    height: 30px;
+}
 
+nav{
+    width:100%;
+    height: 4rem;
+    position: absolute;
+    background-color: green;
+}
 
+nav .title{
+    float: left;
+    text-align: center
+}
+
+nav .social li{
+    float:right;
+}
+
+nav li{
+    list-style: none;
+    padding-right: 0.5rem;
+}
+
+footer{
+    width:100%;
+    position: absolute;
+    bottom:0px;
+    height: 66px;
+    /* border: 1px solid red; */
+    background-color: green;
+}
 
 
 /* ==========================================================================

@@ -78,6 +78,10 @@
 
         <div id="wrapper">
             <nav class="nav">
+
+                <div class="title"> 
+                    Teenage Mutant Ninja Turtles: Out of the Shadows
+                </div>
                 <div class="social">
                     <ul class="share">
                     <li>
@@ -99,9 +103,16 @@
                 </div>
             </nav>
             
+            
             <div class="main">
-                <h1>Teenage Mutant Ninja Turtles: Out of the Shadows</h1>
-                <iframe width="640" height="480" src="http://www.youtube.com/embed/HeaugHGd1Kw?rel=0" frameborder="0" allowfullscreen></iframe>
+                <div id="container" class="fullscreen-bg">
+                   <video class="fullscreen-bg__video" id="bgvid" tabindex="0" preload>
+                        <source type="video/webm; codecs=&quot;vp9, vorbis&quot;" src="vid/car.webm"></source>
+                        <source type="video/mp4; codecs=&quot;avc1.42E01E, mp4a.40.2&quot;" src="vid/car.mp4"></source>
+                        <p>Sorry, your browser does not support the &lt;video&gt; element.</p>
+                    </video>
+                    <img id="hotSpot1" class="hotspot" src="img/hotspot/hotspot.png"/>
+                </div>
             </div>
             
 
@@ -109,25 +120,6 @@
                 
             </footer>
         </div>
-
-        <!-- Jquery -->
-        <script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
-        <script>window.jQuery || document.write('<script src="js/vendor/jquery-1.11.2.min.js"><\/script>')</script>
-        
-        <!-- Site Settings -->
-        <script src="data/settings.js"></script>
-
-        <!-- Site Data -->
-        <script src="data/data.js"></script>
-
-        <!-- Audio -->
-        <script src="js/vendor/howler.js"></script>
-        
-        <!-- Slick.js Carousel -->
-        <script src="js/vendor/slick.js"></script>
-        
-        <!-- Main JS -->
-        <script src="js/main.js"></script>
 
         <!-- Google Analytics: change UA-XXXXX-X to be your site's ID. -->
         <script>
@@ -138,5 +130,37 @@
             r.parentNode.insertBefore(e,r)}(window,document,'script','ga'));
             ga('create','UA-XXXXX-X','auto');ga('send','pageview');
         </script>
+
+        <!-- Jquery -->
+        <script src="//ajax.googleapis.com/ajax/libs/jquery/1.12.2/jquery.min.js"></script>
+        <script>window.jQuery || document.write('<script src="js/vendor/jquery-1.12.2.min.js"><\/script>')</script>
+
+        <!-- Audio -->
+        <script src="js/vendor/howler.js"></script>
+        
+        <!-- Slick.js Carousel -->
+        <script src="js/vendor/slick.js"></script>
+        
+        <!-- Stats -->
+        <script src="js/vendor/stats.min.js"></script>
+        
+        <!-- Tweenmax -->
+        <script src="js/vendor/TweenMax.min.js"></script>
+        
+        <!-- Detecterizr -->
+        <script src="js/vendor/detectizr.min.js"></script>
+        
+        <!-- Preload JS -->
+        <script src="js/vendor/preloadjs-0.6.2.min.js"></script>
+        
+        <!-- Site Settings -->
+        <script src="data/settings.js"></script>
+        <!-- Site Data -->
+        <script src="data/data.js"></script>
+        <!-- Hotspot Tracking Data -->
+        <script src="data/trackData.js"></script>
+        <!-- App JS -->
+        <script src="js/app.js"></script>
+
     </body>
 </html>
