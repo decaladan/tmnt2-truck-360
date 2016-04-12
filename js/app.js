@@ -24,8 +24,10 @@ var app ={
 	},
 
 	initPreload:function(){
-		app.preloader = new AssetManager( settings.manifest,app.onAssetsReady );
+		app.preloader = new AssetManager( settings.manifest);
 		app.preloader.view = true;
+		
+		app.preloader.dispatcher.addEventlistener("COMPLETE_EVENT",app.onAssetsReady);
 		app.preloader.init();
 	},
 

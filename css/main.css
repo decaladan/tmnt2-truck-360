@@ -137,6 +137,7 @@ a{
     z-index: 3;
     width:30px;
     height: 30px;
+    border: red 1px solid;
 }
 nav{
     width:100%;

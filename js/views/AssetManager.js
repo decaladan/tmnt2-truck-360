@@ -1,12 +1,13 @@
-AssetManager = function(manifest,callback) {
+AssetManager = function(manifest) {
 	/*---------------------------------------------------
 		VARIABLES
 	--------------------------------------------------*/
 	this.manifest = manifest;
 	this.preload = new createjs.LoadQueue(true);
-	this.completeCallback = callback;
 	this.maxConections = 1;
 	this.view = false;
+	this.dispatcher = new Dispatcher();
+ 
 
 };
 
@@ -21,7 +22,7 @@ AssetManager.prototype = {
 	init:function(){
 		if(this.view){
 			this.view = new PreloadView();
-			this.view.calbackIntroDone = this.startLoad.bind(this);
+			this.view.dispatcher.addEventlistener("INTRO_DONE",this.startLoad.bind(this));
 			this.view.init();
 		}
 		else{
@@ -53,7 +54,7 @@ AssetManager.prototype = {
   			this.view.hide();	
   		} 
 		this.unbindEvents();
-		this.completeCallback();
+		this.dispatcher.dispatch("COMPLETE_EVENT");
 	},
 	
 	handleFileError:function(){

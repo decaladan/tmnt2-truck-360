@@ -3,6 +3,7 @@ PreloadView = function() {
 		VARIABLES
 	--------------------------------------------------*/
   	this.view = document.getElementById("preloader");
+  	this.dispatcher = new Dispatcher();
 };
 
 PreloadView.prototype = {
@@ -23,7 +24,7 @@ PreloadView.prototype = {
 	--------------------------------------------------*/
 	
 	intro:function(){
-		this.calbackIntroDone();
+		this.dispatcher.dispatch("INTRO_DONE");
 	},
 
 	updateProgress:function(prog){

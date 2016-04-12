@@ -8,6 +8,7 @@ Hotspots = function(data,container) {
         top : 0,
         left : 0
     };
+    this.dispatcher = new Dispatcher();
 };
 
 Hotspots.prototype = {
@@ -58,8 +59,8 @@ Hotspots.prototype = {
     },
 
     moveHotSpot:function (element,index){
-        this.x = this.videoData.left + (this.data.hotspots[index].position[this.frame] * this.videoData.ratio);
-        this.y = this.videoData.top + (this.data.hotspots[index].position[this.frame+1] * this.videoData.ratio);
+        this.x = (this.data.hotspots[index].position[this.frame] );
+        this.y =  (this.data.hotspots[index].position[this.frame+1] );
         this.scale = this.data.hotspots[index].scale[this.frame]/100;
         this.transfromString = "translate("+this.x+"px,"+this.y+"px)";
         this.transfromString += " scale("+this.scale+","+this.scale+")";
