@@ -1,4 +1,4 @@
-// This file is striclty for localization purposes. All site settings shoudl be i
+// This file is striclty for localization purposes. All site settings shoudl be in settings.js
 var data = {
 	title: 'Teenage Mutant Ninja Turtles: Out of the Shadows',
 	trailerURL:'https://www.youtube.com/watch?v=HeaugHGd1Kw',
@@ -11,5 +11,81 @@ var data = {
 		fb_url:'',
 		fb_description:'',
 		fb_image:'',
-	}
+	},
+	hotspots:
+		[
+			{
+				id:1,
+				title:"Manhole cover on the front of the truck	",
+				copy: "Measuring 550mm in diameter and weighing up to 120KG (300lbs), NYC manhole covers arm the Turtles’ Tartaruga truck with a formidable projectile weapon",
+				content:"http://",
+			},
+			{
+				id:2,
+				title:"Additional cluster of lights on top of the truck",
+				copy: "This powerful light cluster enables the Turtles to temporarily blind their enemies",
+				content:"http://",
+			},
+			{
+				id:3,
+				title:"The mechanical nun-chucks on each side",
+				copy: "Built specifically for Michelangelo, these mechanical nun-chucks are controlled by robot arms inside the truck and allow the Turtles to defend themselves against hostile vehicles",
+				content:"http://",
+			},
+			{
+				id:4,
+				title:"The exhausts on both sides",
+				copy: "While it may appear to be a garbage truck at first glance, everything about the Tartaruga brothers truck has been upgraded, including the engine. With an output of (TBC) bhp, the Turtles can chase their enemies with a surprising turn of speed",
+				content:"http://",
+			},
+			{
+				id:5,
+				title:"The NOS canisters on the right side",
+				copy: "For a quick getaway, Donatello has equipped the truck with a Nitrous Oxide System (NOS) which allows the engine to greatly increase its power output for a short period of time, enabling the Turtles to get out of sticky situations",
+				content:"http://",
+			},
+			{
+				id:6,
+				title:"The solar panels on the top (near the additional light cluster)",
+				copy: "Donatello has equipped the Tartaruga with a myriad of electronic systems, all of which require power to run. The solar panels on top of the truck allow the Turtles to use all the systems they need to protect New York City",
+				content:"http://",
+			},
+			{
+				id:7,
+				title:"The 'Tartaruga brothers' written on both sides",
+				copy: "The Italian word for “Turtle” and the name of the truck proudly displayed on each side, allows the Turtles to venture out into the city under the pseudonym of a family business",
+				content:"http://",
+			},
+			{
+				id:8,
+				title:"The left and right cabin doors",
+				copy: "Take a look inside the Tartaruga truck and discover how it’s not just a tank, it’s a mobile haven for the Turtles, providing them with not just with all the info they need to protect NYC but also allows them to kick back and relax in-between saving the people of New York",
+				content:"http://",
+			},
+			{
+				id:9,
+				title:"Inside the truck – the nun-chuck control arms",
+				copy: "Michelangelo’s weapon of choice are nun-chucks, especially when they are giant mechanical ones attached to a speeding truck.",
+				content:"http://",
+			},
+			{
+				id:10,
+				title:"Inside the truck – tracking systems",
+				copy: "Donatello has equipped the Tartaruga truck with state of the art tracking systems so the Turtles can find trouble whenever someone needs saving.",
+				content:"http://",
+			},
+			{
+				id:11,
+				title:"Inside the truck – pizza finder",
+				copy: "The Turtles know their pizza. ",
+				content:"http://",
+			},
+			{
+				id:12,
+				title:"Inside the truck – battle view",
+				copy: "TBC – is this used in the film?",
+				content:"http://",
+			},
+
+		],
 };

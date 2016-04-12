@@ -66,7 +66,9 @@ body{
 
 a{
     text-decoration: none;
+    color: #e7ba12;
 }
+
 #preloader{
     position : fixed;
     width : calc(100% - 40px);
@@ -79,10 +81,11 @@ a{
     background: url(../img/keyart/pattern.jpg) top left repeat;
     background-position: top left;
     padding: 0;
-      display: flex;
+    display: flex;
     align-items: center;
     justify-content: center;
 }
+
 #preloader .logo{
    align-self: flex-start;
 }
@@ -94,33 +97,40 @@ a{
 
 #container{
     /* position: fixed; */
-    width: 100vw;
-    height: 100vh;
+    /*width: 100vw;*/
+    /*height: 100vh;*/
+    height: calc((100vh * (100 / 100)));
 }
 
 .fullscreen-bg__video {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    min-width: 100%;
-    min-height: 100%;
-    width: auto;
-    height: 97%;
-    z-index: -100;
+    /* position: absolute; */
+    /* top: 50%; */
+    /* left: 50%; */
+    /* min-width: 100%; */
+    /* min-height: 100%; */
+    /* width: 100%; */
+    /* height: auto; */
+    /* z-index: -100; */
     -ms-transform: translateX(-50%) translateY(-50%);
     -moz-transform: translateX(-50%) translateY(-50%);
-    -webkit-transform: translateX(-50%) translateY(-50%);
-    transform: translateX(-50%) translateY(-50%);
-    background-size: cover;
-    background: black;
-    z-index: 0;
+    /* -webkit-transform: translateX(-50%) translateY(-50%); */
+    /* transform: translateX(-50%) translateY(-50%); */
+    /* background-size: cover; */
+    /* background: black; */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: inline-block;
 }
+
 .hotspots{
     position: absolute;
     width: 100vw;
     height: 100vh;
     z-index: 2;
 }
+
 .hotspot{ 
     cursor: pointer;
     position: absolute;
@@ -128,14 +138,14 @@ a{
     width:30px;
     height: 30px;
 }
-
 nav{
     width:100%;
     height: 4rem;
-    position: absolute;
+    position: fixed;
     /* background-color: green; */
     color: #e7ba12;
     border: 1px solid white;
+    z-index: 100;
 }
 
 nav .info{
@@ -153,7 +163,7 @@ nav .social li{
 }
 
 nav .social a{
-    color: #e7ba12;
+    text-transform: uppercase;
 }
 
 nav li{
@@ -162,21 +172,20 @@ nav li{
 }
 
 
-
 footer{
     width:100%;
-    position: absolute;
-    bottom:0px;
+    position: fixed;
+    bottom:0;
     height: 66px;
     border: 1px solid red;
     /* background-color: green; */
+    z-index: 100;
 }
 
 footer p{
     text-transform: uppercase;
-    color: #e7ba12;;
+    color: #e7ba12;
 }
-
 
 /* ==========================================================================
    Media Queries
