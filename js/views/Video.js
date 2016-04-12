@@ -72,18 +72,18 @@ Video.prototype = {
 
     onMouseUp:function(event){
         this.mouseDown = false;
-        this.stopTween = TweenMax.delayedCall(this.info.stopTime,function(){this.canPlay = false }.bind(this));
+        this.stopTween = TweenMax.delayedCall(this.info.stopTime,function(){ this.canPlay = false }.bind(this));
     },
 
     onMouseMove:function(event){
        	if(this.mouseDown){
-			this.mouse.x = ( event.clientX / window.innerWidth );
-            this.setVideoDirection()
+			this.mouse.x = (event.clientX / window.innerWidth );
+            this.setVideoDirection();
         }
     },
 
     onTouchMove:function (event) {
-    	this.mouse.x = (  event.targetTouches[0].pageX / window.innerWidth );
+    	this.mouse.x = (event.targetTouches[0].pageX / window.innerWidth );
     	this.setVideoDirection();
     },
     
@@ -112,7 +112,7 @@ Video.prototype = {
 			this.timeTween.kill();       		
        	}
 
-       	this.timeTween = TweenMax.to(this.info,this.info.vidEaseTime,{ time:"+="+num, ease: Power2.easeOut, overwrite:true});	
+       	this.timeTween = TweenMax.to(this.info,this.info.vidEaseTime,{ time:"+="+num, ease: Power2.easeOut, overwrite:true });	
 
 		this.mouse.oldPos = this.mouse.x;
 	},
@@ -120,7 +120,7 @@ Video.prototype = {
 	render:function(){
 		if(this.canPlay){
 			this.view.currentTime = this.info.time;
-			if(this.info.time<0){
+			if(this.info.time < 0){
 				this.info.time = this.info.duration;
 			}
 			else{

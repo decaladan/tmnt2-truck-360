@@ -12,7 +12,7 @@ var app ={
 	},
 	
 	intiStats:function(){
-		if(app.debug){
+		if(settings.debug){
 			app.stats = new Stats();
 			app.stats.setMode( 0 ); 
 			
@@ -73,7 +73,7 @@ var app ={
 		settings.fps.now = Date.now();
 		settings.fps.delta = settings.fps.now - settings.fps.then;
 		if (settings.fps.delta > settings.fps.interval) {
-			if(app.debug) app.stats.update();
+			if(settings.debug) app.stats.update();
 			app.video.render();
 			settings.fps.then = settings.fps.now - (settings.fps.delta % settings.fps.interval);
 		}
