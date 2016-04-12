@@ -6,6 +6,7 @@ AssetManager = function(manifest,callback) {
 	this.preload = new createjs.LoadQueue(true);
 	this.completeCallback = callback;
 	this.maxConections = 1;
+	this.view = false;
 
 };
 
@@ -18,9 +19,14 @@ AssetManager.prototype = {
 	--------------------------------------------------*/
 	
 	init:function(){
-		this.preload.loadManifest(this.manifest);
-		this.bindEvents();
-		this.preload.setMaxConnections(this.maxConections);
+		if(this.view){
+			this.view = new PreloadView();
+			this.view.calbackIntroDone = this.startLoad.bind(this);
+			this.view.init();
+		}
+		else{
+			this.startLoad();
+		}
 	},
 
 	/*---------------------------------------------------
@@ -36,10 +42,16 @@ AssetManager.prototype = {
 	--------------------------------------------------*/
 
   	onProgress:function(){
-		console.log(this.preload.progress);
+  		if(this.view){
+  			this.view.updateProgress(this.preload.progress*100);	
+  		} 
+  		
 	},
 
 	onComplete:function(){
+		if(this.view){
+  			this.view.hide();	
+  		} 
 		this.unbindEvents();
 		this.completeCallback();
 	},
@@ -49,7 +61,12 @@ AssetManager.prototype = {
 	},
 
 	/*---------------------------------------------------*/
-	
+	startLoad:function(){
+		this.preload.loadManifest(this.manifest);
+		this.bindEvents();
+		this.preload.setMaxConnections(this.maxConections);
+	},
+
 	bindEvents:function(){
 		this.preload.on("progress", this.onProgress.bind(this));
 		this.preload.on("complete",this.onComplete.bind(this));

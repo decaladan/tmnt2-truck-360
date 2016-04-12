@@ -1,0 +1,1 @@
+ffmpeg -i tmnt_truck_720.mp4 -c:v libvpx -minrate 1M -maxrate 4M -g 1 -b:v 1M -c:a libvorbis tmnt_truck_720.webm

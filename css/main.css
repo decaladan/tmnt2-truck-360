@@ -67,6 +67,30 @@ body{
 a{
     text-decoration: none;
 }
+#preloader{
+    position : fixed;
+    width : calc(100% - 40px);
+    height : calc(100% - 40px); 
+    margin-top : 20px;
+    margin-left : 20px;
+    z-index : 2;
+    background-color: black;
+    border : 2px solid #243c0c;
+    background: url(../img/keyart/pattern.jpg) top left repeat;
+    background-position: top left;
+    padding: 0;
+      display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#preloader .logo{
+   align-self: flex-start;
+}
+
+#preloader .info{
+    color:white;
+    font-size: 1.5em;
+}
 
 #container{
     /* position: fixed; */
@@ -89,8 +113,14 @@ a{
     transform: translateX(-50%) translateY(-50%);
     background-size: cover;
     background: black;
+    z-index: 0;
 }
-
+.hotspots{
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    z-index: 2;
+}
 .hotspot{ 
     cursor: pointer;
     position: absolute;

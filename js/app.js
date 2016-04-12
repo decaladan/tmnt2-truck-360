@@ -4,7 +4,7 @@ var app ={
 	container: document.getElementById("container"),
 
 	/*---------------------------------------------------
-	  INITIALIZERS
+	  INITIALIZER
 	  --------------------------------------------------*/
 	init:function(){
 		app.intiStats();
@@ -15,32 +15,18 @@ var app ={
 		if(settings.debug){
 			app.stats = new Stats();
 			app.stats.setMode( 0 ); 
-			
-			// align top-left
+
 			app.stats.domElement.style.position = 'absolute';
 			app.stats.domElement.style.left = '0px';
 			app.stats.domElement.style.top = '0px';
-			
 			document.body.appendChild( app.stats.domElement );
 		}
 	},
 
 	initPreload:function(){
-		app.preloader = new AssetManager(settings.manifest,app.onAssetsReady);
+		app.preloader = new AssetManager( settings.manifest,app.onAssetsReady );
+		app.preloader.view = true;
 		app.preloader.init();
-	},
-
-	initVideo:function(){
-		app.video = new Video();
-		app.video.info = settings.videoData;
-		app.video.container = app.container;
-		app.video.mp4Src = app.preloader.getAsset("videoMp4").src;
-		app.video.webmSrc = app.preloader.getAsset("videoWebm").src;
-		app.video.init();
-	},
-
-	bindEvents:function(){
-	
 	},
 
 	/* --------------------------------------------------*/
@@ -52,9 +38,19 @@ var app ={
 	  --------------------------------------------------*/
 	onAssetsReady:function(event){
 		app.initVideo();
+		app.initHotSpots();
+		app.initOverlay();
+		app.resize();
+		app.bindEvents();
 		app.animate();
 	},
 
+	resize:function(event){
+		app.hotspots.videoData.ratio = 	app.video.view.offsetWidth/settings.videoData.width;
+		app.hotspots.videoData.top  =   app.video.view.getBoundingClientRect().top;
+		app.hotspots.videoData.left =   app.video.view.getBoundingClientRect().left;
+	}, 
+	
 	/*--------------------------------------------*/  
 
 	
@@ -63,6 +59,28 @@ var app ={
 	  --------------------------------------------------*/    
 
 	/*--------------------------------------------------*/ 
+	initVideo:function(){
+		app.video = new Video(settings.videoData,app.container);
+		app.video.mp4Src = app.preloader.getAsset("videoMp4").src;
+	    app.video.webmSrc = app.preloader.getAsset("videoWebm").src;
+		app.video.init();
+	},
+
+	initHotSpots:function(){
+		app.hotspots = new Hotspots(settings.hotspotData,app.container);
+		app.hotspots.data.hotspots.forEach( function(element){
+			element.img = app.preloader.getAsset(element.manifestId);
+		});
+		app.hotspots.init();
+	},
+	
+	initOverlay:function(){
+
+	},
+
+	bindEvents:function(){
+		window.addEventListener("resize", app.resize)
+	},
 
 
 	/*---------------------------------------------------
@@ -75,6 +93,7 @@ var app ={
 		if (settings.fps.delta > settings.fps.interval) {
 			if(settings.debug) app.stats.update();
 			app.video.render();
+			app.hotspots.render(app.video.view.currentTime);
 			settings.fps.then = settings.fps.now - (settings.fps.delta % settings.fps.interval);
 		}
 		requestAnimationFrame(app.animate);

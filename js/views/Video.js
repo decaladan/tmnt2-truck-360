@@ -1,9 +1,10 @@
-Video = function() {
+Video = function(info,container) {
 
 	/*---------------------------------------------------
 		VARIABLES
 	--------------------------------------------------*/
-	this.container;
+	this.container = container;
+	this.info = info;
 	this.view;
 	this.mp4Src;
 	this.webmSrc;
@@ -13,7 +14,6 @@ Video = function() {
 	this.mouse.oldPos = 0;
 	this.canPlay = false;
 	this.mouseDown = false;
-	this.info = {};
 
 };
 
@@ -99,11 +99,11 @@ Video.prototype = {
 	
     setVideoDirection:function(){
 		if(this.mouse.x < this.mouse.oldPos){
-			this.info.direction = -1;
+			this.info.direction = 1;
 		}
 
         else{
-			this.info.direction = 1 ;        	
+			this.info.direction = -1 ;        	
         }  
 
 		var num = this.info.direction * this.info.speed;

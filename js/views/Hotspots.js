@@ -1,5 +1,13 @@
-Hotspots = function() {
-   this.init();
+Hotspots = function(data,container) {
+    this.data = data;
+    this.vidFps = 24;
+    this.container = container;
+    this.view;
+    this.videoData = {
+        ratio : 0,
+        top : 0,
+        left : 0
+    };
 };
 
 Hotspots.prototype = {
@@ -9,7 +17,8 @@ Hotspots.prototype = {
         INITIALIZER
     --------------------------------------------------*/
     init:function(){
-        
+        this.addView();
+        this.data.hotspots.forEach(this.addHotspot.bind(this));
     }, 
     /*---------------------------------------------------
         GETTERS
@@ -18,21 +27,47 @@ Hotspots.prototype = {
     /*---------------------------------------------------
         EVENT HANDLERS
     --------------------------------------------------*/
-    addHotspot:function(){
-
+    onHotspotClick:function(event){
+        var index = event.target.getAttribute("data-index");
+        console.log(this.data.hotspots[index].action);
     },
 
-    moveHotSpot:function (){
-       //var frame = Math.floor(app.vid.currentTime*24)*3;
-       //var rect = app.vid.getBoundingClientRect();
-       //var w = app.vid.offsetWidth/1280;
-       //var transfromString = ("translate("+pos[frame]*w+"px,"+((pos[frame+1]*w)-27.5) +"px) scale("+scale[frame]/100+","+scale[frame+1]/100+")");
-       //// attach all transform stuff
-       //app.hotspot.style.webkitTransform = transfromString;
-       //app.hotspot.style.MozTransform = transfromString;
-       //app.hotspot.style.msTransform = transfromString;
-       //app.hotspot.style.OTransform = transfromString;
-       //app.hotspot.style.transform = transfromString;
+    /*--------------------------------------------------*/
+    addView : function(){
+        this.view = document.createElement("div");
+        this.view.id = this.data.id;
+        this.view.className = this.data.class;
+        this.container.appendChild(this.view);
+    },
+
+    addHotspot:function(element, index){
+        element.img.id = element.img.title = "hotspot"+index;
+        element.img.className = element.class;
+        element.img.setAttribute('data-index', index);
+        this.view.appendChild(element.img);
+        element.img.addEventListener("click",this.onHotspotClick.bind(this))
+    },
+    
+    hide:function(){
+
+    },
+    
+    render:function(time){
+        this.frame =  Math.floor(time*this.vidFps)*3;
+        this.data.hotspots.forEach(this.moveHotSpot.bind(this));
+    },
+
+    moveHotSpot:function (element,index){
+        this.x = this.videoData.left + (this.data.hotspots[index].position[this.frame] * this.videoData.ratio);
+        this.y = this.videoData.top + (this.data.hotspots[index].position[this.frame+1] * this.videoData.ratio);
+        this.scale = this.data.hotspots[index].scale[this.frame]/100;
+        this.transfromString = "translate("+this.x+"px,"+this.y+"px)";
+        this.transfromString += " scale("+this.scale+","+this.scale+")";
+        element.img.style.webkitTransform = this.transfromString;
+        element.img.style.MozTransform = this.transfromString;
+        element.img.style.msTransform = this.transfromString;
+        element.img.style.OTransform = this.transfromString;
+        element.img.style.transform = this.transfromString;
     },
 
 
