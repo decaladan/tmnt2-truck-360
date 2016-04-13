@@ -48,11 +48,18 @@ var app ={
 	},
 
 	resize:function(event){
-		app.hotspots.videoData.ratio = 	app.video.view.offsetWidth/settings.videoData.width;
-		app.hotspots.videoData.top  =   app.video.view.getBoundingClientRect().top;
-		app.hotspots.videoData.left =   app.video.view.getBoundingClientRect().left;
+		app.hotspots.videoData = app.video.getVideoData();
 	}, 
-	
+
+	onHotSpotClicked:function(event,index){
+		app.video.unBindEvents();
+		app.overlay.show(index);
+	}, 
+
+	onOverlayClosed:function(event){
+		//app.video.bindEvents();
+	},
+
 	/*--------------------------------------------*/  
 
 	
@@ -70,6 +77,8 @@ var app ={
 
 	initHotSpots:function(){
 		app.hotspots = new Hotspots(settings.hotspotData,app.container);
+		app.hotspots.dispatcher.addEventlistener("HOTSPOT_CLICK",app.onHotSpotClicked);
+		app.hotspots.videoData = app.video.getVideoData();
 		app.hotspots.data.hotspots.forEach( function(element){
 			element.img = app.preloader.getAsset(element.manifestId);
 		});
@@ -77,7 +86,9 @@ var app ={
 	},
 	
 	initOverlay:function(){
-
+		app.overlay = new Overlay(settings.hotspotData,app.container);
+		app.overlay.dispatcher.addEventlistener("OVERLAY_HIDE",app.onOverlayClosed);
+		app.overlay.init();
 	},
 
 	bindEvents:function(){

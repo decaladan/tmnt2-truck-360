@@ -1,8 +1,10 @@
-Overlay = function() {
+Overlay = function(data) {
 	/*---------------------------------------------------
 		VARIABLES
 	--------------------------------------------------*/
-  	this.view; /*CONTAINER OF VIEW */
+	this.data = data;
+  	this.view = document.getElementById("overlay");
+  	this.dispatcher = new Dispatcher();
 };
 
 Overlay.prototype = {
@@ -11,8 +13,13 @@ Overlay.prototype = {
 		INITIALIZER
 	--------------------------------------------------*/
     init:function(){
-        
+        this.bindEvents();
     },
+    
+    bindEvents:function(){
+    	this.view.addEventListener("click",this.onOverlayClosed.bind(this));
+    },
+
     /*---------------------------------------------------
 		GETTERS
 	--------------------------------------------------*/
@@ -20,12 +27,19 @@ Overlay.prototype = {
     /*---------------------------------------------------
 		EVENT HANDLERS
 	--------------------------------------------------*/
+	onOverlayClosed:function(event){
+		this.hide();
+	},
 
+	/*---------------------------------------------------
+		FUNCTIONS 
+	--------------------------------------------------*/
     show:function(){
-
+    	this.view.style.display = "block";
     },
 
     hide:function(){
-
-    }
+    	this.view.style.display = "none";
+    	this.dispatcher.dispatch("OVERLAY_HIDE");
+	}
 };

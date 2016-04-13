@@ -22,11 +22,11 @@ Dispatcher.prototype.removeEventlistener=function(event,callback){
 	}
 	return false;
 }
-Dispatcher.prototype.dispatch=function(event){
+Dispatcher.prototype.dispatch=function(event,data){
 	if ( this.events[event] ) {
 		var listeners = this.events[event], len = listeners.length;
 		while ( len-- ) {
-			listeners[len](this);	//callback with self
+			listeners[len](this,data);	//callback with self
 		}		
 	}
 }

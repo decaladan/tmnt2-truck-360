@@ -129,6 +129,7 @@ a{
     width: 100vw;
     height: 100vh;
     z-index: 2;
+    top:0px;
 }
 
 .hotspot{ 
@@ -138,6 +139,14 @@ a{
     width:30px;
     height: 30px;
     border: red 1px solid;
+}
+#overlay{
+    background-color : rgba(251, 67, 67, 0.84);
+    display : none;
+    width : 100vw;
+    height : 100vh;
+    position : fixed;
+    z-index : 4;
 }
 nav{
     width:100%;

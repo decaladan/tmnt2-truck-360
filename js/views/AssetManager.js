@@ -7,8 +7,6 @@ AssetManager = function(manifest) {
 	this.maxConections = 1;
 	this.view = false;
 	this.dispatcher = new Dispatcher();
- 
-
 };
 
 AssetManager.prototype = {

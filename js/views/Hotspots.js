@@ -1,13 +1,15 @@
-Hotspots = function(data,container) {
+Hotspots = function(data,container,fps) {
     this.data = data;
-    this.vidFps = 24;
+    
     this.container = container;
     this.view;
     this.videoData = {
-        ratio : 0,
+        height : 0,
+        width : 0,
         top : 0,
         left : 0
     };
+    this.videoData.fps = fps
     this.dispatcher = new Dispatcher();
 };
 
@@ -30,7 +32,7 @@ Hotspots.prototype = {
     --------------------------------------------------*/
     onHotspotClick:function(event){
         var index = event.target.getAttribute("data-index");
-        console.log(this.data.hotspots[index].action);
+        this.dispatcher.dispatch("HOTSPOT_CLICK",index);
     },
 
     /*--------------------------------------------------*/
@@ -54,13 +56,15 @@ Hotspots.prototype = {
     },
     
     render:function(time){
-        this.frame =  Math.floor(time*this.vidFps)*3;
+        this.frame =  Math.floor(time*this.videoData.fps)*3;
         this.data.hotspots.forEach(this.moveHotSpot.bind(this));
     },
 
     moveHotSpot:function (element,index){
-        this.x = (this.data.hotspots[index].position[this.frame] );
-        this.y =  (this.data.hotspots[index].position[this.frame+1] );
+        this.x = -element.img.offsetWidth/2 + ((this.data.hotspots[index].position[this.frame])) * this.videoData.width;
+        this.y = -element.img.offsetHeight/2 + ((this.data.hotspots[index].position[this.frame+1])) * this.videoData.width;
+        var yoffset = ((this.videoData.width*720)-(this.videoData.height*720))/2
+        this.y -= yoffset;
         this.scale = this.data.hotspots[index].scale[this.frame]/100;
         this.transfromString = "translate("+this.x+"px,"+this.y+"px)";
         this.transfromString += " scale("+this.scale+","+this.scale+")";

@@ -59,6 +59,27 @@ Video.prototype = {
 		}
     },
 
+    unBindEvents:function(){
+    	if(Detectizr.device.type=="desktop"){
+			this.container.removeEventListener('mousemove', this.onMouseMove.bind, false);
+        	this.container.removeEventListener('mousedown', this.onMouseDown, false);
+        	this.container.removeEventListener('mouseup', this.onMouseUp, false);
+		}else{
+			//this.view.addEventListener('click', app.onTab.bind(this), false);
+ 			//this.view.addEventListener('touchmove',app.onTouchMove.bind(this), false); 
+		}
+    },
+    
+    getVideoData:function(){
+    	var obj ={};
+    	obj.top = this.view.getBoundingClientRect().top;
+		obj.left = this.view.getBoundingClientRect().left;
+    	obj.width = this.view.offsetWidth/this.info.width;
+    	obj.height = this.view.offsetHeight/this.info.height;
+    	obj.fps = this.info.fps;
+    	return obj;
+    },
+
     /*---------------------------------------------------
 		EVENT HANDLERS
 	--------------------------------------------------*/
@@ -99,11 +120,11 @@ Video.prototype = {
 	
     setVideoDirection:function(){
 		if(this.mouse.x < this.mouse.oldPos){
-			this.info.direction = 1;
+			this.info.direction = -1;
 		}
 
         else{
-			this.info.direction = -1 ;        	
+			this.info.direction = 1 ;        	
         }  
 
 		var num = this.info.direction * this.info.speed;
