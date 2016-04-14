@@ -57,7 +57,7 @@ Video.prototype = {
 			//TweenMax.delayedCall(1,function(){this.view.pause()}.bind(this))
 		}
 		
-		this.camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
+		this.camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 100 );
 		this.camera.position.z = 100;
 
 		this.scene = new THREE.Scene();
@@ -84,13 +84,28 @@ Video.prototype = {
 	},
 
 	calculateVisibleRegion:function(){
-		var vFOV = this.camera.fov * Math.PI / 180;        // convert vertical fov to radians
-		var height = 2 * Math.tan( vFOV / 2 ) * 100; // visible height
-
 		var aspect = window.innerWidth / window.innerHeight;
-		var width = height * aspect; 
-		this.planeMesh.scale.y = (width/100)
-		this.planeMesh.scale.x = (width/100)
+
+		var vFOV = this.camera.fov * Math.PI / 180; 
+		var GLheight = 2 * Math.tan( vFOV / 2 ) * 100;
+
+		var hFOV = 2 * Math.atan( Math.tan( vFOV / 2 ) * aspect );
+		var GLwidth  = 2 * Math.tan( ( hFOV / 2 ) ) * 100;
+
+		console.log("height--"+ GLheight)
+		console.log("width--"+ GLwidth)
+		console.log("aspect--"+ aspect)
+ 		var ratio;
+ 		if(GLheight<GLwidth){
+ 			ratio = GLheight * aspect;
+ 			console.log("wider"+ ratio)
+ 		}else{
+			ratio = GLwidth / aspect;
+ 			console.log("higher"+ ratio)
+ 		}
+
+		this.planeMesh.scale.y = (ratio/100)
+		this.planeMesh.scale.x = (ratio/100)
 	},
 
 	initPixi:function(){
