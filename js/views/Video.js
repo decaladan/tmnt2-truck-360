@@ -57,7 +57,7 @@ Video.prototype = {
 			//TweenMax.delayedCall(1,function(){this.view.pause()}.bind(this))
 		}
 		
-		this.camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
+		this.camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 100 );
 		this.camera.position.z = 100;
 
 		this.scene = new THREE.Scene();
