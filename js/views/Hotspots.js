@@ -61,10 +61,20 @@ Hotspots.prototype = {
     },
 
     moveHotSpot:function (element,index){
+        if(this.videoData.width>this.videoData.height){
+            this.multiplier = this.videoData.width;
+            var yoffset = (window.innerHeight - this.multiplier*720)/2;
+        }
+        else {
+            this.multiplier = this.videoData.height;
+            var yoffset = -1*((window.innerHeight - 720)/2);
+        }
         this.x = -element.img.offsetWidth/2 + ((this.data.hotspots[index].position[this.frame])) * this.videoData.width;
         this.y = -element.img.offsetHeight/2 + ((this.data.hotspots[index].position[this.frame+1])) * this.videoData.width;
-        var yoffset = ((this.videoData.width*720)-(this.videoData.height*720))/2
-        this.y -= yoffset;
+        //var yoffset = (window.innerHeight - this.multiplier*720)/2;
+
+        this.y += yoffset;
+       // this.x += xoffset;
         this.scale = this.data.hotspots[index].scale[this.frame]/100;
         this.transfromString = "translate("+this.x+"px,"+this.y+"px)";
         this.transfromString += " scale("+this.scale+","+this.scale+")";

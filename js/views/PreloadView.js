@@ -12,30 +12,44 @@ PreloadView.prototype = {
 		INITIALIZER
 	--------------------------------------------------*/
     init:function(){
-    	 this.intro();   
+    	 this.intro();
+    	 this.bindEvents();   
     },
 
-    /*---------------------------------------------------
-		GETTERS
-	--------------------------------------------------*/
-
-    /*---------------------------------------------------
+  	/*---------------------------------------------------
 		EVENT HANDLERS
 	--------------------------------------------------*/
+	onTabTostart:function(event){
+		this.outro();
+	},
+	/*--------------------------------------------------*/
 	
 	intro:function(){
-		this.dispatcher.dispatch("INTRO_DONE");
+		this.dispatcher.dispatch("INTRO_DONE_EVENT");
 	},
 
 	updateProgress:function(prog){
 		$(this.view).find("info-progress").html(prog);
 	},
-
+	
+	bindEvents:function(){
+		document.getElementById("tabToStart").addEventListener("click",this.onTabTostart.bind(this));
+	},	
+    
     show:function(){
 
     },
 
     hide:function(){
-    	this.view.style.display="none";
-    }
+    	if(Detectizr.device.type == "desktop"){
+    		this.outro();
+    	}else{
+    		document.getElementById("tabToStart").style.display = "block";
+    	}
+    },
+
+    outro:function(){
+		this.view.style.display = "none";
+		this.dispatcher.dispatch("OUTRO_DONE_EVENT");
+	}
 };

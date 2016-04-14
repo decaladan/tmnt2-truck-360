@@ -4,6 +4,7 @@ html {
     color: #222;
     font-size: 0.9em;
     line-height: 1.4;
+    overflow: hidden;
 }
 
 ::-moz-selection {
@@ -62,6 +63,7 @@ body{
     font-family: 'Play', sans-serif;
     overflow: hidden;
     margin: 0;
+    overflow: hidden;
 }
 
 a{
@@ -78,28 +80,39 @@ a{
     z-index : 2;
     background-color: black;
     border : 2px solid #243c0c;
-    background: url(../img/keyart/pattern.jpg) top left repeat;
-    background-position: top left;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background : url(../img/keyart/pattern.jpg) top left repeat;
+    background-position : top left;
+    padding : 0;
+    display : flex;
+    align-items : center;
+    justify-content : center;
 }
 
 #preloader .logo{
-   align-self: flex-start;
+   align-self : flex-start;
 }
 
 #preloader .info{
-    color:white;
-    font-size: 1.5em;
+    color : white;
+    font-size : 1.5em;
+    text-align : center; 
+}
+
+#preloader .info-button{
+    cursor : pointer;
+    background : red;
+    display : none;
 }
 
 #container{
     /* position: fixed; */
     /*width: 100vw;*/
     /*height: 100vh;*/
-    height: calc((100vh * (100 / 100)));
+    height : calc((100vh * (100 / 100)));
+}
+
+video::-webkit-media-controls {
+    display:none !important;
 }
 
 .fullscreen-bg__video {

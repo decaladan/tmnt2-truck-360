@@ -1,13 +1,13 @@
 // all site functionality settings should reside here. But not the LOCALIZATION options. 
 var settings = {
-	debug : false,
+	debug : true,
 	language : 'en',
 
 	manifest : {
 		path : "",
 		manifest: [
-				{id : "videoMp4", src : "vid/tmnt_truck_720.mp4"},
-				{id : "videoWebm", src : "vid/tmnt_truck_720.webm"},
+				{id : "videoMp4", src : "vid/tmnt_truck2_720.mp4"},
+				{id : "videoWebm", src : "vid/tmnt_truck_480.webm"},
 				{id : "hotspot1", src : "img/hotspot/hotspot.png"}
 			]
 	},
@@ -22,7 +22,7 @@ var settings = {
 		direction : 0,
 		duration : 24.05,
 		time : 0,
-		speed : 0.4,
+		speed : 0.5,
 		fps:30
 	},
 	

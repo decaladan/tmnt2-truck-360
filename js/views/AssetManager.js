@@ -20,7 +20,9 @@ AssetManager.prototype = {
 	init:function(){
 		if(this.view){
 			this.view = new PreloadView();
-			this.view.dispatcher.addEventlistener("INTRO_DONE",this.startLoad.bind(this));
+			this.view.dispatcher.addEventlistener("INTRO_DONE_EVENT",this.startLoad.bind(this));
+			this.view.dispatcher.addEventlistener("OUTRO_DONE_EVENT",this.onOutroDone.bind(this));
+
 			this.view.init();
 		}
 		else{
@@ -39,6 +41,9 @@ AssetManager.prototype = {
 	/*---------------------------------------------------
 		EVENT HANDLERS
 	--------------------------------------------------*/
+	onOutroDone:function(){
+		this.dispatcher.dispatch("COMPLETE_EVENT");
+	},
 
   	onProgress:function(){
   		if(this.view){
@@ -49,17 +54,17 @@ AssetManager.prototype = {
 
 	onComplete:function(){
 		if(this.view){
-  			this.view.hide();	
-  		} 
-		this.unbindEvents();
-		this.dispatcher.dispatch("COMPLETE_EVENT");
-	},
+  			this.view.hide();
+  			this.unbindEvents();	
+  		}
+	},                                                                                                                                              
 	
 	handleFileError:function(){
 
 	},
 
 	/*---------------------------------------------------*/
+
 	startLoad:function(){
 		this.preload.loadManifest(this.manifest);
 		this.bindEvents();
@@ -77,6 +82,7 @@ AssetManager.prototype = {
 		this.preload.off("complete",this.onComplete.bind(this));
 		this.preload.off("error", this.handleFileError.bind(this));
 	},
-
+	
+	/*---------------------------------------------------*/
 
 };

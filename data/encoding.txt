@@ -1,1 +1,9 @@
 ffmpeg -i tmnt_truck_720.mp4 -c:v libvpx -minrate 1M -maxrate 4M -g 1 -b:v 1M -c:a libvorbis tmnt_truck_720.webm
+
+ffmpeg -i tmnt_truck_480.mp4 -c:v libvpx -minrate 1M -maxrate 4M -g 1 -b:v 1M -c:a libvorbis tmnt_truck_480.webm
+
+ffmpeg  -i tmnt_truck_720.mp4 -c:v libx264 -crf 20 -maxrate 4M  -g 1 -bufsize 1835k tmnt_truck2_720.mp4
+
+ffmpeg -i "${ORIGINAL}" -ss "${START}" -t "${END}" -vcodec libx264 -crf 24 -vf scale=1280:720 -async 1 "${FILE}"
+
+ffmpeg -i "${FILE}" -q:v 10 img/image%03d.jpg

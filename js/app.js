@@ -7,6 +7,7 @@ var app ={
 	  INITIALIZER
 	  --------------------------------------------------*/
 	init:function(){
+		FastClick.attach(document.body);
 		app.intiStats();
 		app.initPreload();
 	},
@@ -18,7 +19,8 @@ var app ={
 
 			app.stats.domElement.style.position = 'absolute';
 			app.stats.domElement.style.left = '0px';
-			app.stats.domElement.style.top = '0px';
+			app.stats.domElement.style.top = '100px';
+
 			document.body.appendChild( app.stats.domElement );
 		}
 	},
@@ -26,11 +28,10 @@ var app ={
 	initPreload:function(){
 		app.preloader = new AssetManager( settings.manifest);
 		app.preloader.view = true;
-		
 		app.preloader.dispatcher.addEventlistener("COMPLETE_EVENT",app.onAssetsReady);
 		app.preloader.init();
 	},
-
+	
 	/* --------------------------------------------------*/
 
 
@@ -72,7 +73,7 @@ var app ={
 		app.video = new Video(settings.videoData,app.container);
 		app.video.mp4Src = app.preloader.getAsset("videoMp4").src;
 	    app.video.webmSrc = app.preloader.getAsset("videoWebm").src;
-		app.video.init();
+		app.video.initGL();
 	},
 
 	initHotSpots:function(){
@@ -105,7 +106,7 @@ var app ={
 		settings.fps.delta = settings.fps.now - settings.fps.then;
 		if (settings.fps.delta > settings.fps.interval) {
 			if(settings.debug) app.stats.update();
-			app.video.render();
+			app.video.renderGL();
 			app.hotspots.render(app.video.view.currentTime);
 			settings.fps.then = settings.fps.now - (settings.fps.delta % settings.fps.interval);
 		}

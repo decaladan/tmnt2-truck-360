@@ -120,10 +120,11 @@
             
             
             <div class="main">
-                 <div id="preloader">
+                <div id="preloader">
                     <!-- <div class="logo" ><img src ="img/keyart/logo.png"></div> -->
                     <div class ="info">
                         <p class="info-progress">0%</p> 
+                        <p id="tabToStart" class="info-button">TAB TO START</p>
                     </div>
                 </div> 
 
@@ -164,7 +165,11 @@
         <!-- Jquery -->
         <script src="//ajax.googleapis.com/ajax/libs/jquery/1.12.2/jquery.min.js"></script>
         <script>window.jQuery || document.write('<script src="js/vendor/jquery-1.12.2.min.js"><\/script>')</script>
-
+        <!-- REMOVES DELAY FROM IOS -->
+        <script src="js/vendor/fastclick.js"></script>
+         <!-- REMOVES DELAY FROM IOS -->
+        <script src="js/vendor/three.min.js"></script>
+        
         <!-- Audio -->
         <script src="js/vendor/howler.js"></script>
         

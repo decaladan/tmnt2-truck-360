@@ -14,7 +14,6 @@ Video = function(info,container) {
 	this.mouse.oldPos = 0;
 	this.canPlay = false;
 	this.mouseDown = false;
-
 };
 
 Video.prototype = {
@@ -25,53 +24,110 @@ Video.prototype = {
 		INITIALIZER
 	--------------------------------------------------*/
     
-    init:function(webm,mp4){
-        this.view = document.createElement("video");
-
-        this.view.className = this.info.class;
-        this.view.id = this.info.id;
-
-        this.addSource(this.webmSrc,"video/webm;");
-        this.addSource(this.mp4Src,"video/mp4;");
+    init:function(){
+    	this.view = this.addVideo()
+        
 
 		if(this.container) {
 			this.container.appendChild(this.view);
 		}
+
+		if(Detectizr.device.type != "desktop"){
+			this.view.load();
+			this.view.play();
+			this.view.pause();
+		}
+		
 		this.bindEvents();
 	},
+	
+	initGL:function(){
+		this.view = this.addVideo();
+		if(Detectizr.device.type != "desktop"){
+			if(Detectizr.device.model == "iphone"){
+				this.view.load();
+				this.view.play();
+				this.view.pause()
+			}else{
+				this.view.load();
+				this.view.play();
+				TweenMax.delayedCall(0.3,function(){this.view.currentTime=0;this.view.pause();}.bind(this));
+			}			
+			
+			//TweenMax.delayedCall(1,function(){this.view.pause()}.bind(this))
+		}
+		
+		this.camera = new THREE.PerspectiveCamera( 40, window.innerWidth / window.innerHeight, 1, 10000 );
+		this.camera.position.z = 100;
 
-    addSource:function(src,type){
+		this.scene = new THREE.Scene();
+		
+		this.renderer = new THREE.WebGLRenderer( { antialias: false } );
+		this.renderer.setPixelRatio( window.devicePixelRatio );
+		this.renderer.setSize( window.innerWidth, window.innerHeight );
+		
+		this.container.appendChild( this.renderer.domElement );
+		
+		this.texture = new THREE.VideoTexture( this.view );
+		this.texture.minFilter = THREE.LinearFilter;
+		this.texture.magFilter = THREE.LinearFilter;
+		this.texture.format = THREE.RGBFormat;
+		this.texture.needsUpdate = true;
+		var planeGeo = new THREE.PlaneBufferGeometry( 100,100 );
+   		var vidMat = new THREE.MeshBasicMaterial( { color: 0xffffff,map:this.texture } );
+   		vidMat.needsUpdate = true;
+    
+    	this.planeMesh = new THREE.Mesh( planeGeo, vidMat );
+    	this.scene.add(this.planeMesh);
+    	this.calculateVisibleRegion()
+    	this.bindEvents();
+	},
 
-    	var source = document.createElement("source"); 
-		source.type = type;
-		source.src = src ;
-		this.view.appendChild(source);
-    },
+	calculateVisibleRegion:function(){
+		var vFOV = this.camera.fov * Math.PI / 180;        // convert vertical fov to radians
+		var height = 2 * Math.tan( vFOV / 2 ) * 100; // visible height
+
+		var aspect = window.innerWidth / window.innerHeight;
+		var width = height * aspect; 
+		this.planeMesh.scale.y = (width/100)
+		this.planeMesh.scale.x = (width/100)
+	},
+
+	initPixi:function(){
+
+	},
 
     bindEvents:function(){
-    	if(Detectizr.device.type=="desktop"){
-			this.container.addEventListener('mousemove', this.onMouseMove.bind(this), false);
-        	this.container.addEventListener('mousedown', this.onMouseDown.bind(this), false);
-        	this.container.addEventListener('mouseup', this.onMouseUp.bind(this), false);
+    	if(Detectizr.device.type == "desktop"){
+
+			this.eventDown = this.onMouseDown.bind(this);
+			this.eventMove = this.onMouseMove.bind(this);
+			this.eventUp = this.onMouseUp.bind(this);
+
+			this.container.addEventListener('mousemove', this.eventMove, false);
+        	this.container.addEventListener('mousedown', this.eventDown, false);
+        	this.container.addEventListener('mouseup', this.eventUp, false);
 		}else{
 			//this.view.addEventListener('click', app.onTab.bind(this), false);
- 			//this.view.addEventListener('touchmove',app.onTouchMove.bind(this), false); 
+
+			this.eventDown = this.onTouchStart.bind(this);
+			this.eventMove = this.onTouchMove.bind(this);
+			this.eventUp = this.onTouchEnd.bind(this);
+
+ 			this.container.addEventListener('touchstart',this.eventDown, false); 
+ 			this.container.addEventListener('touchmove',this.eventMove, false);
+ 			this.container.addEventListener('touchend',this.eventUp, false);
 		}
     },
 
     unBindEvents:function(){
-    	if(Detectizr.device.type=="desktop"){
-			this.container.removeEventListener('mousemove', this.onMouseMove.bind, false);
-        	this.container.removeEventListener('mousedown', this.onMouseDown, false);
-        	this.container.removeEventListener('mouseup', this.onMouseUp, false);
-		}else{
-			//this.view.addEventListener('click', app.onTab.bind(this), false);
- 			//this.view.addEventListener('touchmove',app.onTouchMove.bind(this), false); 
-		}
+		this.container.removeEventListener('mousemove',this.eventMove, false);
+        this.container.removeEventListener('mousedown', this.eventDown, false);
+        this.container.removeEventListener('mouseup', this.eventUp, false);
     },
     
     getVideoData:function(){
-    	var obj ={};
+    	var obj = {};
     	obj.top = this.view.getBoundingClientRect().top;
 		obj.left = this.view.getBoundingClientRect().left;
     	obj.width = this.view.offsetWidth/this.info.width;
@@ -92,8 +148,12 @@ Video.prototype = {
     },
 
     onMouseUp:function(event){
-        this.mouseDown = false;
-        this.stopTween = TweenMax.delayedCall(this.info.stopTime,function(){ this.canPlay = false }.bind(this));
+    	this.mouseDown = false;
+        var distance = this.info.speed * this.info.direction * 2
+        this.stopTween = TweenMax.to(this.info,this.info.stopTime,{ time:"+="+distance, ease: Power2.easeOut, overwrite:true,onComplete:function(){
+        	 this.canPlay = false
+        }.bind(this) });
+        
     },
 
     onMouseMove:function(event){
@@ -102,29 +162,54 @@ Video.prototype = {
             this.setVideoDirection();
         }
     },
+    
+    onTouchStart:function (event) {
+		this.mouseDown = true;
+		this.canPlay = true;
+		if(this.stopTween){
+			this.stopTween.kill();
+		}
+    },
 
     onTouchMove:function (event) {
     	this.mouse.x = (event.targetTouches[0].pageX / window.innerWidth );
     	this.setVideoDirection();
     },
     
-    onTab:function(event){
-        this.view.play();
-        this.view.pause();
-        this.container.removeEventListener('click', app.onTab, false);
-   	},
+    onTouchEnd:function (event) {
+    	this.mouseDown = false;
+        this.stopTween = TweenMax.delayedCall(3,function(){ alert("calls");this.canPlay = false }.bind(this));
+    },
+
 
    	/*---------------------------------------------------
 		FUNCTIONS
 	--------------------------------------------------*/
-	
+	addVideo:function(){
+		var vid = document.createElement("video");
+
+        vid.className = this.info.class;
+        vid.id = this.info.id;
+
+		vid.appendChild(this.addSource(this.webmSrc,"video/webm;"));
+		vid.appendChild(this.addSource(this.mp4Src,"video/mp4;"));
+		return vid;
+	},
+
+	addSource:function(src,type){
+		var source = document.createElement("source"); 
+		source.type = type;
+		source.src = src ;
+		return source; 
+    },
+
     setVideoDirection:function(){
 		if(this.mouse.x < this.mouse.oldPos){
-			this.info.direction = -1;
+			this.info.direction = 1;
 		}
 
         else{
-			this.info.direction = 1 ;        	
+			this.info.direction = -1 ;        	
         }  
 
 		var num = this.info.direction * this.info.speed;
@@ -136,6 +221,21 @@ Video.prototype = {
        	this.timeTween = TweenMax.to(this.info,this.info.vidEaseTime,{ time:"+="+num, ease: Power2.easeOut, overwrite:true });	
 
 		this.mouse.oldPos = this.mouse.x;
+	},
+	
+	renderGL:function(){
+		if(this.canPlay){
+			this.view.currentTime = this.info.time;
+			if(this.info.time < 0){
+				this.info.time = this.info.duration;
+			}
+			else{
+				if (this.info.time > this.info.duration){
+					this.info.time = 0;
+				} 
+			}
+		}
+		this.renderer.render(this.scene, this.camera);
 	},
 
 	render:function(){
