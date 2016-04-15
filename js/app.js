@@ -17,7 +17,7 @@ var app ={
 			app.stats = new Stats();
 			app.stats.setMode( 0 ); 
 
-			app.stats.domElement.style.position = 'absolute';
+			app.stats.domElement.style.position = 'fixed';
 			app.stats.domElement.style.left = '0px';
 			app.stats.domElement.style.top = '100px';
 
