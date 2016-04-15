@@ -21,7 +21,7 @@ var data = {
 		asfASFASFASFASFSAFAsfasfasf
 		book_tickets: "book tickets",
 		show_book_ticket_button: true,
-		keyart:"/img/keyart/logo.png",
+		keyart:"img/keyart/logo.png",
 	},
 	footer:{
 		legal: "legal",
