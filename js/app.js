@@ -15,27 +15,27 @@ var app ={
 
 	initLocalisation: function(){
 		// tap to start
-		$('#tabToStart').text(data.ui.tap_to_start);
+		document.getElementById('tabToStart').innerHTML = (data.ui.tap_to_start);
 
 		// trailer button
 		if(data.nav.show_trailer_button){
-			$('#loc-trailer').text(data.nav.trailer);
+			document.getElementById('loc-trailer').innerHTML = (data.nav.trailer);
 		} else {
-			$('#loc-trailer').css('display','none');
+			document.getElementById('loc-trailer').style.display = 'none';
 		}
 		
 		// book tickets 
 		if(data.nav.show_book_ticket_button){
-			$('#loc-book_tickets').text(data.nav.book_tickets);
+			document.getElementById('loc-book_tickets').innerHTML = (data.nav.book_tickets);
 		} else {
-			$('#loc-book_tickets').css('display','none');
+			document.getElementById('loc-book_tickets').style.display = 'none';
 		}
 
 		// legal button
 		if(data.footer.show_legal_button){
-			$('#loc-legal').text(data.footer.legal);
+			document.getElementById('loc-legal').innerHTML = (data.footer.legal);
 		} else {
-			$('#loc-legal').css('display','none');
+			document.getElementById('loc-legal').style.display = 'none';
 		}
 
 	},
