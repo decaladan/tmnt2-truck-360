@@ -36,7 +36,7 @@ AssetManager.prototype = {
 
 	getAsset:function(id){
 		return this.preload._loadedResults["" + id];
-    },
+	},
 
 	/*---------------------------------------------------
 		EVENT HANDLERS
@@ -45,19 +45,18 @@ AssetManager.prototype = {
 		this.dispatcher.dispatch("COMPLETE_EVENT");
 	},
 
-  	onProgress:function(){
-  		if(this.view){
-  			this.view.updateProgress(this.preload.progress * 100);	
-  		} 
-  		
+	onProgress:function(){
+		if(this.view){
+			this.view.updateProgress(this.preload.progress * 100);
+		}
 	},
 
 	onComplete:function(){
 		if(this.view){
-  			this.view.hide();
-  		}
-	},                                                                                                                                              
-	
+			this.view.hide();
+		}
+	},
+
 	handleFileError:function(){
 
 	},

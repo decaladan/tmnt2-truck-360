@@ -29,7 +29,7 @@ var data = {
 		[
 			{
 				id:1,
-				title:"Manhole cover on the front of the truck	",
+				title:"Manhole cover on the front of the truck",
 				copy: "Measuring 550mm in diameter and weighing up to 120KG (300lbs), NYC manhole covers arm the Turtles’ Tartaruga truck with a formidable projectile weapon",
 				content:"http://",
 			},
