@@ -2,14 +2,18 @@
 var settings = {
 	debug : true,
 	language : 'en',
-
+	music_on:false,
+	music_playing: false,
+	music_volume: 0.04,
+	music_loop:true,
 	manifest : {
 		path : "",
 		manifest: [
 				{id : "videoMp4", src : "vid/tmnt_truck2_720.mp4"},
 				{id : "videoWebm", src : "vid/tmnt_truck_480.webm"},
 				{id : "hotspot1", src : "img/hotspot/hotspot1.png"},
-				{id : "hotspot2", src : "img/hotspot/hotspot2.png"}
+				{id : "hotspot2", src : "img/hotspot/hotspot2.png"},
+				{id : "music_mp3", src : "sound/TMNT2_theme.mp3"},
 			]
 	},
 	videoData:{

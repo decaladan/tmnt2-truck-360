@@ -17,7 +17,7 @@ var data = {
 	},
 	nav:{
 		trailer: "trailer",
-		show_trailer_button: false,
+		show_trailer_button: true,
 		book_tickets: "book tickets",
 		show_book_ticket_button: true,
 		keyart:"img/keyart/logo.png",
@@ -25,13 +25,15 @@ var data = {
 	footer:{
 		legal: "legal",
 		show_legal_button: true,
+		legal_url:'http://',
+		loc_intl_release_dates_url:"http://www.teenagemutantninjaturtlesmovie.com/_apps/releasedates/release-dates.html",
 	},
 	hotspots:
 		[
 			{
 				id:1,
-				title:"Manhole cover on the front of the truck",
-				copy: "Measuring 550mm in diameter and weighing up to 120KG (300lbs), NYC manhole covers arm the Turtles’ Tartaruga truck with a formidable projectile weapon",
+				title:"Sewer cover on the front of the truck",
+				copy: "Measuring 550mm in diameter and weighing up to 120KG (300lbs), NYC sewer covers arm the Turtles’ Tartaruga Brothers truck with a formidable projectile weapon",
 				content:"http://",
 			},
 			{
@@ -42,14 +44,14 @@ var data = {
 			},
 			{
 				id:3,
-				title:"The mechanical nun-chucks on each side",
-				copy: "Built specifically for Michelangelo, these mechanical nun-chucks are controlled by robot arms inside the truck and allow the Turtles to defend themselves against hostile vehicles",
+				title:"The mechanical nunchucks on each side",
+				copy: "Built specifically for Michelangelo, the Nunchuck Giganticus are controlled by robot arms inside the truck and allow the Turtles to defend themselves against hostile vehicles",
 				content:"http://",
 			},
 			{
 				id:4,
 				title:"The exhausts on both sides",
-				copy: "While it may appear to be a garbage truck at first glance, everything about the Tartaruga brothers truck has been upgraded, including the engine. With an output of (TBC) bhp, the Turtles can chase their enemies with a surprising turn of speed",
+				copy: "While it may appear to be a garbage truck at first glance, everything about the Tartaruga Brothers truck has been upgraded. With a supercharged engine, the Turtles can chase their enemies with a surprising turn of speed.",
 				content:"http://",
 			},
 			{
@@ -61,45 +63,47 @@ var data = {
 			{
 				id:6,
 				title:"The solar panels on the top (near the additional light cluster)",
-				copy: "Donatello has equipped the Tartaruga with a myriad of electronic systems, all of which require power to run. The solar panels on top of the truck allow the Turtles to use all the systems they need to protect New York City",
+				copy: "Donatello has equipped the Tartaruga with a myriad of electronic systems, all of which require power to run. The solar panels on top of the truck allow the Turtles to use all the systems they need to protect the city",
 				content:"http://",
 			},
 			{
 				id:7,
-				title:"The 'Tartaruga brothers' written on both sides",
-				copy: "The Italian word for “Turtle” and the name of the truck proudly displayed on each side, allows the Turtles to venture out into the city under the pseudonym of a family business",
+				title:"The 'Tartaruga Brothers' written on both sides",
+				copy: "The Italian word for “Turtle” paired with the word “Brothers” is proudly displayed on each side, allows the Turtles to venture out into the city under the pseudonym of a family business",
 				content:"http://",
 			},
 			{
 				id:8,
 				title:"The left and right cabin doors",
-				copy: "Take a look inside the Tartaruga truck and discover how it’s not just a tank, it’s a mobile haven for the Turtles, providing them with not just with all the info they need to protect NYC but also allows them to kick back and relax in-between saving the people of New York",
+				copy: "Take a look inside the Tartaruga Brothers truck and discover how it’s not just an ordinary garbage truck. It in fact becomes their mobile lair, providing the Turtles with all the info they need to protect the city, while maintaining their anonymity.",
 				content:"http://",
 			},
 			{
 				id:9,
-				title:"Inside the truck – the nun-chuck control arms",
-				copy: "Michelangelo’s weapon of choice are nun-chucks, especially when they are giant mechanical ones attached to a speeding truck.",
+				title:"Inside the truck – the nunchuck control arms",
+				copy: "Michelangelo’s weapon of choice are nunchucks, especially when they are giant mechanical ones (a.k.a ‘The Nunchuck Giganticus’) attached to a speeding truck.",
+				content:"http://",
+			},
+		],
+	interior_hotspots:
+		[
+			{
+				id:1,
+				title:"Inside the truck – Tracking systems",
+				copy: "Donatello has equipped the Tartaruga Brothers truck with state of the art tracking systems so the Turtles can come to the rescue any time.",
 				content:"http://",
 			},
 			{
-				id:10,
-				title:"Inside the truck – tracking systems",
-				copy: "Donatello has equipped the Tartaruga truck with state of the art tracking systems so the Turtles can find trouble whenever someone needs saving.",
+				id:2,
+				title:"Inside the truck – Pizza Finder",
+				copy: "The Turtles know their pizza and this monitor allows them to keep track of their favorite pizza parlors all over town.",
 				content:"http://",
 			},
 			{
-				id:11,
-				title:"Inside the truck – pizza finder",
-				copy: "The Turtles know their pizza. ",
+				id:3,
+				title:"Inside the truck – Battle View",
+				copy: "Using the battle view monitor, the Turtles are able to assess their environment and pinpoint the exact locations of their enemies.",
 				content:"http://",
 			},
-			{
-				id:12,
-				title:"Inside the truck – battle view",
-				copy: "TBC – is this used in the film?",
-				content:"http://",
-			},
-
 		],
 };

@@ -41,6 +41,9 @@ var app ={
 			document.getElementById('loc-legal').style.display = 'none';
 		}
 
+		// international release dates:
+		document.getElementById('loc-release_dates').href = data.footer.loc_intl_release_dates_url;
+
 	},
 	
 	intiStats:function(){
@@ -71,12 +74,18 @@ var app ={
 	  EVENT HANDLERS
 	  --------------------------------------------------*/
 	onAssetsReady:function(event){
+		app.initSound();
 		app.initVideo();
 		app.initHotSpots();
 		app.initOverlay();
 		app.resize();
 		app.bindEvents();
 		
+	},
+
+	initSound:function(){
+		app.sound = new SoundPlayer();
+		app.sound.init();
 	},
 
 	resize:function(event){
