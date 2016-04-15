@@ -53,7 +53,7 @@ AssetManager.prototype = {
 
 	onComplete:function(){
 		if(this.view){
-			this.view.hide();
+			this.view.outro();
 		}
 	},
 
