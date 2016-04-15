@@ -7,7 +7,9 @@ PreloadView = function() {
 };
 
 PreloadView.prototype = {
+    
     constructor : PreloadView,
+
 	/*---------------------------------------------------
 		INITIALIZER
 	--------------------------------------------------*/
@@ -16,29 +18,13 @@ PreloadView.prototype = {
     	 this.bindEvents();   
     },
 
-  	/*---------------------------------------------------
-		EVENT HANDLERS
+    /*---------------------------------------------------
+		SUPPOSED PUBLIC METHODS
 	--------------------------------------------------*/
-	onTabTostart:function(event){
-		this.outro();
-	},
-	/*--------------------------------------------------*/
-	
-	intro:function(){
-		this.dispatcher.dispatch("INTRO_DONE_EVENT");
-	},
 
 	updateProgress:function(prog){
 		$(this.view).find("info-progress").html(prog);
 	},
-	
-	bindEvents:function(){
-		document.getElementById("tabToStart").addEventListener("click",this.onTabTostart.bind(this));
-	},	
-    
-    show:function(){
-
-    },
 
     hide:function(){
     	if(Detectizr.device.type == "desktop"){
@@ -48,8 +34,33 @@ PreloadView.prototype = {
     	}
     },
 
+	/*--------------------------------------------------*/
+
+  	/*---------------------------------------------------
+		EVENT HANDLERS
+	--------------------------------------------------*/
+
+	onTabTostart:function(event){
+		this.outro();
+	},
+
+	/*--------------------------------------------------*/
+
+	/*---------------------------------------------------
+		FUNCTIONS 
+	--------------------------------------------------*/
+
+	bindEvents:function(){
+		document.getElementById("tabToStart").addEventListener("click",this.onTabTostart.bind(this));
+	},
+
+    intro:function(){
+		this.dispatcher.dispatch("INTRO_DONE_EVENT");
+	},
+
     outro:function(){
 		this.view.style.display = "none";
 		this.dispatcher.dispatch("OUTRO_DONE_EVENT");
 	}
+	/*--------------------------------------------------*/
 };

@@ -23,137 +23,55 @@ Video.prototype = {
 	/*---------------------------------------------------
 		INITIALIZER
 	--------------------------------------------------*/
-    
-    init:function(){
-    	this.view = this.addVideo()
-        
 
-		if(this.container) {
-			this.container.appendChild(this.view);
-		}
-
-		if(Detectizr.device.type != "desktop"){
-			this.view.load();
-			this.view.play();
-			this.view.pause();
-		}
-		
-		this.bindEvents();
-	},
-	
-	initGL:function(){
-		this.view = this.addVideo();
-		if(Detectizr.device.type != "desktop"){
-			if(Detectizr.device.model == "iphone"){
-				this.view.load();
-				this.view.play();
-				this.view.pause()
-			}else{
-				this.view.load();
-				this.view.play();
-				TweenMax.delayedCall(0.3,function(){this.view.currentTime=0;this.view.pause();}.bind(this));
-			}			
-			
-			//TweenMax.delayedCall(1,function(){this.view.pause()}.bind(this))
-		}
-		
-		this.camera = new THREE.PerspectiveCamera( 50, window.innerWidth / window.innerHeight, 1, 100 );
-		this.camera.position.z = 100;
-
-		this.scene = new THREE.Scene();
-		
-		this.renderer = new THREE.WebGLRenderer( { antialias: false } );
-		this.renderer.setPixelRatio( window.devicePixelRatio );
-		this.renderer.setSize( window.innerWidth, window.innerHeight );
-		
-		this.container.appendChild( this.renderer.domElement );
-		
-		this.texture = new THREE.VideoTexture( this.view );
-		this.texture.minFilter = THREE.LinearFilter;
-		this.texture.magFilter = THREE.LinearFilter;
-		this.texture.format = THREE.RGBFormat;
-		this.texture.needsUpdate = true;
-		var planeGeo = new THREE.PlaneBufferGeometry( 100,100 );
-   		var vidMat = new THREE.MeshBasicMaterial( { color: 0xffffff,map:this.texture } );
-   		vidMat.needsUpdate = true;
-    
-    	this.planeMesh = new THREE.Mesh( planeGeo, vidMat );
-    	this.scene.add(this.planeMesh);
-    	this.calculateVisibleRegion()
+	init:function(){
+		this.addVideo();
+		this.initGL()
     	this.bindEvents();
 	},
 
-	calculateVisibleRegion:function(){
-		var aspect = window.innerWidth / window.innerHeight;
-
-		var vFOV = this.camera.fov * Math.PI / 180; 
-		var GLheight = 2 * Math.tan( vFOV / 2 ) * 100;
-
-		var hFOV = 2 * Math.atan( Math.tan( vFOV / 2 ) * aspect );
-		var GLwidth  = 2 * Math.tan( ( hFOV / 2 ) ) * 100;
-
-		console.log("height--"+ GLheight)
-		console.log("width--"+ GLwidth)
-		console.log("aspect--"+ aspect)
- 		var ratio;
- 		if(GLheight<GLwidth){
- 			ratio = GLheight * aspect;
- 			console.log("wider"+ ratio)
- 		}else{
-			ratio = GLwidth / aspect;
- 			console.log("higher"+ ratio)
- 		}
-
-		this.planeMesh.scale.y = (ratio/100)
-		this.planeMesh.scale.x = (ratio/100)
-	},
-
-	initPixi:function(){
-
-	},
-
-    bindEvents:function(){
-    	if(Detectizr.device.type == "desktop"){
-
-			this.eventDown = this.onMouseDown.bind(this);
-			this.eventMove = this.onMouseMove.bind(this);
-			this.eventUp = this.onMouseUp.bind(this);
-
-			this.container.addEventListener('mousemove', this.eventMove, false);
-        	this.container.addEventListener('mousedown', this.eventDown, false);
-        	this.container.addEventListener('mouseup', this.eventUp, false);
-		}else{
-			//this.view.addEventListener('click', app.onTab.bind(this), false);
-
-			this.eventDown = this.onTouchStart.bind(this);
-			this.eventMove = this.onTouchMove.bind(this);
-			this.eventUp = this.onTouchEnd.bind(this);
-
- 			this.container.addEventListener('touchstart',this.eventDown, false); 
- 			this.container.addEventListener('touchmove',this.eventMove, false);
- 			this.container.addEventListener('touchend',this.eventUp, false);
-		}
-    },
-
-    unBindEvents:function(){
-		this.container.removeEventListener('mousemove',this.eventMove, false);
-        this.container.removeEventListener('mousedown', this.eventDown, false);
-        this.container.removeEventListener('mouseup', this.eventUp, false);
-    },
+    /*---------------------------------------------------
+        SUPPOSED PUBLIC METHODS
+    --------------------------------------------------*/
     
     getVideoData:function(){
     	var obj = {};
-    	obj.top = this.view.getBoundingClientRect().top;
-		obj.left = this.view.getBoundingClientRect().left;
-    	obj.width = this.view.offsetWidth/this.info.width;
-    	obj.height = this.view.offsetHeight/this.info.height;
+    	if(this.aspect > 1){
+    		obj.width = window.innerWidth / this.info.width;
+    		obj.height = obj.width;
+    		obj.top  = - (window.innerWidth - window.innerHeight) / 2;
+    		obj.left = 0;
+		}else{
+			obj.height = window.innerHeight / this.info.width;
+    		obj.width = obj.height ;
+    		obj.top  = 0;
+    		obj.left =  - (window.innerHeight - window.innerWidth) / 2;
+    	}
     	obj.fps = this.info.fps;
+
     	return obj;
     },
+
+    bindEvents:function(){
+    	this.eventDown = this.onMouseDown.bind(this);
+    	this.eventUp = this.onMouseUp.bind(this);
+    	this.eventMove = this.onMouseMove.bind(this);
+  		
+  		this.view.addEventListener((Detectizr.device.type == "desktop" ? "mousemove" : "touchmove"), this.eventMove, false);
+        this.view.addEventListener((Detectizr.device.type == "desktop" ? "mousedown" : "touchstart"), this.eventDown, false);
+        this.view.addEventListener((Detectizr.device.type == "desktop" ? "mouseup" : "touchend"), this.eventUp, false);
+	},
+
+    unBindEvents:function(){
+    	this.view.removeEventListener((Detectizr.device.type == "desktop" ? "mousemove" : "touchmove"), this.eventMove, false);
+        this.view.removeEventListener((Detectizr.device.type == "desktop" ? "mousedown" : "touchstart"), this.eventDown, false);
+        this.view.removeEventListener((Detectizr.device.type == "desktop" ? "mouseup" : "touchend"), this.eventUp, false);
+	},
 
     /*---------------------------------------------------
 		EVENT HANDLERS
 	--------------------------------------------------*/
+
 	onMouseDown:function(event){
         this.mouseDown = true;
         this.canPlay = true;
@@ -164,51 +82,36 @@ Video.prototype = {
 
     onMouseUp:function(event){
     	this.mouseDown = false;
-        var distance = this.info.speed * this.info.direction * 2
-        this.stopTween = TweenMax.to(this.info,this.info.stopTime,{ time:"+="+distance, ease: Power2.easeOut, overwrite:true,onComplete:function(){
-        	 this.canPlay = false
-        }.bind(this) });
-        
-    },
+ 	},
+
 
     onMouseMove:function(event){
-       	if(this.mouseDown){
-			this.mouse.x = (event.clientX / window.innerWidth );
+    	if(this.mouseDown){
+			this.mouse.x = ((Detectizr.device.type == "desktop" ? event.clientX :event.targetTouches[0].pageX) / window.innerWidth );
             this.setVideoDirection();
         }
     },
-    
-    onTouchStart:function (event) {
-		this.mouseDown = true;
-		this.canPlay = true;
-		if(this.stopTween){
-			this.stopTween.kill();
-		}
-    },
 
-    onTouchMove:function (event) {
-    	this.mouse.x = (event.targetTouches[0].pageX / window.innerWidth );
-    	this.setVideoDirection();
+    resize:function(){
+		this.calculateVisibleRegion();
+    	this.renderer.setSize(window.innerWidth, window.innerHeight);
+    	this.camera.aspect = window.innerWidth / window.innerHeight;
+    	this.camera.updateProjectionMatrix();
     },
-    
-    onTouchEnd:function (event) {
-    	this.mouseDown = false;
-        this.stopTween = TweenMax.delayedCall(3,function(){ alert("calls");this.canPlay = false }.bind(this));
-    },
-
 
    	/*---------------------------------------------------
 		FUNCTIONS
 	--------------------------------------------------*/
 	addVideo:function(){
-		var vid = document.createElement("video");
+		this.video =  document.createElement("video");
 
-        vid.className = this.info.class;
-        vid.id = this.info.id;
+		this.video.className = this.info.class;
+        this.video.id = this.info.id;
 
-		vid.appendChild(this.addSource(this.webmSrc,"video/webm;"));
-		vid.appendChild(this.addSource(this.mp4Src,"video/mp4;"));
-		return vid;
+		this.video.appendChild(this.addSource(this.webmSrc,"video/webm;"));
+		this.video.appendChild(this.addSource(this.mp4Src,"video/mp4;"));
+		
+		this.videoHack();
 	},
 
 	addSource:function(src,type){
@@ -217,6 +120,74 @@ Video.prototype = {
 		source.src = src ;
 		return source; 
     },
+    
+    videoHack:function(){
+		if(Detectizr.device.type != "desktop"){
+			this.video.load();
+			this.video.play();
+			if(Detectizr.device.model == "iphone"){
+				this.video.pause();
+				this.video.currentTime = 0;
+			}else{
+				TweenMax.delayedCall(0.3,function(){
+					this.video.currentTime = 0;
+					this.video.pause();}.bind(this)
+				);
+			}			
+		}
+    },
+
+    initGL:function(){
+    	this.camera = new THREE.PerspectiveCamera( this.info.lensSize, window.innerWidth / window.innerHeight, this.info.cameraNear, this.info.cameraFar );
+		this.camera.position.z = this.info.cameraDistance;
+
+		this.scene = new THREE.Scene();
+		
+		this.renderer = new THREE.WebGLRenderer( { antialias: false } );
+		this.renderer.setPixelRatio( window.devicePixelRatio );
+		this.renderer.setSize( window.innerWidth, window.innerHeight );
+		
+		this.container.appendChild( this.renderer.domElement );
+		this.view = this.renderer.domElement;
+
+		this.texture = new THREE.VideoTexture( this.video );
+		this.texture.minFilter = THREE.LinearFilter;
+		this.texture.magFilter = THREE.LinearFilter;
+		this.texture.format = THREE.RGBFormat;
+		this.texture.needsUpdate = true;
+
+		var planeGeo = new THREE.PlaneBufferGeometry( this.info.meshSize,this.info.meshSize );
+   		var vidMat = new THREE.MeshBasicMaterial( { color: 0xffffff,map:this.texture } );
+   		vidMat.needsUpdate = true;
+    
+    	this.planeMesh = new THREE.Mesh( planeGeo, vidMat );
+    	this.scene.add(this.planeMesh);
+
+
+    	this.calculateVisibleRegion();
+
+		this.resize();
+    },
+
+	calculateVisibleRegion:function(){
+		this.aspect = window.innerWidth / window.innerHeight;
+
+		var vFOV = this.camera.fov * Math.PI / 180; 
+		var GLheight = 2 * Math.tan( vFOV / 2 ) * this.info.cameraDistance;
+
+		var hFOV = 2 * Math.atan( Math.tan( vFOV / 2 ) * this.aspect );
+		var GLwidth  = 2 * Math.tan( ( hFOV / 2 ) ) * this.info.cameraDistance;
+
+ 		var ratio;
+ 		if(GLheight < GLwidth){
+ 			ratio = GLheight * this.aspect;
+ 		}else{
+			ratio = GLwidth / this.aspect;
+ 		}
+
+		this.planeMesh.scale.y = (ratio / this.info.meshSize);
+		this.planeMesh.scale.x = (ratio / this.info.meshSize);
+	},
 
     setVideoDirection:function(){
 		if(this.mouse.x < this.mouse.oldPos){
@@ -233,29 +204,14 @@ Video.prototype = {
 			this.timeTween.kill();       		
        	}
 
-       	this.timeTween = TweenMax.to(this.info,this.info.vidEaseTime,{ time:"+="+num, ease: Power2.easeOut, overwrite:true });	
+       	this.timeTween = TweenMax.to(this.info,this.info.vidEaseTime,{ time:"+=" + num, ease: Power2.easeOut, overwrite:true });	
 
 		this.mouse.oldPos = this.mouse.x;
 	},
 	
-	renderGL:function(){
-		if(this.canPlay){
-			this.view.currentTime = this.info.time;
-			if(this.info.time < 0){
-				this.info.time = this.info.duration;
-			}
-			else{
-				if (this.info.time > this.info.duration){
-					this.info.time = 0;
-				} 
-			}
-		}
-		this.renderer.render(this.scene, this.camera);
-	},
-
 	render:function(){
 		if(this.canPlay){
-			this.view.currentTime = this.info.time;
+			this.video.currentTime = this.info.time;
 			if(this.info.time < 0){
 				this.info.time = this.info.duration;
 			}
@@ -265,6 +221,9 @@ Video.prototype = {
 				} 
 			}
 		}
+
+		this.renderer.render(this.scene, this.camera);
 	}
+
 };
 
