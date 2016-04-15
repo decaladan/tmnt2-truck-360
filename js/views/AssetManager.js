@@ -47,7 +47,7 @@ AssetManager.prototype = {
 
   	onProgress:function(){
   		if(this.view){
-  			this.view.updateProgress(this.preload.progress * 100);	
+  			this.view.updateProgress(Math.round(this.preload.progress * 100));	
   		} 
   		
 	},

@@ -14,6 +14,8 @@ Video = function(info,container) {
 	this.mouse.oldPos = 0;
 	this.canPlay = false;
 	this.mouseDown = false;
+
+	this.dispatcher = new Dispatcher();
 };
 
 Video.prototype = {
@@ -99,12 +101,17 @@ Video.prototype = {
     	this.camera.updateProjectionMatrix();
     },
 
+    onVideoReady:function(){
+    	this.dispatcher.dispatch("VIDEO_READY");
+    },
+
    	/*---------------------------------------------------
 		FUNCTIONS
 	--------------------------------------------------*/
 	addVideo:function(){
 		this.video =  document.createElement("video");
-
+		this.video.oncanplay = this.onVideoReady.bind(this);
+		
 		this.video.className = this.info.class;
         this.video.id = this.info.id;
 

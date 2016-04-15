@@ -73,7 +73,7 @@ var app ={
 		app.initOverlay();
 		app.resize();
 		app.bindEvents();
-		app.animate();
+		
 	},
 
 	resize:function(event){
@@ -90,6 +90,10 @@ var app ={
 		app.video.bindEvents();
 	},
 
+	onVideoReady:function(event){
+		app.animate();
+	},
+
 	/*--------------------------------------------*/  
 
 	
@@ -102,6 +106,7 @@ var app ={
 		app.video = new Video(settings.videoData,app.container);
 		app.video.mp4Src = app.preloader.getAsset("videoMp4").src;
 	    app.video.webmSrc = app.preloader.getAsset("videoWebm").src;
+	    app.video.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
 		app.video.init();
 	},
 

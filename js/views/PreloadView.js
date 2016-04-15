@@ -23,7 +23,7 @@ PreloadView.prototype = {
 	--------------------------------------------------*/
 
 	updateProgress:function(prog){
-		$(this.view).find("info-progress").html(prog);
+		$("#percentage").html(prog+"%");
 	},
 
     hide:function(){

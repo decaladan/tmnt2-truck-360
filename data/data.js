@@ -13,7 +13,7 @@ var data = {
 		fb_image:'',
 	},
 	ui:{
-		tap_to_start:'tap to start'
+		tap_to_start:'tap'
 	},
 	nav:{
 		trailer: "trailer",
