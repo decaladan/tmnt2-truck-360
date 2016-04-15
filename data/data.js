@@ -17,7 +17,8 @@ var data = {
 	},
 	nav:{
 		trailer: "trailer",
-		show_trailer_button: true,
+		show_trailer_button: false,
+		asfASFASFASFASFSAFAsfasfasf
 		book_tickets: "book tickets",
 		show_book_ticket_button: true,
 		keyart:"/img/keyart/logo.png",
