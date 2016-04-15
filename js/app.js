@@ -17,6 +17,9 @@ var app ={
 		// tap to start
 		document.getElementById('tabToStart').innerHTML = (data.ui.tap_to_start);
 
+		//key art
+		document.getElementById('loc-keyart').src = data.nav.keyart;
+
 		// trailer button
 		if(data.nav.show_trailer_button){
 			document.getElementById('loc-trailer').innerHTML = (data.nav.trailer);
