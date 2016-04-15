@@ -26,6 +26,13 @@ PreloadView.prototype = {
 		$(this.view).find(".info-progress").html(Math.floor(prog)+'%');
 	},
 
+	hide:function(){
+		if(Detectizr.device.type == "desktop"){
+			this.outro();
+		}else{
+			document.getElementById("tabToStart").style.display = "block";
+		}
+	},
 
 	/*--------------------------------------------------*/
 
