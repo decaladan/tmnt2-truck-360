@@ -1,6 +1,7 @@
 Hotspots = function(data,container,fps) {
     this.data = data;
     this.view = document.getElementById("hotspotHolder");
+    this.navView = document.getElementById("hotspotNav"); /*Should have its own class,but maybe too much */
     this.videoData;
     this.dispatcher = new Dispatcher();
 };
@@ -30,7 +31,13 @@ Hotspots.prototype = {
     
     onHotspotClick:function(event){
         var index = event.target.getAttribute("data-index");
+        alert(index)
         this.dispatcher.dispatch("HOTSPOT_CLICK",index);
+    },
+    
+    onNavClick : function (event){
+        var index = event.target.getAttribute("data-index");
+        this.dispatcher.dispatch("HOTSPOT_NAV_CLICK",this.data.hotspots[index].timeStamp);
     },
 
     /*--------------------------------------------------*/
@@ -40,6 +47,19 @@ Hotspots.prototype = {
     --------------------------------------------------*/
 
     addHotspot:function(element, index){
+        this.addHotspotMenuButton(element, index);
+        this.addHotspotButton(element, index);
+    },
+    
+    addHotspotMenuButton:function(element, index){
+        var btn = document.createElement("li");
+        btn.className = this.data.navBtnClass; 
+        btn.setAttribute('data-index', index);
+        btn.addEventListener("click",this.onNavClick.bind(this))
+        this.navView.appendChild(btn);
+    },
+
+    addHotspotButton:function(element, index){
         element.img.id = element.img.title = "hotspot" + index;
         element.img.className = element.class;
         element.img.setAttribute('data-index', index);
