@@ -8,8 +8,36 @@ var app ={
 	  --------------------------------------------------*/
 	init:function(){
 		FastClick.attach(document.body);
+		app.initLocalisation();
 		app.intiStats();
 		app.initPreload();
+	},
+
+	initLocalisation: function(){
+		// tap to start
+		$('#tabToStart').text(data.ui.tap_to_start);
+
+		// trailer button
+		if(data.nav.show_trailer_button){
+			$('#loc-trailer').text(data.nav.trailer);
+		} else {
+			$('#loc-trailer').css('display','none');
+		}
+		
+		// book tickets 
+		if(data.nav.show_book_ticket_button){
+			$('#loc-book_tickets').text(data.nav.book_tickets);
+		} else {
+			$('#loc-book_tickets').css('display','none');
+		}
+
+		// legal button
+		if(data.footer.show_legal_button){
+			$('#loc-legal').text(data.footer.legal);
+		} else {
+			$('#loc-legal').css('display','none');
+		}
+
 	},
 	
 	intiStats:function(){
@@ -93,7 +121,7 @@ var app ={
 	},
 
 	bindEvents:function(){
-		window.addEventListener("resize", app.resize)
+		window.addEventListener("resize", app.resize);
 	},
 
 

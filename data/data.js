@@ -12,6 +12,19 @@ var data = {
 		fb_description:'',
 		fb_image:'',
 	},
+	ui:{
+		tap_to_start:'tap to start'
+	},
+	nav:{
+		trailer: "trailer",
+		show_trailer_button: true,
+		book_tickets: "book tickets",
+		show_book_ticket_button: true,
+	},
+	footer:{
+		legal: "legal",
+		show_legal_button: true,
+	},
 	hotspots:
 		[
 			{

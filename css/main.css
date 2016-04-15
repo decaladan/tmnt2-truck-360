@@ -230,6 +230,13 @@ footer li{
     margin-top: 2rem;
 }
 
+footer .flags{
+    background-image: url('/img/intl/intl_flags.png');
+    width: 156px;
+    height: 13px;
+    display: block;
+}
+
 
 
 /* ==========================================================================
