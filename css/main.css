@@ -229,7 +229,7 @@ footer li{
 }
 
 footer .flags{
-    background-image: url('/img/intl/intl_flags.png');
+    background-image: url('../img/intl/intl_flags.png');
     width: 156px;
     height: 13px;
     display: block;
