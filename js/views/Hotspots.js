@@ -31,7 +31,6 @@ Hotspots.prototype = {
     
     onHotspotClick:function(event){
         var index = event.target.getAttribute("data-index");
-        alert(index)
         this.dispatcher.dispatch("HOTSPOT_CLICK",index);
     },
     

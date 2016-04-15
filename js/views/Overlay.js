@@ -24,13 +24,12 @@ Overlay.prototype = {
 	show:function(index){
 		this.view.style.display = "block";
 		this.insertCopy(index);
+		console.log(index);
 	},
 
 	insertCopy:function(index){
-		console.log(data.hotspots[0].title);
-		this.view.getElementsByTagName("H1")[0].innerHTML = data.hotspots[0].title;
-		this.view.getElementsByTagName("P")[0].innerHTML = data.hotspots[0].copy;
-		console.log(data.hotspots[0].copy);
+		this.view.getElementsByTagName("H1")[0].innerHTML = data.hotspots[index].title;
+		this.view.getElementsByTagName("P")[0].innerHTML = data.hotspots[index].copy;
 	},
 
 	/*--------------------------------------------------*/
