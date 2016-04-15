@@ -70,6 +70,25 @@ Video.prototype = {
         this.view.removeEventListener((Detectizr.device.type == "desktop" ? "mouseup" : "touchend"), this.eventUp, false);
 	},
 
+	playTo:function(time){
+		//this.unBindEvents();
+		
+		var value1 = this.video.currentTime - time;
+		var value2a = this.info.duration - this.video.currentTime;
+		value2 = value2a + time;
+
+		if(value1<value2){
+			var val = (value1*8)/24
+			this.timeTween = TweenMax.to(this.info,val,{ time:"-=" + value1, ease: Power2.easeOut, overwrite:true });	
+		}else{
+			alert(value2)
+			var val = (value2*8)/24;
+			this.timeTween = TweenMax.to(this.info,val,{ time:"+=" + value2, ease: Power2.easeOut, overwrite:true });	
+		}
+		
+			
+	},
+
     /*---------------------------------------------------
 		EVENT HANDLERS
 	--------------------------------------------------*/

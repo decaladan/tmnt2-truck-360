@@ -28,7 +28,8 @@ var settings = {
  		cameraDistance : 100,
  		camearNear : 0,
  		cameraFar : 100,
- 		lensSize : 50
+ 		lensSize : 50,
+ 		loopTime : 2
 	},
 	
 	fps : {
@@ -43,6 +44,7 @@ var settings = {
 	hotspotData : {
 			id : "hotspotHolder", 
 			class : "hotspots",
+			navBtnClass : "hotspotNav-button", 
 			hotspots:[{
 					timeStamp : 0,
 					class : "hotspot",

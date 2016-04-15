@@ -97,6 +97,11 @@ var app ={
 		app.animate();
 	},
 
+	onHotSpotNavClicked:function(event,time){
+		app.video.playTo(time)
+
+	},
+
 	/*--------------------------------------------*/  
 
 	
@@ -116,6 +121,8 @@ var app ={
 	initHotSpots:function(){
 		app.hotspots = new Hotspots(settings.hotspotData,app.container);
 		app.hotspots.dispatcher.addEventlistener("HOTSPOT_CLICK",app.onHotSpotClicked);
+		app.hotspots.dispatcher.addEventlistener("HOTSPOT_NAV_CLICK",app.onHotSpotNavClicked);
+
 		app.hotspots.videoData = app.video.getVideoData();
 		console.log(app.hotspots.videoData)
 		app.hotspots.data.hotspots.forEach( function(element){
