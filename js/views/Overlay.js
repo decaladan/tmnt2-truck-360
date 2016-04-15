@@ -12,18 +12,22 @@ Overlay.prototype = {
 	/*---------------------------------------------------
 		INITIALIZER
 	--------------------------------------------------*/
+
     init:function(){
         this.bindEvents();
     },
-    
-    bindEvents:function(){
-    	this.view.addEventListener("click",this.onOverlayClosed.bind(this));
-    },
 
-    /*---------------------------------------------------
-		GETTERS
+	/*---------------------------------------------------
+		SUPPOSED PUBLIC METHODS
 	--------------------------------------------------*/
 
+    show:function(){
+    	this.view.style.display = "block";
+    },
+
+	/*--------------------------------------------------*/
+
+	
     /*---------------------------------------------------
 		EVENT HANDLERS
 	--------------------------------------------------*/
@@ -34,8 +38,9 @@ Overlay.prototype = {
 	/*---------------------------------------------------
 		FUNCTIONS 
 	--------------------------------------------------*/
-    show:function(){
-    	this.view.style.display = "block";
+
+	bindEvents:function(){
+    	this.view.addEventListener("click",this.onOverlayClosed.bind(this));
     },
 
     hide:function(){

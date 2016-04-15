@@ -11,19 +11,23 @@ var settings = {
 				{id : "hotspot1", src : "img/hotspot/hotspot.png"}
 			]
 	},
-	
 	videoData:{
 		id : "bgvid",
 		class :  "fullscreen-bg__video",
 		width : 720,
 		height : 720,
-		stopTime : 0.8,
+		stopTime : 0.1,
 		vidEaseTime : 0.4,
 		direction : 0,
 		duration : 24.05,
 		time : 0,
 		speed : 0.5,
-		fps:30
+		fps : 30,
+		meshSize : 100,
+ 		cameraDistance : 100,
+ 		camearNear : 0,
+ 		cameraFar : 100,
+ 		lensSize : 50
 	},
 	
 	fps : {

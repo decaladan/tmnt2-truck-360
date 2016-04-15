@@ -35,7 +35,7 @@ AssetManager.prototype = {
 	--------------------------------------------------*/
 
 	getAsset:function(id){
-		return this.preload._loadedResults[""+id];
+		return this.preload._loadedResults["" + id];
     },
 
 	/*---------------------------------------------------
@@ -47,7 +47,7 @@ AssetManager.prototype = {
 
   	onProgress:function(){
   		if(this.view){
-  			this.view.updateProgress(this.preload.progress*100);	
+  			this.view.updateProgress(this.preload.progress * 100);	
   		} 
   		
 	},
@@ -55,7 +55,6 @@ AssetManager.prototype = {
 	onComplete:function(){
 		if(this.view){
   			this.view.hide();
-  			this.unbindEvents();	
   		}
 	},                                                                                                                                              
 	
@@ -77,12 +76,6 @@ AssetManager.prototype = {
 		this.preload.on("error", this.handleFileError.bind(this));
 	},
 
-	unbindEvents:function(){
-		this.preload.off("progress", this.onProgress.bind(this));
-		this.preload.off("complete",this.onComplete.bind(this));
-		this.preload.off("error", this.handleFileError.bind(this));
-	},
-	
 	/*---------------------------------------------------*/
 
 };

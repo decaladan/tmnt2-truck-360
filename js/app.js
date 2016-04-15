@@ -77,6 +77,7 @@ var app ={
 	},
 
 	resize:function(event){
+		app.video.resize();
 		app.hotspots.videoData = app.video.getVideoData();
 	}, 
 
@@ -86,7 +87,7 @@ var app ={
 	}, 
 
 	onOverlayClosed:function(event){
-		//app.video.bindEvents();
+		app.video.bindEvents();
 	},
 
 	/*--------------------------------------------*/  
@@ -101,13 +102,14 @@ var app ={
 		app.video = new Video(settings.videoData,app.container);
 		app.video.mp4Src = app.preloader.getAsset("videoMp4").src;
 	    app.video.webmSrc = app.preloader.getAsset("videoWebm").src;
-		app.video.initGL();
+		app.video.init();
 	},
 
 	initHotSpots:function(){
 		app.hotspots = new Hotspots(settings.hotspotData,app.container);
 		app.hotspots.dispatcher.addEventlistener("HOTSPOT_CLICK",app.onHotSpotClicked);
 		app.hotspots.videoData = app.video.getVideoData();
+		console.log(app.hotspots.videoData)
 		app.hotspots.data.hotspots.forEach( function(element){
 			element.img = app.preloader.getAsset(element.manifestId);
 		});
@@ -134,8 +136,8 @@ var app ={
 		settings.fps.delta = settings.fps.now - settings.fps.then;
 		if (settings.fps.delta > settings.fps.interval) {
 			if(settings.debug) app.stats.update();
-			app.video.renderGL();
-			app.hotspots.render(app.video.view.currentTime);
+			app.video.render();
+			app.hotspots.render(app.video.video.currentTime);
 			settings.fps.then = settings.fps.now - (settings.fps.delta % settings.fps.interval);
 		}
 		requestAnimationFrame(app.animate);
