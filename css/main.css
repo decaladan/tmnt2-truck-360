@@ -141,9 +141,9 @@ video::-webkit-media-controls {
 }
 
 .hotspots{
-    position: absolute
-    z-index: 2;
-    top:0px;
+    position : absolute;
+    z-index : 2;
+    top : 0px;
 }
 
 .hotspot{ 
@@ -154,6 +154,24 @@ video::-webkit-media-controls {
     height: 30px;
     border: red 1px solid;
 }
+
+#hotspotNav {
+    position : absolute;
+    display : flex;
+    flex-direction : column;
+    height : auto;
+}
+
+#hotspotNav .hotspotNav-button{
+    background : red;
+    color : white;
+    font-size : 60px;
+    text-align : left;
+    line-height : 40px;
+    width : 40px;
+    height : 40px;
+}
+
 #overlay{
     background-color : rgba(251, 67, 67, 0.84);
     display : none;
