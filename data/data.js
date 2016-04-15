@@ -20,6 +20,7 @@ var data = {
 		show_trailer_button: true,
 		book_tickets: "book tickets",
 		show_book_ticket_button: true,
+		keyart:"/img/keyart/logo.png",
 	},
 	footer:{
 		legal: "legal",
@@ -29,7 +30,7 @@ var data = {
 		[
 			{
 				id:1,
-				title:"Manhole cover on the front of the truck	",
+				title:"Manhole cover on the front of the truck",
 				copy: "Measuring 550mm in diameter and weighing up to 120KG (300lbs), NYC manhole covers arm the Turtles’ Tartaruga truck with a formidable projectile weapon",
 				content:"http://",
 			},

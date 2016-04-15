@@ -2,41 +2,34 @@ PreloadView = function() {
 	/*---------------------------------------------------
 		VARIABLES
 	--------------------------------------------------*/
-  	this.view = document.getElementById("preloader");
-  	this.dispatcher = new Dispatcher();
+	this.view = document.getElementById("preloader");
+	this.dispatcher = new Dispatcher();
 };
 
 PreloadView.prototype = {
-    
-    constructor : PreloadView,
+	
+	constructor : PreloadView,
 
 	/*---------------------------------------------------
 		INITIALIZER
 	--------------------------------------------------*/
-    init:function(){
-    	 this.intro();
-    	 this.bindEvents();   
-    },
+	init:function(){
+		this.intro();
+		this.bindEvents();
+	},
 
-    /*---------------------------------------------------
+	/*---------------------------------------------------
 		SUPPOSED PUBLIC METHODS
 	--------------------------------------------------*/
 
 	updateProgress:function(prog){
-		$("#percentage").html(prog+"%");
+		$(this.view).find(".info-progress").html(Math.floor(prog)+'%');
 	},
 
-    hide:function(){
-    	if(Detectizr.device.type == "desktop"){
-    		this.outro();
-    	}else{
-    		document.getElementById("tabToStart").style.display = "block";
-    	}
-    },
 
 	/*--------------------------------------------------*/
 
-  	/*---------------------------------------------------
+	/*---------------------------------------------------
 		EVENT HANDLERS
 	--------------------------------------------------*/
 
@@ -54,11 +47,11 @@ PreloadView.prototype = {
 		document.getElementById("tabToStart").addEventListener("click",this.onTabTostart.bind(this));
 	},
 
-    intro:function(){
+	intro:function(){
 		this.dispatcher.dispatch("INTRO_DONE_EVENT");
 	},
 
-    outro:function(){
+	outro:function(){
 		this.view.style.display = "none";
 		this.dispatcher.dispatch("OUTRO_DONE_EVENT");
 	}
