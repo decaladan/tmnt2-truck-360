@@ -108,7 +108,9 @@ var app ={
 	},
 
 	onHotSpotNavClicked:function(event,time){
-		app.video.playTo(time)
+		if(!app.video.animatingTo){
+			app.video.playTo(time);
+		}
 
 	},
 
