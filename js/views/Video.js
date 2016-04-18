@@ -14,7 +14,7 @@ Video = function(info,container) {
 	this.mouse.oldPos = 0;
 	this.canPlay = false;
 	this.mouseDown = false;
-
+	this.animatingTo = false;
 	this.dispatcher = new Dispatcher();
 };
 
@@ -55,6 +55,7 @@ Video.prototype = {
     },
 
     bindEvents:function(){
+    	this.animatingTo = false;
     	this.eventDown = this.onMouseDown.bind(this);
     	this.eventUp = this.onMouseUp.bind(this);
     	this.eventMove = this.onMouseMove.bind(this);
@@ -71,22 +72,50 @@ Video.prototype = {
 	},
 
 	playTo:function(time){
-		//this.unBindEvents();
-		
-		var value1 = this.video.currentTime - time;
-		var value2a = this.info.duration - this.video.currentTime;
-		value2 = value2a + time;
+		if(time != this.video.currentTime){
+			this.animatingTo = true;
+			this.unBindEvents();
+			var obj = this.calculateDistances(time);
+			var value1 = obj.value1;
+			var value2 = obj.value2;
 
-		if(value1<value2){
-			var val = (value1*8)/24
-			this.timeTween = TweenMax.to(this.info,val,{ time:"-=" + value1, ease: Power2.easeOut, overwrite:true });	
-		}else{
-			alert(value2)
-			var val = (value2*8)/24;
-			this.timeTween = TweenMax.to(this.info,val,{ time:"+=" + value2, ease: Power2.easeOut, overwrite:true });	
+			if( Math.abs(value1) < Math.abs(value2) ) {
+			var tweenTime = Math.abs( (value1 * this.info.animateToTime) / this.info.duration); //
+				var myObject = { 
+					value:0, to:value1, start:this.video.currentTime
+				};
+	
+				TweenMax.to(myObject,tweenTime,{ value: Math.abs(value1), ease: Power2.easeOut,
+				onUpdate:function(v){
+					this.info.time = v.target.start - (v.target.value / v.target.to) * v.target.to;
+					if(this.info.time < 0){
+						this.info.time = ((this.info.duration) - (v.target.value / v.target.to) * v.target.to) + v.target.start
+					}
+	
+				}.bind(this), 
+				onUpdateParams:["{self}"],
+				onComplete:this.bindEvents.bind(this)});	
+			}
+			else {
+				var tweenTime = Math.abs((value2 * this.info.animateToTime) / this.info.duration );
+				var myObject = { 
+					value:0, to:value2, start:this.video.currentTime
+				};
+	
+				TweenMax.to(myObject,tweenTime,{ value:value2, ease: Power2.easeOut,
+					onUpdate:function(v){
+						this.info.time  = v.target.start  + (v.target.value/v.target.to) *  v.target.to 
+						if(this.info.time > this.info.duration){
+							this.info.time =((v.target.value/v.target.to) * v.target.to) - (this.info.duration - v.target.start) 
+						}
+					}.bind(this),
+					onUpdateParams:["{self}"],
+					onComplete:this.bindEvents.bind(this)});
+			}
 		}
-		
-			
+		else{
+			this.animatingTo = false;
+		}
 	},
 
     /*---------------------------------------------------
@@ -194,7 +223,19 @@ Video.prototype = {
 
 		this.resize();
     },
-
+    
+    calculateDistances:function(time){
+    	var  vals = {};
+    	if( time > this.video.currentTime){
+			vals.value2 = time - this.video.currentTime;
+			vals.value1 = (this.info.duration - time) + this.video.currentTime;
+		}else{
+			vals.value1 = time - this.video.currentTime;
+			vals.value2 = (this.info.duration - this.video.currentTime) + time;
+		}
+		return  vals;
+    },
+	
 	calculateVisibleRegion:function(){
 		this.aspect = window.innerWidth / window.innerHeight;
 
@@ -237,7 +278,7 @@ Video.prototype = {
 	
 	render:function(){
 		if(this.canPlay){
-			this.video.currentTime = this.info.time;
+			if (this.video.currentTime != this.info.time ) this.video.currentTime = this.info.time;
 			if(this.info.time < 0){
 				this.info.time = this.info.duration;
 			}

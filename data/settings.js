@@ -33,7 +33,8 @@ var settings = {
  		camearNear : 0,
  		cameraFar : 100,
  		lensSize : 50,
- 		loopTime : 2
+ 		loopTime : 2,
+ 		animateToTime : 2,
 	},
 	
 	fps : {
@@ -50,7 +51,7 @@ var settings = {
 			class : "hotspots",
 			navBtnClass : "hotspotNav-button", 
 			hotspots:[{
-					timeStamp : 0,
+					timeStamp : 20,
 					class : "hotspot",
 					manifestId : "hotspot1",
 					action : "showInterior",
