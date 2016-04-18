@@ -21,9 +21,16 @@ Overlay.prototype = {
 		SUPPOSED PUBLIC METHODS
 	--------------------------------------------------*/
 
-    show:function(){
-    	this.view.style.display = "block";
-    },
+	show:function(index){
+		this.view.style.display = "block";
+		this.insertCopy(index);
+		console.log(index);
+	},
+
+	insertCopy:function(index){
+		this.view.getElementsByTagName("H1")[0].innerHTML = data.hotspots[index].title;
+		this.view.getElementsByTagName("P")[0].innerHTML = data.hotspots[index].copy;
+	},
 
 	/*--------------------------------------------------*/
 
