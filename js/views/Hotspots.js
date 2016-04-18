@@ -52,9 +52,9 @@ Hotspots.prototype = {
     
     addHotspotMenuButton:function(element, index){
         var btn = document.createElement("li");
-        btn.className = this.data.navBtnClass; 
+        btn.className = this.data.navBtnClass;
         btn.setAttribute('data-index', index);
-        btn.addEventListener("click",this.onNavClick.bind(this))
+        btn.addEventListener("click",this.onNavClick.bind(this));
         this.navView.appendChild(btn);
     },
 
@@ -65,7 +65,7 @@ Hotspots.prototype = {
         element.imageWidth = -element.img.offsetWidth / 2;
         element.imageHeight = -element.img.offsetHeight / 2;
         this.view.appendChild(element.img);
-        element.img.addEventListener("click",this.onHotspotClick.bind(this))
+        element.img.addEventListener("click",this.onHotspotClick.bind(this));
     },
 
     render:function(time){
@@ -84,7 +84,7 @@ Hotspots.prototype = {
         this.scale = this.data.hotspots[index].scale[this.frame] / 100;
 
         this.transfromString = "translate("+ this.x +"px,"+ this.y +"px)";
-        this.transfromString += " scale("+ this.scale +","+ this.scale +")";
+        this.transfromString += "scale("+ this.scale +","+ this.scale +")";
 
         element.img.style.webkitTransform = this.transfromString;
         element.img.style.MozTransform = this.transfromString;

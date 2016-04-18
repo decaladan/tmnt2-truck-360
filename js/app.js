@@ -2,15 +2,16 @@ var app ={
 
 	/*DOM ELEMENTS */
 	container: document.getElementById("container"),
+	wrapper: document.getElementById('wrapper'),
 
 	/*---------------------------------------------------
 	  INITIALIZER
 	  --------------------------------------------------*/
 	init:function(){
 		FastClick.attach(document.body);
+		app.initPreload();
 		app.initLocalisation();
 		app.intiStats();
-		app.initPreload();
 	},
 
 	initLocalisation: function(){
@@ -49,7 +50,7 @@ var app ={
 	intiStats:function(){
 		if(settings.debug){
 			app.stats = new Stats();
-			app.stats.setMode( 0 ); 
+			app.stats.setMode(0);
 
 			app.stats.domElement.style.position = 'fixed';
 			app.stats.domElement.style.left = '0px';
@@ -61,8 +62,8 @@ var app ={
 
 	initPreload:function(){
 		app.preloader = new AssetManager( settings.manifest);
-		app.preloader.view = true;
 		app.preloader.dispatcher.addEventlistener("COMPLETE_EVENT",app.onAssetsReady);
+		app.preloader.view = true;
 		app.preloader.init();
 	},
 	
@@ -74,13 +75,13 @@ var app ={
 	  EVENT HANDLERS
 	  --------------------------------------------------*/
 	onAssetsReady:function(event){
+		app.wrapper.style.display = 'block';
 		app.initSound();
 		app.initVideo();
 		app.initHotSpots();
 		app.initOverlay();
 		app.resize();
 		app.bindEvents();
-		
 	},
 
 	initSound:function(){
@@ -153,7 +154,7 @@ var app ={
 
 	/*---------------------------------------------------
 	  RENDER
-	  --------------------------------------------------*/    
+	  --------------------------------------------------*/
 	
 	animate:function (){
 		settings.fps.now = Date.now();
@@ -172,7 +173,7 @@ var app ={
 
 }
 
-window.onload=app.init;
+window.onload = app.init;
 
 Function.prototype.bind = function(scope) {
     var _function = this;
