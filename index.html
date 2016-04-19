@@ -75,17 +75,24 @@
            }(document, 'script', 'facebook-jssdk'));
         </script>
 
+                <div id="preloader">
+                    <div class ="info">
+                        <p class="info-progress"></p> 
+                        <p id="tabToStart" class="info-button" ></p>
+                    </div>
+                </div> 
+
         <div id="wrapper">
             <nav class="nav">
 
                 <div class="info"> 
                     <ul>
                         <li>
-                            <a href="" id="loc-trailer" target="_blank">
+                            <a href="#" id="loc-trailer" target="_blank">
                             </a>
                         </li>
                         <li>
-                            <a href="" id="loc-book_tickets" target="_blank">
+                            <a href="#" id="loc-book_tickets" target="_blank">
                             </a>
                         </li>
                     </ul>
@@ -123,20 +130,37 @@
             
             
             <div class="main">
-                <div id="preloader">
-                    <div class ="info">
-                        <p class="info-progress"></p> 
-                        <p id="tabToStart" class="info-button" ></p>
-                    </div>
-                </div> 
+
 
                 <div id="container" class="fullscreen-bg">
-                    <div id = "overlay">
-                        <h1></h1>
-                        <p></p>
+                    <div id="overlay">
+                        <div id="loc-close-button">close</div>
+                        
+                        <h1 id="loc-title"></h1>
+                        
+                        <p id="loc-copy"></p>
+                        
+                        <div id="loc-share-content">
+                            <!-- youtube / image / gif  PLACEHOLDER W and H -->
+                            <img width="200px" height="200px" src="" alt="">
+                        </div>
+
+                        <div id="loc-social">
+                            <ul>
+                                <li>
+                                    <a href="#" id="loc-share-facebook">facebook</a>
+                                </li>
+                                <li>
+                                    <a href="#" id="loc-share-twitter">twitter</a>
+                                </li>
+                                <li>
+                                    <a href="#" id="loc-share-tumblr">tumblr</a>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
-                    <div id = "hotspotHolder" class="hotspots"> </div>
-                    <ul id = "hotspotNav"> </ul>
+                    <div id="hotspotHolder" class="hotspots"> </div>
+                    <ul id="hotspotNav"> </ul>
                 </div>
             
             </div>
