@@ -12,7 +12,7 @@ Video = function(info,container) {
 	this.mouse = {};
 	this.mouse.x = 0;
 	this.mouse.oldPos = 0;
-	this.canPlay = false;
+	this.canPlay = true;
 	this.mouseDown = false;
 	this.animatingTo = false;
 	this.dispatcher = new Dispatcher();
@@ -205,7 +205,17 @@ Video.prototype = {
 		this.container.appendChild( this.renderer.domElement );
 		this.view = this.renderer.domElement;
 
-		this.texture = new THREE.VideoTexture( this.video );
+		this.addVideoPlane();
+
+
+    	this.calculateVisibleRegion();
+
+		this.resize();
+    },
+    
+    addVideoPlane:function(){
+    	if(this.planeMesh) this.destoyMesh();
+    	this.texture = new THREE.VideoTexture( this.video );
 		this.texture.minFilter = THREE.LinearFilter;
 		this.texture.magFilter = THREE.LinearFilter;
 		this.texture.format = THREE.RGBFormat;
@@ -217,13 +227,26 @@ Video.prototype = {
     
     	this.planeMesh = new THREE.Mesh( planeGeo, vidMat );
     	this.scene.add(this.planeMesh);
-
-
-    	this.calculateVisibleRegion();
-
-		this.resize();
     },
     
+    destoyMesh:function(){
+    	var oldTime = this.video.currentTime
+    	this.video = null
+    	this.scene.remove(this.planeMesh);
+    	this.planeMesh.material.map.dispose();
+    	this.planeMesh.material.dispose();
+		this.video =""
+    	this.video.currentTime = oldTime;
+    	
+    	this.planeMesh = null
+    	this.addVideo();
+
+    	this.addVideoPlane();
+    	this.video.currentTime = oldTime
+		this.calculateVisibleRegion();
+		this.resize();
+    },
+
     calculateDistances:function(time){
     	var  vals = {};
     	if( time > this.video.currentTime){
@@ -277,7 +300,9 @@ Video.prototype = {
 	},
 	
 	render:function(){
-		if(this.canPlay){
+		//this.info.time+=0.06
+		if(this.canPlay &&(this.planeMesh)){
+
 			if (this.video.currentTime != this.info.time ) this.video.currentTime = this.info.time;
 			if(this.info.time < 0){
 				this.info.time = this.info.duration;
