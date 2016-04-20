@@ -19,6 +19,7 @@ var app ={
 
 		//key art
 		document.getElementById('loc-keyart').src = data.nav.keyart;
+		document.getElementById('loc-release').innerHTML = data.nav.release_date;
 
 		// trailer button
 		if(data.nav.show_trailer_button){
@@ -145,11 +146,28 @@ var app ={
 		app.overlay.dispatcher.addEventlistener("OVERLAY_HIDE",app.onOverlayClosed);
 		app.overlay.init();
 	},
-
+	
+	mobileShareToggle:function() {
+		$('#shareMenuShelf').toggleClass('show');
+	},
+	
+	legalsToggle:function() {
+		$('#legalsSlider').toggleClass('show');
+	},
+	
 	bindEvents:function(){
 		window.addEventListener("resize", app.resize);
+		$('#socialToggle').click(function(){
+			app.mobileShareToggle();
+		});
+		$('#loc-legal').click(function(){
+			app.legalsToggle();
+		});
+		$('#legalsClose').click(function(){
+			app.legalsToggle();
+		});
 	},
-
+	
 
 	/*---------------------------------------------------
 	  RENDER

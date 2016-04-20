@@ -5,6 +5,7 @@ Overlay = function(data) {
 	this.data = data;
   	this.view = document.getElementById("overlay");
   	this.dispatcher = new Dispatcher();
+  	this.closer = document.getElementById("loc-close-button")
 };
 
 Overlay.prototype = {
@@ -28,6 +29,7 @@ Overlay.prototype = {
 	},
 
 	insertCopy:function(index){
+		this.view.getElementsByTagName("H4")[0].innerHTML = data.hotspots[index].subtitle;
 		this.view.getElementsByTagName("H1")[0].innerHTML = data.hotspots[index].title;
 		this.view.getElementsByTagName("P")[0].innerHTML = data.hotspots[index].copy;
 	},
@@ -47,7 +49,7 @@ Overlay.prototype = {
 	--------------------------------------------------*/
 
 	bindEvents:function(){
-    	this.view.addEventListener("click",this.onOverlayClosed.bind(this));
+    	this.closer.addEventListener("click",this.onOverlayClosed.bind(this));
     },
 
     hide:function(){

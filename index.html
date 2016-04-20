@@ -43,13 +43,12 @@
         <link rel="icon" type="image/png" href="img/icons/favicon-16x16.png" sizes="16x16">
 
         <!-- Font -->
-        <link href='https://fonts.googleapis.com/css?family=Play:700' rel='stylesheet' type='text/css'>
-        <!-- <script src="https://use.typekit.net/uvj3htq.js"></script>
-        <script>try{Typekit.load({ async: true });}catch(e){}</script>-->
+        <script src="https://use.typekit.net/zmp7jvz.js"></script>
+		  <script>try{Typekit.load({ async: true });}catch(e){}</script>
 
         <!-- Stylesheets -->
         <link rel="stylesheet" href="css/normalize.min.css">
-        <link rel="stylesheet" href="css/main.css">
+        <link rel="stylesheet" href="css/main2.css">
            
     </head>
     <body>
@@ -75,86 +74,134 @@
            }(document, 'script', 'facebook-jssdk'));
         </script>
 
-        <div id="wrapper">
-            <nav class="nav">
 
-                <div class="info"> 
-                    <ul>
-                        <li>
-                            <a href="" id="loc-trailer" target="_blank">
-                            </a>
-                        </li>
-                        <li>
-                            <a href="" id="loc-book_tickets" target="_blank">
-                            </a>
-                        </li>
-                    </ul>
-                </div>
 
-                <div class="keyart">
-                    <img id="loc-keyart" src="" alt="">
-                </div>
-
-                <div class="social">
-                    <ul class="share">
-                    <li>
-                        <a href="https://www.facebook.com/TMNT" target="_blank">
-                            Facebook
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.instagram.com/TMNTmovie" target="_blank">
-                            Instagram
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.twitter.com/TMNTmovie" target="_blank">
-                            Twitter
-                        </a>
-                    </li>
-                    <li>
-                        <a id="mute-button" href="#">
-                            sound
-                        </a>
-                    </li>
-                </ul>
-                </div>
-            </nav>
-            
-            
-            <div class="main">
-                <div id="preloader">
-                    <div class ="info">
-                        <p class="info-progress"></p> 
-                        <p id="tabToStart" class="info-button" ></p>
+			<div id="wrapper" class="viewport">
+				
+				<div id="preloader" class="preloader">
+					
+					<figure class="preloader__animation">
+						<img class="prelaoder__logo" />
+						<div class="preloader__progressbar"></div>
+						<p class="info-progress"></p> 
+						<p id="tabToStart" class="preloader__start" ></p>
+					</figure>
+				</div>
+				
+				<div class="logo no-select">
+					<img id="loc-keyart" src="img/keyart/logo.png" />
+					<p id="loc-release" class="logo__release"></p>
+				</div>
+				
+				<nav class="nav nav--top no-select">
+					
+					
+					
+					<ul class="menu menu--horizontal menu--links btns btns--box">
+						<li><a id="loc-trailer" href="" target="_blank"><span>BOOK TICKETS</span></a></li>
+						<li><a id="loc-book_tickets" href="" target="_blank"><span>TRAILER</span></a></li>
+					</ul>
+					
+					
+					
+					<ul class="menu menu--horizontal menu--share btns btns--box mob-active">
+						<li class="share-menu">
+							<a class="share-menu__toggle show-mob" id="socialToggle" href="#"><i class="icon-share2"></i></a>
+							<ul id="shareMenuShelf" class="share-menu__shelf">
+								<li class="share-menu__link">
+									<a id="loc-socFacebook" href="#" target="_blank">
+										<i class="icon-facebook"></i></a></li>
+								<li class="share-menu__link">
+									<a id="loc-socTwitter" href="#" target="_blank">
+										<i class="icon-twitter"></i></a></li>
+								<li class="share-menu__link">
+									<a id="loc-socInsta" href="#" target="_blank">
+										<i class="icon-instagram"></i></a></li>
+								<li class="share-menu__link">
+									<a id="loc-socGoogle" href="#" target="_blank">
+										<i class="icon-google-plus"></i></a></li>
+								<li class="share-menu__link">
+									<a id="loc-socYoutube" href="#" target="_blank">
+										<i class="icon-youtube"></i></a></li>
+							</ul>
+						
+						</li>
+						
+						<li><a id="mute-button" href="#"><i class="icon-facebook"></i></a></li>
+					</ul>
+					
+				</nav>
+				
+				<section id="overlay" class="overlay">
+					
+					<div class="overlay__inner">
+						<figure class="overlay__image">
+							<img src="http://placehold.it/400x300" alt="test" />
+						</figure>
+						
+						<ul id="loc-share-content" class="menu overlay__share">
+							<li class="btn btn--diamond"><a><i class="icon-facebook"></i></a></li>
+							<li class="btn btn--diamond"><a><i class="icon-twitter"></i></a></li>
+							<li class="btn btn--diamond"><a><i class="icon-tumblr"></i></a></li>
+						</ul>
+						
+					</div>
+					
+					
+					
+					<div class="overlay__inner">
+						<article class="overlay__text">
+							<h4 id="loc-subtitle"></h4>
+							<h1 id="loc-title"></h1>
+							<p id="loc-copy"></p>
+						</article>
+					</div>
+					
+					
+					
+					
+					
+					<a href="#" id="loc-close-button" class="overlay__close btn btn--diamond">
+						<span>X</span>
+					</a>
+					
+					
+					
+				</section>
+				
+				<nav class="nav nav--bottom no-select">
+						<ul class="menu menu--horizontal menu--links btns btns--box">
+							<li>
+								<a id="loc-release_dates" href="" target="_blank">
+									<img class="footer__regions" src="img/intl/intl_flags.png" alt="intl_flags">
+								</a>
+							</li>
+							<li>
+								<a id="loc-legal" href="#">legals</a>
+							</li>
+					</nav>
+				
+				<footer id="legalsSlider" class="legals no-select">
+					<div id="legalsClose" class="legals__close btn btn--diamond"><span>X</span></div>
+					<img id="loc-legal-credits" src="http://placehold.it/600x200" class="legals__credits" />
+				</footer>
+				
+				<div id="container" class="fullscreen-bg">
+<!--
+                    <div id="overlay">
+                        <div id="loc-close-button"></div>
+                        <h1 id="loc-title"></h1>
+                        <p id="loc-copy"></p>
+                        <div id="loc-share-content"></div>
                     </div>
-                </div> 
-
-                <div id="container" class="fullscreen-bg">
-                    <div id = "overlay">
-                        <h1></h1>
-                        <p></p>
-                    </div>
+-->
                     <div id = "hotspotHolder" class="hotspots"> </div>
                     <ul id = "hotspotNav"> </ul>
                 </div>
-            
-            </div>
-            
-
-            <footer>
-                <ul>
-                    <li>
-                        <a href="" id="loc-legal" target="_blank">
-                        </a>
-                    </li>
-                    <li>
-                        <a id="loc-release_dates" class="flags" href="" target="_blank">
-                        </a>
-                    </li>
-                </ul>
-            </footer>
-        </div>
+				
+				
+				
+			</div>
 
         <!-- Google Analytics: change UA-XXXXX-X to be your site's ID. -->
         <script>

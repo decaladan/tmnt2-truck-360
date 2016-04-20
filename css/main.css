@@ -3,7 +3,7 @@
 html {
     color: #222;
     font-size: 0.9em;
-    line-height: 1.4;
+    line-height: 1.8;
     overflow: hidden;
 }
 
@@ -52,66 +52,553 @@ textarea {
     padding: 0.2em 0;
 }
 
+/*==========================================================================
+	Vars
+============================================================================
+Break pooints(bs3):
+	Tablets: 		min-width: 750px
+	SmallDesk:	min-width: 992px
+	largeDesk: 	min-width: 1200px
+
+Colors:
+	White: 		rgb(227, 227, 228)
+	Green:
+		bright: 	rgb(34, 203, 0)
+		dark: 		rgb(25, 38, 19)
+		pale: 		rgb(27, 76, 59)
+	Gold: 			rgb(231, 186, 18)
+	Blue:
+		dark: 		rgb(29, 34, 43)
+
+Fonts:
+	Gibson: 		"canada-type-gibson",sans-serif
+		reg: 		400
+		talic: 	italic
+		bold: 		700
+		
+	Industry: 	"industry",sans-serif
+		bold: 		700
+		ultra: 	900
+		
+	Orbitron: 	"orbitron",sans-serif
+		medium: 	500
+		black: 	900
+
+zindex:
+	logo: 			500
+	preloader: 	400
+	legals: 		300
+	menus: 		200
+	overlay: 		100
+	viewport: 	0
+	video: 	  -100
+
+==========================================================================*/
+
+/*==========================================================================*/
+/*!	Icons	*/
+/*==========================================================================*/
+@font-face {
+    font-family: 'icomoon';
+    src:    url('../fonts/icomoon.eot?3gxkst');
+    src:    url('../fonts/icomoon.eot?3gxkst#iefix') format('embedded-opentype'),
+        url('../fonts/icomoon.ttf?3gxkst') format('truetype'),
+        url('../fonts/icomoon.woff?3gxkst') format('woff'),
+        url('../fonts/icomoon.svg?3gxkst#icomoon') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+[class^="icon-"], [class*=" icon-"] {
+    /* use !important to prevent issues with browser extensions that change fonts */
+    font-family: 'icomoon' !important;
+    speak: none;
+    
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+
+    /* Better Font Rendering =========== */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-share2:before {
+    content: "\e906";
+}
+.icon-google-plus:before {
+    content: "\e900";
+}
+.icon-facebook:before {
+    content: "\e901";
+}
+.icon-instagram:before {
+    content: "\e902";
+}
+.icon-twitter:before {
+    content: "\e903";
+}
+.icon-youtube:before {
+    content: "\e904";
+}
+.icon-tumblr:before {
+    content: "\e905";
+}
 
 
-/* ==========================================================================
-   Author's custom styles
-   ========================================================================== */
-html{overflow: hidden;}
+/*==========================================================================*/
+/*!	 Globals	*/
+/*==========================================================================*/
 
-body{
-    font-family: 'Play', sans-serif;
-    overflow: hidden;
-    margin: 0;
-    overflow: hidden;
+html, body {
+	width:100%;
+	height:100%;
+	overflow: hidden;
+	
+	font-family: "canada-type-gibson",sans-serif;
+	font-size: 18px;
+	line-height: 1.9;
+}
+
+* {
+	box-sizing: border-box;
 }
 
 a{
-    text-decoration: none;
-    color: #e7ba12;
+	text-decoration: none;
+	color: #e7ba12;
+}
+img {
+	
+}
+ul {
+	list-style: none;
+	padding: 0;margin: 0;
 }
 
-#preloader{
-    position : fixed;
-    /*width : calc(100% - 40px);*/
-    /*height : calc(100% - 40px); */
-    /*margin-top : 20px;*/
-    /*margin-left : 20px;*/
-    width:100%;
-    height:100%;
-    z-index : 2;
-    background-color: black;
-    border : 2px solid #243c0c;
-    background : url(../img/keyart/pattern.jpg) top left repeat;
-    background-position : top left;
-    padding : 0;
-    display : flex;
-    align-items : center;
-    justify-content : center;
-    z-index:200;
+@media (min-width: 750px) {
+	.show-mob {
+		display: none!important;
+	}
+}
+/*Disable text election*/
+.no-select {
+	-moz-user-select: none; /* Firefox */
+      -ms-user-select: none; /* Internet Explorer */
+   -khtml-user-select: none; /* KHTML browsers (e.g. Konqueror) */
+  -webkit-user-select: none; /* Chrome, Safari, and Opera */
+  -webkit-touch-callout: none; /* Disable Android and iOS callouts*/
+}
+/*==========================================================================*/
+/*!	 Components	*/
+/*==========================================================================*/
+.viewport {
+	position: absolute;
+	top:0;right:0;bottom:0;left:0;
+	width: 100%; height: 100%;
+	z-index: 0;
+	overflow: hidden;
+}
+.nav {
+	position: absolute;
+	z-index: 300;
+	padding: 10px;
+	width: 100%;
+	vertical-align: top;
+	
+}
+.nav--top {
+	top:0;
+}
+.nav--bottom {
+	bottom: 0;
 }
 
-#preloader .logo{
-   align-self : flex-start;
+@media (min-width: 750px) {
+	.nav {
+		width: auto;
+		right:0;
+		padding: 30px;
+	}
+	.
 }
 
-#preloader .info{
-    color : white;
-    font-size : 1.5em;
-    text-align : center; 
+.logo {
+	position: absolute;
+	top:55px; left:0px;
+	z-index: 500;
+	width: 100%; height: auto;
+	padding: 0 20px;
+	text-align: center;
+	font-family: "industry",sans-serif;
+	font-weight: 900;
+}
+.logo img {
+	width: 180px;
+}
+@media (min-width: 750px) {
+	.logo {
+		top:30px;
+		left:30px;
+		width: 200px;
+		padding: 0;
+	}
+	.logo img {
+		width: 100%;
+	}
+}
+.logo__release {
+	margin: 5px 0;
+	color:rgb(227, 227, 228);
+
+}
+/*==========================================================================*/
+/*!	Preloader	*/
+/*==========================================================================*/
+.preloader {
+	position: absolute;
+ 	z-index: 400; 
+	top: 0px; right:0px; bottom:0px; left:0px;
+	background-color:rgba(0,0,0,1);
+	color:#fff;
+	text-align: center;
+}
+.preloader::before {
+	content: '';
+	position: absolute;
+	top: 20px; right:20px; bottom:20px; left:20px;
+	border: 1px solid;
+	border-color: rgba(25, 38, 19,0.75);
+	background-color: rgba(25, 38, 19, 0.30);
+	background-image:url('../img/keyart/pattern.png');
+	background-size: 6px;
+	background-repeat: repeat;
+}
+.preloader__animation {
+	position: absolute;
+	top: 50%; left:50%;
+	transform: translate(-50%, -50%);
 }
 
-#preloader .info-button{
-    cursor : pointer;
-    background : red;
-    display : none;
+/*==========================================================================*/
+/*!	Menus	*/
+/*==========================================================================*/
+.menu {
+	position: relative;
+	display: inline-block;
+	font-family: "industry",sans-serif;
+	font-weight: 700;
+	font-size: 12px;
+	line-height: 1.1;
+	vertical-align: baseline;
+	z-index: 200;
+}
+.menu li {
+	display: inline-table;
+	vertical-align: middle;
+}
+.menu a {
+	display: table-cell;
+	vertical-align: middle;
+}
+.menu li i {
+	width: 30px;
+	overflow: hidden;
+	font-size: 15px;
+	margin-top: 2px;
 }
 
+.menu--vetical li i {
+}
+
+/*--------------------------------------------------------------------------*/
+/*!	Mobile menu--share 	*/
+/*--------------------------------------------------------------------------*/
+
+@media (max-width: 749px) {
+	.share-menu__toggle {
+		margin-bottom: 10px;
+	}
+	.menu--share {
+		float: right;
+	}
+	.share-menu__shelf {
+		display: none;
+		margin-top: 8px;
+	}
+	.share-menu__shelf.show {
+		display: block;
+	}
+	li.share-menu {
+		position: relative;
+		margin-right: 5px;
+	}
+	li.share-menu ul {
+		position: absolute; 
+		top: 40px; left:0;
+	}
+	li.share-menu__link {	
+		display: block!important;
+		margin-bottom: 10px;
+	}
+}
+
+
+/*==========================================================================*/
+/*!	Btns	*/
+/*==========================================================================*/
+.btns a {
+	
+}
+
+.btns--box a {
+	height:37px;
+	padding:3px 10px 0px 10px;
+	border: 1px solid rgba(231, 186, 18, 0.7);
+	background: rgba(29, 34, 43, 0.7);
+}
+btns--box a i {
+	width: 10px;
+	overflow: hidden;
+	
+}
+.btn--diamond {
+	position: relative;
+	z-index: 0;
+	display: table;
+	width: 30px; height: 30px;
+}
+.btn--diamond:before {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	top:0; left:0;
+	display: block;
+	width: 30px; height: 30px;
+	border: 1px solid;
+	border-color: inherit;
+	border-radius:5px;
+	background: rgba(29, 34, 43, 0.7);
+	transform: rotate(45deg);
+}
+.btn--diamond > * {
+	display: table-cell;
+	vertical-align: middle;
+	text-align: center;
+	line-height: 1;
+	font-size: 12px;
+	padding-top: 2px;
+	padding-left: 2px;
+	font-weight: 700;
+}
+@media (min-width: 750px) {
+	.btn--diamond, .btn--diamond:before {
+		width: 45px; height: 45px;
+	}
+	.btn--diamond > * {
+		font-size: 18px;
+		padding-top: 4px;
+	}
+}
+/*==========================================================================*/
+/*!	Overlay	*/
+/*==========================================================================*/
+.overlay {
+	position: absolute;
+	z-index : 100;
+	top:180px;
+	bottom: 55px;
+	display: none;
+	width : 100vw;
+	overflow: scroll;
+	border-top: 1px solid;
+	border-bottom: 1px solid;
+	border-color: rgba(34, 203, 0,0.75);
+	background-color: rgba(25, 38, 19, 0.90);
+	background-image:url('../img/keyart/pattern.png');
+	background-size: 6px;
+	
+	
+	color:rgb(231, 186, 18);
+}
+
+.overlay__inner {
+	padding: 20px;
+	position: relative;
+	display: table;
+	width: 100%;
+}
+
+.overlay__inner:first-child {
+	background-color: rgba(27, 76, 59, 0.28);
+
+}
+.overlay__image, .overlay__text {
+	display: table-cell;
+	width: 100%; height: 100%;
+	vertical-align: middle;
+}
+.overlay__image {
+	text-align: center;
+	padding: 38px 35px 30px 35px;
+}
+.overlay__image img {
+	width: 100%;
+}
+.overlay__close {
+	position: absolute;
+	top:25px; right:14px;
+	border-color: rgba(231, 186, 18, 0.7);
+}
+.overlay__share {
+	position: absolute;
+	bottom:36px; right: 75px;
+}
+.overlay__share li {
+	margin-left: 18px;
+	border-color: rgba(34, 203, 0,0.75);
+}
+.overlay__share li a {
+	color: rgba(34, 203, 0,0.75);
+}
+@media (min-width: 750px) {
+	.overlay {
+		top: 170px;
+		bottom: auto;
+		height: 70vh;
+		overflow: hidden;
+	}
+	.overlay__inner {
+		position: relative;
+		height: 100%;
+		float: right;
+		width: 50%;
+		padding: 40px;
+	} 
+	.overlay__image {
+		
+	}
+	.overlay img {
+		
+		display: inline-block;
+		margin: auto;
+		max-width: 550px;
+		height: auto;
+		max-height: 378px;
+	}
+	.overlay__text {
+		max-width: 550px;
+		margin: auto;
+		padding: 0 20px;
+		overflow: scroll;
+	}
+	.overlay__close {
+		top:35px; right:35px;
+	}
+	.overlay__share {
+		top: 50%;
+		transform: translateY(-30%);
+		right: 35px;
+	}
+	.overlay__share li {
+		display: table;
+		margin: 0 0 30px 0;
+	}
+}
+@media (min-width: 992px) {
+	.overlay__text {
+		padding: 0 40px;
+	}
+}
+@media (min-width: 1200px) {
+	.overlay__text {
+		padding: 0 6em;
+	}
+}
+
+h4, h1 {
+	font-family: "orbitron",sans-serif;
+	margin: 0;
+}
+h4 {
+	font-weight: 500;
+	color: rgba(227, 227, 228, 0.80);
+	font-size: 14px;
+	margin-bottom: 8px;
+}
+h1 {
+	font-weight: 900;
+	color:rgb(231, 186, 18);
+	font-size: 24px;
+	line-height: 1.2;
+}
+
+h1:after {
+	content: '';
+	display: block;
+	width: 100px;
+	height: 1px;
+	overflow: hidden;
+	background-color: rgba(34, 203, 0, 0.15);
+	
+	margin: 17px 0 20px 0;
+}
+@media (min-width: 750px) {
+	h1 {
+		font-size: 30px
+	}
+}
+@media (min-width: 1200px) {
+	h1 {
+		font-size: 40px
+	}
+}
+
+/*==========================================================================*/
+/*!	Legals	*/
+/*==========================================================================*/
+.legals {
+	position: absolute;
+	bottom: 0;
+	width: 100%;
+	text-align: center;
+	padding: 5px 50px;
+	border-top:1px solid rgba(34, 203, 0,0.45);
+	background: #000;
+	z-index: 300;
+	transform: translateY(100%);
+	transition: all 0.25s ease 0s;
+}
+.legals.show {
+	transform: translateY(0%);
+}
+.legals__close {
+	position: absolute;
+	top: 20px; right:20px;
+	border-color: rgba(227, 227, 228, 0.45);
+	color: rgba(227, 227, 228, 0.45);
+}
+.legals__credits {
+	max-width: 100%;
+	height: auto;
+}
+
+
+
+
+
+
+
+/*==========================================================================*/
+/*!	FullScreen background 	*/
+/*==========================================================================*/
 #container{
-    position: fixed;
-    /*width: 100vw;*/
-    /*height: 100vh;*/
+    position: absolute;
+    top: 0px; right:0px; bottom:0px; left:0px;
     height : calc((100vh * (100 / 100)));
+    z-index: -1;
 }
 
 video::-webkit-media-controls {
@@ -139,7 +626,6 @@ video::-webkit-media-controls {
     object-position: center center;
     display: inline-block;
 }
-
 .hotspots{
     position : absolute;
     z-index : 2;
@@ -154,7 +640,9 @@ video::-webkit-media-controls {
     height : 30px;
     border : black 1px solid;
 }
-
+.hotspot img {
+	width: 30px;
+}
 #hotspotNav {
     position : absolute;
     display : -webkit-box;
@@ -188,221 +676,4 @@ video::-webkit-media-controls {
     list-style : none;
     cursor : pointer;
     border : 1px solid black;
-}
-
-#overlay{
-    background-color : rgba(251, 67, 67, 0.84);
-    display : none;
-    width : 100vw;
-    height: 50vh;
-    position: absolute;
-    z-index : 4;
-    top: calc(50%/2);
-}
-nav{
-    width:100%;
-    height: 8rem;
-    position: fixed;
-    color: #e7ba12;
-    z-index: 100;
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    text-transform: uppercase;
-    background: linear-gradient(to bottom, rgba(0,0,0,1) 0%,rgba(0,0,0,0) 100%);
-}
-
-nav .keyart{
-    flex: 2;
-}
-
-nav .keyart img{
-    padding-top: 2rem;
-}
-
-nav .info{
-    flex: 1;
-}
-
-nav .social{
-    flex: 1;
-}
-
-nav .info li{
-    float:left;
-    list-style: none;
-}
-
-nav .social li{
-    float:right;
-}
-nav ul{
-
-    padding:0;
-    margin:0;
-}
-
-nav li{
-    list-style: none;
-    margin-right: 0.5rem;
-    margin-left:0.5rem;
-}
-
-footer{
-    width:100%;
-    position: fixed;
-    bottom:0;
-    height: 6rem;
-    z-index: 100;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    text-transform: uppercase;
-    background: linear-gradient(to top, rgba(0,0,0,1) 0%,rgba(0,0,0,0) 100%);
-}
-footer li{
-    float:right;
-    list-style: none;
-    padding-right: 1rem;
-    margin-top: 2rem;
-}
-
-footer .flags{
-    background-image: url('../img/intl/intl_flags.png');
-    width: 156px;
-    height: 13px;
-    display: block;
-    margin-top: 0.2rem;
-}
-
-
-
-/* ==========================================================================
-   Media Queries
-   ========================================================================== */
-
-@media only screen and (min-width: 35em) {
-
-}
-
-@media print,
-       (-o-min-device-pixel-ratio: 5/4),
-       (-webkit-min-device-pixel-ratio: 1.25),
-       (min-resolution: 120dpi) {
-
-}
-
-/* ==========================================================================
-   Helper classes
-   ========================================================================== */
-
-.hidden {
-    display: none !important;
-    visibility: hidden;
-}
-
-.visuallyhidden {
-    border: 0;
-    clip: rect(0 0 0 0);
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    padding: 0;
-    position: absolute;
-    width: 1px;
-}
-
-.visuallyhidden.focusable:active,
-.visuallyhidden.focusable:focus {
-    clip: auto;
-    height: auto;
-    margin: 0;
-    overflow: visible;
-    position: static;
-    width: auto;
-}
-
-.invisible {
-    visibility: hidden;
-}
-
-.clearfix:before,
-.clearfix:after {
-    content: " ";
-    display: table;
-}
-
-.clearfix:after {
-    clear: both;
-}
-
-.clearfix {
-    zoom: 1;
-}
-
-/* ==========================================================================
-   Print styles
-   ========================================================================== */
-
-@media print {
-    *,
-    *:before,
-    *:after {
-        background: transparent !important;
-        color: #000 !important;
-        box-shadow: none !important;
-        text-shadow: none !important;
-    }
-
-    a,
-    a:visited {
-        text-decoration: underline;
-    }
-
-    a[href]:after {
-        content: " (" attr(href) ")";
-    }
-
-    abbr[title]:after {
-        content: " (" attr(title) ")";
-    }
-
-    a[href^="#"]:after,
-    a[href^="javascript:"]:after {
-        content: "";
-    }
-
-    pre,
-    blockquote {
-        border: 1px solid #999;
-        page-break-inside: avoid;
-    }
-
-    thead {
-        display: table-header-group;
-    }
-
-    tr,
-    img {
-        page-break-inside: avoid;
-    }
-
-    img {
-        max-width: 100% !important;
-    }
-
-    p,
-    h2,
-    h3 {
-        orphans: 3;
-        widows: 3;
-    }
-
-    h2,
-    h3 {
-        page-break-after: avoid;
-    }
 }
