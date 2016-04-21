@@ -29,3 +29,6 @@ Temporary Items
 
 # NPM + gulp
 node_modules/
+
+#ignore builds
+build/

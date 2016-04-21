@@ -191,7 +191,7 @@ var app ={
 		app.hotspots.dispatcher.addEventlistener("HOTSPOT_NAV_CLICK",app.onHotSpotNavClicked);
 
 		app.hotspots.videoData = app.video.getVideoData();
-		console.log(app.hotspots.videoData)
+		console.log(app.hotspots.videoData);
 		app.hotspots.data.hotspots.forEach( function(element){
 			element.img = app.preloader.getAsset(element.manifestId);
 		});
@@ -263,8 +263,7 @@ var app ={
 
 	/*--------------------------------------------*/ 
 
-
-}
+};
 
 window.onload = app.init;
 
