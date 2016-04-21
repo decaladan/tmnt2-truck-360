@@ -118,6 +118,8 @@ nav{
 #wrapper{
     display:none;
 }
+
+/*// yt holder*/
 #loc-youtubeTrailer{
     width: 100%;
     height: calc(100%/2);
@@ -125,6 +127,15 @@ nav{
     background-color: red;
     position: fixed;
     display: none;
+}
+
+/*yt close btn*/
+#loc-close-btn{
+    cursor:pointer;
+    width:4rem;
+    height:4rem;
+    background-color: white;
+    color:black;
 }
 
 .fullscreen-bg__video {

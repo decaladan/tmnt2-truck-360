@@ -8,7 +8,7 @@ Overlay = function(data) {
 
 	this.title = document.getElementById("loc-title");
 	this.copy = document.getElementById("loc-copy");
-	this.content = document.getElementById("loc-share-content").getElementsByTagName('img')[0];
+	this.content = document.getElementById("loc-share-content");
 	this.close_button = document.getElementById("loc-close-button");
 
 	this.facebook_btn = document.getElementById("loc-share-facebook");
@@ -40,12 +40,22 @@ Overlay.prototype = {
 	},
 
 	insertCopy:function(index){
+
 		// the title from data.js
 		this.title.innerHTML = data.hotspots[index].title;
 		// the copy of the current hotspot
 		this.copy.innerHTML = data.hotspots[index].copy;
-		// the image/gif/video to be shared
-		this.content.src = data.hotspots[index].content;
+		// check type of content
+		console.log(data.hotspots[index].type);
+		if(data.hotspots[index].type === 'photo'){
+			// the image/gif/video to be shared
+			this.content.getElementsByTagName('img')[0].src = data.hotspots[index].content;
+		}
+
+		if (data.hotspots[index].type === 'video'){
+			this.youtubeVideo = new YTVID(this.content.querySelector("#loc-hotspot-video"), data.hotspots[index].content, 640, 360);
+			this.youtubeVideo.add();
+		}
 	},
 
 	/*--------------------------------------------------*/
@@ -55,6 +65,25 @@ Overlay.prototype = {
 		EVENT HANDLERS
 	--------------------------------------------------*/
 	onOverlayClosed:function(event){
+		console.log('closing overlay');
+		//subtitle
+
+		// title
+		this.title.innerHTML = '';
+		// copy
+		this.copy.innerHTML = '';
+
+		if(data.hotspots[index].type === 'photo'){
+			// the image/gif/video to be shared
+			// this.content.getElementsByTagName('img')[0].src = data.hotspots[index].content;
+		}
+
+		if (data.hotspots[index].type === 'video'){
+			// add video
+			this.youtubeVideo.add();
+		}
+
+		// hide the overlay
 		this.hide();
 	},
 
@@ -88,6 +117,7 @@ Overlay.prototype = {
 		}
 	},
 
+	// center the popup
 	popupCenter:function(url, title, w, h) {
 		var dualScreenLeft = window.screenLeft !== undefined ? window.screenLeft : screen.left;
 		var dualScreenTop = window.screenTop !== undefined ? window.screenTop : screen.top;
