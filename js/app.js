@@ -37,7 +37,7 @@ var app ={
 
 		// legal button
 		if(data.footer.show_legal_button){
-			document.getElementById('loc-legal').innerHTML = (data.footer.legal);
+			document.getElementById('loc-legal').innerHTML = data.footer.legal;
 		} else {
 			document.getElementById('loc-legal').style.display = 'none';
 		}
@@ -60,7 +60,8 @@ var app ={
 		}
 	},
 
-	initPreload:function(){
+	initPreload:function(){ 
+		app.selectVideo();
 		app.preloader = new AssetManager( settings.manifest);
 		app.preloader.dispatcher.addEventlistener("COMPLETE_EVENT",app.onAssetsReady);
 		app.preloader.view = true;
@@ -122,10 +123,21 @@ var app ={
 	  --------------------------------------------------*/    
 
 	/*--------------------------------------------------*/ 
+	selectVideo : function() {
+		if (Detectizr.browser.name  == "chrome"){
+			settings.manifest.manifest.splice(0, 1);	
+			settings.videoData.type = "video/webm";	
+		} 
+		else{
+			settings.manifest.manifest.splice(1, 1);
+			settings.videoData.type = "video/mp4";	
+		} 
+	},
+
 	initVideo:function(){
 		app.video = new Video(settings.videoData,app.container);
-		app.video.mp4Src = app.preloader.getAsset("videoMp4").src;
-	    app.video.webmSrc = app.preloader.getAsset("videoWebm").src;
+		app.video.src = app.preloader.getAsset("video360").src;
+		app.video.type = settings.manifest.manifest[0].type;
 	    app.video.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
 		app.video.init();
 	},

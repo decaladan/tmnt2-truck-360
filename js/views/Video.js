@@ -6,8 +6,8 @@ Video = function(info,container) {
 	this.container = container;
 	this.info = info;
 	this.view;
-	this.mp4Src;
-	// this.webmSrc;
+	this.src; //VIDEO SOURCE BLOB
+	this.type; //VIDEO TYPE
 
 	this.mouse = {};
 	this.mouse.x = 0;
@@ -165,8 +165,7 @@ Video.prototype = {
 		this.video.className = this.info.class;
 		this.video.id = this.info.id;
 
-		this.video.appendChild(this.addSource(this.webmSrc,"video/webm"));
-		this.video.appendChild(this.addSource(this.mp4Src,"video/mp4"));
+		this.video.appendChild(this.addSource(this.src,this.info.type));
 		
 		this.videoHack();
 	},
@@ -231,24 +230,7 @@ Video.prototype = {
 		this.planeMesh = new THREE.Mesh( planeGeo, vidMat );
 		this.scene.add(this.planeMesh);
 	},
-	
-	destoyMesh:function(){
-		var oldTime = this.video.currentTime;
-		this.video = null;
-		this.scene.remove(this.planeMesh);
-		this.planeMesh.material.map.dispose();
-		this.planeMesh.material.dispose();
-		this.video = "";
-		this.video.currentTime = oldTime;
-		
-		this.planeMesh = null;
-		this.addVideo();
 
-		this.addVideoPlane();
-		this.video.currentTime = oldTime;
-		this.calculateVisibleRegion();
-		this.resize();
-	},
 
 	calculateDistances:function(time){
 		var  vals = {};
@@ -303,10 +285,10 @@ Video.prototype = {
 	},
 	
 	render:function(){
-		//this.info.time+=0.06
-		if(this.canPlay &&(this.planeMesh)){
 
+		if(this.canPlay){
 			if (this.video.currentTime != this.info.time ) this.video.currentTime = this.info.time;
+		
 			if(this.info.time < 0){
 				this.info.time = this.info.duration;
 			}
@@ -315,6 +297,7 @@ Video.prototype = {
 					this.info.time = 0;
 				} 
 			}
+
 			this.renderer.render(this.scene, this.camera);
 		}
 
