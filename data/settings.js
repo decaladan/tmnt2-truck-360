@@ -8,8 +8,6 @@ var settings = {
 	music_loop:true,
 	manifest : {
 		path : "",
-
-
 		manifest: [
 				{id : "video360", src : "vid/tmnt_truck2_720.mp4"  },
 				{id : "video360", src : "vid/tmnt_truck_480.webm"  },

@@ -44,8 +44,7 @@ YTVID.prototype = {
             height: this.height,
             width: this.width,
 
-             videoId: this.id,
-            
+            videoId: this.id,
 
             playerVars: this.playerVars,
 
@@ -86,8 +85,8 @@ YTVID.prototype = {
     restart:function(){
         if (this.ready){
             this.player.seekTo(0);
-            this.player.playVideo(); 
-        } 
+            this.player.playVideo();
+        }
     },
 
     pause: function() {
