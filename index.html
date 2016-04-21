@@ -48,7 +48,7 @@
 
         <!-- Stylesheets -->
         <link rel="stylesheet" href="css/normalize.min.css">
-        <link rel="stylesheet" href="css/main2.css">
+        <link rel="stylesheet" href="css/main.css">
            
     </head>
     <body>
@@ -80,12 +80,49 @@
 				
 				<div id="preloader" class="preloader">
 					
-					<figure class="preloader__animation">
-						<img class="prelaoder__logo" />
-						<div class="preloader__progressbar"></div>
-						<p class="info-progress"></p> 
-						<p id="tabToStart" class="preloader__start" ></p>
-					</figure>
+					<div class="preloader__frame"><!--##-->
+						
+						<div class="preloader__bkg"></div>
+					
+						<figure class="preloader__group"><!--##-->
+							
+							<div class="preloader__loader ">
+								<svg id="loadBar" class="loader" data-percent="0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="402" height="402">
+								
+									<circle class="loader__unloaded" cx="201" cy="201" r="188px"></circle>
+									<circle class="loader__loading" cx="201" cy="201" r="188px" ></circle>
+								</svg>
+								
+							</div>
+							
+							<div class="loader__guage">
+								<svg  data-percent="0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="402" height="402">
+									<circle cx="201" cy="201" r="200px" ></circle><!--##-->
+								</svg>
+							</div>
+								
+							<img class="preloader__title" src="img/keyart/preload-title.png" alt="preload-title" /><!--##-->
+							
+							<img class="preloader__truck" src="img/keyart/preload-truck.png" alt="preload-truck" /><!--##-->
+							
+							<p class="preloader__count"><!--##-->
+								<span id="loadCount" ></span>
+								<span class="preloader__count__bar"></span><!--##-->
+							</p> 
+							
+							<div id="peloaderEnter" class="preloader__cta">
+								<span class="cta__bracket cta__bracket--left"></span>
+								<span id="tabToStart">ENTER</span>
+								<span class="cta__bracket cta__bracket--right"></span>
+							</div><!--##-->
+							
+						</figure>
+					</div>
+					
+					
+					
+					
+					
 				</div>
 				
 				<div class="logo no-select">
@@ -131,6 +168,10 @@
 					</ul>
 					
 				</nav>
+				
+				<div id="loc-youtubeTrailer">
+					<div id="loc-yt-holder"></div>
+				</div>
 				
 				<section id="overlay" class="overlay">
 					

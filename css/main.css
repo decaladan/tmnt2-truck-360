@@ -61,7 +61,7 @@ Break pooints(bs3):
 	largeDesk: 	min-width: 1200px
 
 Colors:
-	White: 		rgb(227, 227, 228)
+	White: 		rgb(194, 194, 194)
 	Green:
 		bright: 	rgb(34, 203, 0)
 		dark: 		rgb(25, 38, 19)
@@ -85,8 +85,8 @@ Fonts:
 		black: 	900
 
 zindex:
-	logo: 			500
-	preloader: 	400
+	preloader: 	500
+	logo: 			400
 	legals: 		300
 	menus: 		200
 	overlay: 		100
@@ -164,6 +164,9 @@ html, body {
 
 * {
 	box-sizing: border-box;
+	-ms-transform-origin: 50% 50%; /* IE 9 */
+	-webkit-transform-origin: 50% 50%; /* Chrome, Safari, Opera */
+	transform-origin: center;
 }
 
 a{
@@ -228,7 +231,7 @@ ul {
 .logo {
 	position: absolute;
 	top:55px; left:0px;
-	z-index: 500;
+	z-index: 400;
 	width: 100%; height: auto;
 	padding: 0 20px;
 	text-align: center;
@@ -251,7 +254,7 @@ ul {
 }
 .logo__release {
 	margin: 5px 0;
-	color:rgb(227, 227, 228);
+	color:rgb(194, 194, 194);
 
 }
 /*==========================================================================*/
@@ -259,29 +262,142 @@ ul {
 /*==========================================================================*/
 .preloader {
 	position: absolute;
- 	z-index: 400; 
+ 	z-index: 500; 
 	top: 0px; right:0px; bottom:0px; left:0px;
 	background-color:rgba(0,0,0,1);
 	color:#fff;
 	text-align: center;
+	border: 20px solid black;
 }
-.preloader::before {
-	content: '';
+
+.preloader__frame {
 	position: absolute;
-	top: 20px; right:20px; bottom:20px; left:20px;
+	top;0; left:0;
+	width: 100%; height:100%;
+	/*FOR PRELOADER */
+	opacity: 0;
+}
+.preloader__bkg {
+	position: absolute;
+	top:50%; left:50%;
+	transform: translate(-50%, -50%);
+	width: 100%; height:100%;
 	border: 1px solid;
 	border-color: rgba(25, 38, 19,0.75);
 	background-color: rgba(25, 38, 19, 0.30);
 	background-image:url('../img/keyart/pattern.png');
+	background-position: center center;
 	background-size: 6px;
 	background-repeat: repeat;
+	
+	
 }
-.preloader__animation {
+.preloader__group {
 	position: absolute;
 	top: 50%; left:50%;
 	transform: translate(-50%, -50%);
+	width: 402px; height: 402px;
+	margin: 0;
+	overflow: hidden;
+}
+.preloader__loader, .loader__guage {
+	position: absolute; top:0; left:0;
 }
 
+.preloader__title {
+	position: absolute;
+	top:30px; left:50%;
+	margin-left: -200px;
+	width: 100%; height: auto;
+}
+.preloader__truck {
+	position: absolute;
+	top:55%; left:50%;
+	width: 214px; height:114px;
+	margin: -57px 0 0 -107px;
+}
+.preloader__count {
+	position: absolute;
+	bottom: 30px;
+	width: 100%;
+	text-align: center;
+	font-family:"orbitron",sans-serif ;
+	font-size: 24px;
+	color: rgb(194, 194, 194);
+	font-weight: 900;
+}
+.preloader__count__bar  {
+	content: '';
+	position: absolute;
+	bottom: 0; left:50%;
+	margin-left: -38px;
+	width: 76px; height: 3px;
+	background: rgba(231, 186, 18, 0.5);
+}
+.preloader__cta {
+	display: none;
+	position: absolute;
+	bottom: 60px; left:50%;
+	margin-left: -85px;
+	width: 170px;
+	text-align: center;
+	background: rgb(231, 186, 18);
+	opacity: 0;
+	font-family: "industry",sans-serif;
+	font-weight: 700;
+	color: #000;
+	padding-top: 3px;
+	cursor: pointer;
+}
+
+.cta__bracket {
+	display: inline-block;
+	position: absolute;
+	top: 3px; bottom:3px;
+	width: 4px;
+}
+.cta__bracket--left {
+	left:3px;
+}
+.cta__bracket--right {
+	right:3px;
+}
+.cta__bracket:before, .cta__bracket:after {
+	position: absolute;
+	content: '';
+	display: block;
+	width: 4px; height: 4px;
+	border: 1px solid #000;
+}
+.cta__bracket--left:before {
+	top:0;
+	border-right:none;
+	border-bottom: none;
+}
+.cta__bracket--left:after {
+	bottom:0;
+	border-right:none;
+	border-top: none;
+}
+.cta__bracket--right:before {
+	top:0;
+	border-left:none;
+	border-bottom: none;
+}
+.cta__bracket--right:after {
+	bottom:0;
+	border-left:none;
+	border-top: none;
+}
+.preloader__cta:hover .cta__bracket{
+	top:4px; bottom:4px;
+}
+.preloader__cta:hover .cta__bracket--left {
+	left:4px
+}
+.preloader__cta:hover .cta__bracket--right {
+	right:4px
+}
 /*==========================================================================*/
 /*!	Menus	*/
 /*==========================================================================*/
@@ -492,7 +608,7 @@ btns--box a i {
 		max-width: 550px;
 		margin: auto;
 		padding: 0 20px;
-		overflow: scroll;
+/* 		overflow: scroll; */
 	}
 	.overlay__close {
 		top:35px; right:35px;
@@ -524,7 +640,7 @@ h4, h1 {
 }
 h4 {
 	font-weight: 500;
-	color: rgba(227, 227, 228, 0.80);
+	color: rgba(194, 194, 194, 0.80);
 	font-size: 14px;
 	margin-bottom: 8px;
 }
@@ -577,8 +693,8 @@ h1:after {
 .legals__close {
 	position: absolute;
 	top: 20px; right:20px;
-	border-color: rgba(227, 227, 228, 0.45);
-	color: rgba(227, 227, 228, 0.45);
+	border-color: rgba(194, 194, 194, 0.45);
+	color: rgba(194, 194, 194, 0.45);
 }
 .legals__credits {
 	max-width: 100%;
@@ -676,4 +792,444 @@ video::-webkit-media-controls {
     list-style : none;
     cursor : pointer;
     border : 1px solid black;
+}
+
+/*==========================================================================*/
+/*!	loader	*/
+/*==========================================================================*/
+.loader, .loader__guage {
+  display:block;
+  width: 402px;
+  height: 402px;
+  
+/*   padding: 2.5px; */
+}
+.loader {
+	-webkit-transform: rotate(-90deg);
+transform: rotate(-90deg);
+}
+.loader__loading, .loader__unloaded {
+  stroke-width: 3px;
+  width: 100%;
+  height: 100%;
+}
+.loader__unloaded {
+  fill: rgba(25, 38, 19, 0.2);
+  stroke: rgba(231, 186, 18, 0.2);
+}
+.loader__loading {
+  fill: none;
+  stroke: rgba(231, 186, 18, 0.2);
+  stroke-dasharray: 1181.23884;
+  -webkit-transition: stroke-dashoffset 0.2s linear;
+  transition: stroke-dashoffset 0.2s linear;
+}
+.loader__guage circle {
+  fill: none;
+  stroke: rgba(231, 186, 18, 0.2);
+  stroke-width: 3px;
+  stroke-dasharray: 2px, 23.13274;
+}
+.loader .loader[data-percent='40'] {
+  background: green;
+}
+
+.loader[data-percent="1"] .loader__loading {
+  stroke-dashoffset: 1169.42645;
+}
+
+.loader[data-percent="2"] .loader__loading {
+  stroke-dashoffset: 1157.61406;
+}
+
+.loader[data-percent="3"] .loader__loading {
+  stroke-dashoffset: 1145.80167;
+}
+
+.loader[data-percent="4"] .loader__loading {
+  stroke-dashoffset: 1133.98928;
+}
+
+.loader[data-percent="5"] .loader__loading {
+  stroke-dashoffset: 1122.1769;
+}
+
+.loader[data-percent="6"] .loader__loading {
+  stroke-dashoffset: 1110.36451;
+}
+
+.loader[data-percent="7"] .loader__loading {
+  stroke-dashoffset: 1098.55212;
+}
+
+.loader[data-percent="8"] .loader__loading {
+  stroke-dashoffset: 1086.73973;
+}
+
+.loader[data-percent="9"] .loader__loading {
+  stroke-dashoffset: 1074.92734;
+}
+
+.loader[data-percent="10"] .loader__loading {
+  stroke-dashoffset: 1063.11495;
+}
+
+.loader[data-percent="11"] .loader__loading {
+  stroke-dashoffset: 1051.30257;
+}
+
+.loader[data-percent="12"] .loader__loading {
+  stroke-dashoffset: 1039.49018;
+}
+
+.loader[data-percent="13"] .loader__loading {
+  stroke-dashoffset: 1027.67779;
+}
+
+.loader[data-percent="14"] .loader__loading {
+  stroke-dashoffset: 1015.8654;
+}
+
+.loader[data-percent="15"] .loader__loading {
+  stroke-dashoffset: 1004.05301;
+}
+
+.loader[data-percent="16"] .loader__loading {
+  stroke-dashoffset: 992.24062;
+}
+
+.loader[data-percent="17"] .loader__loading {
+  stroke-dashoffset: 980.42824;
+}
+
+.loader[data-percent="18"] .loader__loading {
+  stroke-dashoffset: 968.61585;
+}
+
+.loader[data-percent="19"] .loader__loading {
+  stroke-dashoffset: 956.80346;
+}
+
+.loader[data-percent="20"] .loader__loading {
+  stroke-dashoffset: 944.99107;
+}
+
+.loader[data-percent="21"] .loader__loading {
+  stroke-dashoffset: 933.17868;
+}
+
+.loader[data-percent="22"] .loader__loading {
+  stroke-dashoffset: 921.36629;
+}
+
+.loader[data-percent="23"] .loader__loading {
+  stroke-dashoffset: 909.55391;
+}
+
+.loader[data-percent="24"] .loader__loading {
+  stroke-dashoffset: 897.74152;
+}
+
+.loader[data-percent="25"] .loader__loading {
+  stroke-dashoffset: 885.92913;
+}
+
+.loader[data-percent="26"] .loader__loading {
+  stroke-dashoffset: 874.11674;
+}
+
+.loader[data-percent="27"] .loader__loading {
+  stroke-dashoffset: 862.30435;
+}
+
+.loader[data-percent="28"] .loader__loading {
+  stroke-dashoffset: 850.49196;
+}
+
+.loader[data-percent="29"] .loader__loading {
+  stroke-dashoffset: 838.67957;
+}
+
+.loader[data-percent="30"] .loader__loading {
+  stroke-dashoffset: 826.86719;
+}
+
+.loader[data-percent="31"] .loader__loading {
+  stroke-dashoffset: 815.0548;
+}
+
+.loader[data-percent="32"] .loader__loading {
+  stroke-dashoffset: 803.24241;
+}
+
+.loader[data-percent="33"] .loader__loading {
+  stroke-dashoffset: 791.43002;
+}
+
+.loader[data-percent="34"] .loader__loading {
+  stroke-dashoffset: 779.61763;
+}
+
+.loader[data-percent="35"] .loader__loading {
+  stroke-dashoffset: 767.80524;
+}
+
+.loader[data-percent="36"] .loader__loading {
+  stroke-dashoffset: 755.99286;
+}
+
+.loader[data-percent="37"] .loader__loading {
+  stroke-dashoffset: 744.18047;
+}
+
+.loader[data-percent="38"] .loader__loading {
+  stroke-dashoffset: 732.36808;
+}
+
+.loader[data-percent="39"] .loader__loading {
+  stroke-dashoffset: 720.55569;
+}
+
+.loader[data-percent="40"] .loader__loading {
+  stroke-dashoffset: 708.7433;
+}
+
+.loader[data-percent="41"] .loader__loading {
+  stroke-dashoffset: 696.93091;
+}
+
+.loader[data-percent="42"] .loader__loading {
+  stroke-dashoffset: 685.11853;
+}
+
+.loader[data-percent="43"] .loader__loading {
+  stroke-dashoffset: 673.30614;
+}
+
+.loader[data-percent="44"] .loader__loading {
+  stroke-dashoffset: 661.49375;
+}
+
+.loader[data-percent="45"] .loader__loading {
+  stroke-dashoffset: 649.68136;
+}
+
+.loader[data-percent="46"] .loader__loading {
+  stroke-dashoffset: 637.86897;
+}
+
+.loader[data-percent="47"] .loader__loading {
+  stroke-dashoffset: 626.05658;
+}
+
+.loader[data-percent="48"] .loader__loading {
+  stroke-dashoffset: 614.2442;
+}
+
+.loader[data-percent="49"] .loader__loading {
+  stroke-dashoffset: 602.43181;
+}
+
+.loader[data-percent="50"] .loader__loading {
+  stroke-dashoffset: 590.61942;
+}
+
+.loader[data-percent="51"] .loader__loading {
+  stroke-dashoffset: 578.80703;
+}
+
+.loader[data-percent="52"] .loader__loading {
+  stroke-dashoffset: 566.99464;
+}
+
+.loader[data-percent="53"] .loader__loading {
+  stroke-dashoffset: 555.18225;
+}
+
+.loader[data-percent="54"] .loader__loading {
+  stroke-dashoffset: 543.36987;
+}
+
+.loader[data-percent="55"] .loader__loading {
+  stroke-dashoffset: 531.55748;
+}
+
+.loader[data-percent="56"] .loader__loading {
+  stroke-dashoffset: 519.74509;
+}
+
+.loader[data-percent="57"] .loader__loading {
+  stroke-dashoffset: 507.9327;
+}
+
+.loader[data-percent="58"] .loader__loading {
+  stroke-dashoffset: 496.12031;
+}
+
+.loader[data-percent="59"] .loader__loading {
+  stroke-dashoffset: 484.30792;
+}
+
+.loader[data-percent="60"] .loader__loading {
+  stroke-dashoffset: 472.49554;
+}
+
+.loader[data-percent="61"] .loader__loading {
+  stroke-dashoffset: 460.68315;
+}
+
+.loader[data-percent="62"] .loader__loading {
+  stroke-dashoffset: 448.87076;
+}
+
+.loader[data-percent="63"] .loader__loading {
+  stroke-dashoffset: 437.05837;
+}
+
+.loader[data-percent="64"] .loader__loading {
+  stroke-dashoffset: 425.24598;
+}
+
+.loader[data-percent="65"] .loader__loading {
+  stroke-dashoffset: 413.43359;
+}
+
+.loader[data-percent="66"] .loader__loading {
+  stroke-dashoffset: 401.6212;
+}
+
+.loader[data-percent="67"] .loader__loading {
+  stroke-dashoffset: 389.80882;
+}
+
+.loader[data-percent="68"] .loader__loading {
+  stroke-dashoffset: 377.99643;
+}
+
+.loader[data-percent="69"] .loader__loading {
+  stroke-dashoffset: 366.18404;
+}
+
+.loader[data-percent="70"] .loader__loading {
+  stroke-dashoffset: 354.37165;
+}
+
+.loader[data-percent="71"] .loader__loading {
+  stroke-dashoffset: 342.55926;
+}
+
+.loader[data-percent="72"] .loader__loading {
+  stroke-dashoffset: 330.74687;
+}
+
+.loader[data-percent="73"] .loader__loading {
+  stroke-dashoffset: 318.93449;
+}
+
+.loader[data-percent="74"] .loader__loading {
+  stroke-dashoffset: 307.1221;
+}
+
+.loader[data-percent="75"] .loader__loading {
+  stroke-dashoffset: 295.30971;
+}
+
+.loader[data-percent="76"] .loader__loading {
+  stroke-dashoffset: 283.49732;
+}
+
+.loader[data-percent="77"] .loader__loading {
+  stroke-dashoffset: 271.68493;
+}
+
+.loader[data-percent="78"] .loader__loading {
+  stroke-dashoffset: 259.87254;
+}
+
+.loader[data-percent="79"] .loader__loading {
+  stroke-dashoffset: 248.06016;
+}
+
+.loader[data-percent="80"] .loader__loading {
+  stroke-dashoffset: 236.24777;
+}
+
+.loader[data-percent="81"] .loader__loading {
+  stroke-dashoffset: 224.43538;
+}
+
+.loader[data-percent="82"] .loader__loading {
+  stroke-dashoffset: 212.62299;
+}
+
+.loader[data-percent="83"] .loader__loading {
+  stroke-dashoffset: 200.8106;
+}
+
+.loader[data-percent="84"] .loader__loading {
+  stroke-dashoffset: 188.99821;
+}
+
+.loader[data-percent="85"] .loader__loading {
+  stroke-dashoffset: 177.18583;
+}
+
+.loader[data-percent="86"] .loader__loading {
+  stroke-dashoffset: 165.37344;
+}
+
+.loader[data-percent="87"] .loader__loading {
+  stroke-dashoffset: 153.56105;
+}
+
+.loader[data-percent="88"] .loader__loading {
+  stroke-dashoffset: 141.74866;
+}
+
+.loader[data-percent="89"] .loader__loading {
+  stroke-dashoffset: 129.93627;
+}
+
+.loader[data-percent="90"] .loader__loading {
+  stroke-dashoffset: 118.12388;
+}
+
+.loader[data-percent="91"] .loader__loading {
+  stroke-dashoffset: 106.3115;
+}
+
+.loader[data-percent="92"] .loader__loading {
+  stroke-dashoffset: 94.49911;
+}
+
+.loader[data-percent="93"] .loader__loading {
+  stroke-dashoffset: 82.68672;
+}
+
+.loader[data-percent="94"] .loader__loading {
+  stroke-dashoffset: 70.87433;
+}
+
+.loader[data-percent="95"] .loader__loading {
+  stroke-dashoffset: 59.06194;
+}
+
+.loader[data-percent="96"] .loader__loading {
+  stroke-dashoffset: 47.24955;
+}
+
+.loader[data-percent="97"] .loader__loading {
+  stroke-dashoffset: 35.43717;
+}
+
+.loader[data-percent="98"] .loader__loading {
+  stroke-dashoffset: 23.62478;
+}
+
+.loader[data-percent="99"] .loader__loading {
+  stroke-dashoffset: 11.81239;
+}
+
+.loader[data-percent="100"] .loader__loading {
+  stroke-dashoffset: 0;
 }
