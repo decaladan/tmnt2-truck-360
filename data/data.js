@@ -27,6 +27,7 @@ var data = {
 		trailer: "trailer",
 		show_trailer_button: true,
 		book_tickets: "book tickets",
+		book_tickets_url: "http://paramountshowtimes.com/gb/teenage-mutant-ninja-turtles-out-of-the-shadows/?campaign=official-site",
 		show_book_ticket_button: true,
 		keyart:"img/keyart/logo.png",
 	},
@@ -47,10 +48,10 @@ var data = {
 			},
 			{
 				id:2,
-				type:"photo",
+				type:"video",
 				title:"Additional cluster of lights on top of the truck",
 				copy: "This powerful light cluster enables the Turtles to temporarily blind their enemies",
-				content:"http://madebytommy.com/tmnt/preview_15_04_16/img/social/shareimage.jpg",
+				content:"5VpUTb3Ex_8",
 			},
 			{
 				id:3,

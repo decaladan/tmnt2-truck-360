@@ -53,9 +53,16 @@ Overlay.prototype = {
 		}
 
 		if (data.hotspots[index].type === 'video'){
-			this.youtubeVideo = new YTVID(this.content.querySelector("#loc-hotspot-video"), data.hotspots[index].content, 640, 360);
-			this.youtubeVideo.add();
+			this.content.querySelector('#loc-hotspot-video').appendChild(this.createYoutubeFrame(index));
 		}
+	},
+
+	createYoutubeFrame:function(index){
+		// create a youtube iframe to return;
+		this.youtubeIframe = document.createElement("iframe");
+		this.youtubeIframe.setAttribute("src", "//www.youtube.com/embed/"+data.hotspots[index].content+"?enablejsapi=1&amp;autohide=1&amp;fs=1&amp;autoplay=0&amp;iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;showinfo=0&amp;hd=1");
+		this.youtubeIframe.style.border = "none";
+		return this.youtubeIframe;
 	},
 
 	/*--------------------------------------------------*/
@@ -65,7 +72,6 @@ Overlay.prototype = {
 		EVENT HANDLERS
 	--------------------------------------------------*/
 	onOverlayClosed:function(event){
-		console.log('closing overlay');
 		//subtitle
 
 		// title
@@ -73,14 +79,14 @@ Overlay.prototype = {
 		// copy
 		this.copy.innerHTML = '';
 
-		if(data.hotspots[index].type === 'photo'){
-			// the image/gif/video to be shared
-			// this.content.getElementsByTagName('img')[0].src = data.hotspots[index].content;
+		// clear photos
+		if(data.hotspots[this.index].type === 'photo'){
+			this.content.getElementsByTagName('img')[0].src = '';
 		}
 
-		if (data.hotspots[index].type === 'video'){
-			// add video
-			this.youtubeVideo.add();
+		// clear iframe
+		if (data.hotspots[this.index].type === 'video'){
+			this.content.querySelector('#loc-hotspot-video').innerHTML = '';
 		}
 
 		// hide the overlay
