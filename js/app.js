@@ -67,6 +67,15 @@ var app ={
 		app.preloader.view = true;
 		app.preloader.init();
 	},
+
+	initSoundManager : function(){
+		app.soundManager = new SoundManager();
+	},
+
+	initSound:function(){
+		app.sound = new SoundPlayer();
+		app.sound.init();
+	},
 	
 	/* --------------------------------------------------*/
 
@@ -75,6 +84,14 @@ var app ={
 	/*---------------------------------------------------
 	  EVENT HANDLERS
 	  --------------------------------------------------*/
+	onVisibilityChange:function(){
+		if(document.hidden){
+			app.soundManager.muteAll();
+		}else{
+			app.soundManager.unMute();
+		}
+	},
+
 	onAssetsReady:function(event){
 		app.wrapper.style.display = 'block';
 		app.initSoundManager();
@@ -86,15 +103,6 @@ var app ={
 		app.bindEvents();
 	},
 	
-	initSoundManager : function(){
-		app.soundManager = new SoundManager();
-	},
-
-	initSound:function(){
-		app.sound = new SoundPlayer();
-		app.sound.init();
-	},
-
 	resize:function(event){
 		app.video.resize();
 		app.hotspots.videoData = app.video.getVideoData();
@@ -169,6 +177,8 @@ var app ={
 	bindEvents:function(){
 		window.addEventListener("resize", app.resize);
 
+		app.getVisisibilityEvent();
+		document.addEventListener(app.visibilityChange, app.onVisibilityChange, false);
 		// click for trailer,
 		// mute sounds
 		// instant ytvid for video
@@ -177,10 +187,24 @@ var app ={
 		document.getElementById("loc-trailer").addEventListener("click", app.showTrailer);
 	},
 
+	getVisisibilityEvent:function(){
+		if (typeof document.hidden !== "undefined") {
+		    app.hidden = "hidden";
+		    app.visibilityChange = "visibilitychange";
+		} else if (typeof document.mozHidden !== "undefined") {
+		    app.hidden = "mozHidden";
+		    app.visibilityChange = "mozvisibilitychange";
+		} else if (typeof document.msHidden !== "undefined") {
+		    app.hidden = "msHidden";
+		    app.visibilityChange = "msvisibilitychange";
+		} else if (typeof document.webkitHidden !== "undefined") {
+		    app.hidden = "webkitHidden";
+		    app.visibilityChange = "webkitvisibilitychange";
+		}
+	},
+
 	showTrailer:function(event){
 		event.preventDefault();
-		console.log('clover gggssss');
-		//(containerID, id, width, height,list, onPlayerReady, onPlayerStateChange);
 		document.getElementById("loc-youtubeTrailer").style.display = 'block';
 		document.getElementById("loc-youtubeTrailer").addEventListener('click', app.hideTrailer);
 		app.youtubeVideo = new YTVID('loc-youtubeTrailer', data.trailerURL, 500, 500, data.trailerURL, app.onPlayerReady, app.onPlayerStateChange);

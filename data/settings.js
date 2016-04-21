@@ -37,7 +37,7 @@ var settings = {
 		]
 	},
 	sounds : [
-		{ loop : false, type : "mp3", volume : 1 , id : "music_mp3" },
+		{ loop : true, type : "mp3", volume : 1 , id : "music_mp3" },
 		{ loop : false, type : "mp3", volume : 1 , id : "engine_off" }, 
 		{ loop : false, type : "mp3", volume : 1 , id : "engine_on" },
 		{ loop : false, type : "mp3", volume : 1 , id : "engine_revive" },
