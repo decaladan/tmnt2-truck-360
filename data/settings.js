@@ -9,8 +9,8 @@ var settings = {
 	manifest : {
 		path : "",
 		manifest: [
-				{id : "video360", src : "vid/tmnt_truck2_720.mp4"  },
-				{id : "video360", src : "vid/tmnt_truck_480.webm"  },
+				{id : "video360", src : "vid/tmnt_truck2_720.mp4"},
+				{id : "video360", src : "vid/tmnt_truck_480.webm"},
 				{id : "hotspot1", src : "img/hotspot/hotspot1.png"},
 				{id : "hotspot2", src : "img/hotspot/hotspot2.png"},
 				{id : "hotspot3", src : "img/hotspot/hotspot3.png"},
@@ -20,9 +20,39 @@ var settings = {
 				{id : "hotspot7", src : "img/hotspot/hotspot7.png"},
 				{id : "hotspot8", src : "img/hotspot/hotspot8.png"},
 				{id : "hotspot9", src : "img/hotspot/hotspot9.png"},
-				{id : "music_mp3", src : "sound/TMNT2_theme.mp3"}
-			]
+				{id : "music_mp3", src : "sound/TMNT2_theme.mp3"},
+				{id : "engine_off", src : "sound/Engine_Off.mp3"},
+				{id : "engine_on", src : "sound/Engine_On.mp3"},
+				{id : "engine_revive", src : "sound/Engine_revving.mp3"},
+				{id : "engine_speedUp_1", src : "sound/Engine_speeding_up_01.mp3"},
+				{id : "engine_speedUp_2", src : "sound/Engine_speeding_up_02.mp3"},
+				{id : "numchuck_movement", src : "sound/Exteriorn_nunchuck_arm_movement.mp3"},
+				{id : "numchuck_movement_in", src : "sound/Interior_control_panels _OFF.mp3"},
+				{id : "flames_1", src : "sound/flames_from_exhaust_01.mp3"},
+				{id : "flames_2", src : "sound/flames_from_exhaust_02.mp3"},
+				{id : "horn_blast", src : "sound/Horn_Blast.mp3"},
+				{id : "interior_panel_on", src : "sound/Interior_control_ panels_ON.mp3"},
+				{id : "manhole_fire", src : "sound/Manhole_Cover_shooter_firing.mp3"},
+				{id : "manhole_open", src : "sound/Manhole_Cover_shooter_OPEN.mp3"}
+		]
 	},
+	sounds : [
+		{ loop : false, type : "mp3", volume : 1 , id : "music_mp3" },
+		{ loop : false, type : "mp3", volume : 1 , id : "engine_off" }, 
+		{ loop : false, type : "mp3", volume : 1 , id : "engine_on" },
+		{ loop : false, type : "mp3", volume : 1 , id : "engine_revive" },
+		{ loop : false, type : "mp3", volume : 1 , id : "engine_speedUp_1" }, 
+		{ loop : false, type : "mp3", volume : 1 , id : "engine_speedUp_2" }, 
+		{ loop : false, type : "mp3", volume : 1 , id : "numchuck_movement" }, 
+		{ loop : false, type : "mp3", volume : 1 , id : "numchuck_movement_in" },
+		{ loop : false, type : "mp3", volume : 1 , id : "flames_1" },
+		{ loop : false, type : "mp3", volume : 1 , id : "flames_2" }, 
+		{ loop : false, type : "mp3", volume : 1 , id : "horn_blast" }, 
+		{ loop : false, type : "mp3", volume : 1 , id : "interior_panel_on" }, 
+		{ loop : false, type : "mp3", volume : 1 , id : "manhole_fire" }, 
+		{ loop : false, type : "mp3", volume : 1 , id : "manhole_open" }
+	],
+
 	videoData:{
 		typeMp4 : "video/mp4",
 		typeWeb : "video/webm",
