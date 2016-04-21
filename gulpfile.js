@@ -58,7 +58,7 @@ gulp.task('concatScripts', function() {
     .pipe(maps.init())
     .pipe(concat('all.js'))
     .pipe(maps.write('./'))
-    .pipe(gulp.dest('build/js'));
+    .pipe(gulp.dest('build/js/'));
 });
 
 gulp.task("minifyScripts", ["concatScripts"], function() {
@@ -66,7 +66,7 @@ gulp.task("minifyScripts", ["concatScripts"], function() {
     .pipe(uglify().on('error', gutil.log))
     .pipe(uglify())
     .pipe(rename('all.min.js'))
-    .pipe(gulp.dest('js'));
+    .pipe(gulp.dest('build/js/'));
 });
 
 gulp.task('clean', function() {
@@ -82,14 +82,13 @@ gulp.task("build", ['minifyScripts'], function() {
     'img/**',
     'sound/**',
     'vid/**',
-    'js/all.min.js',
     ], { base: './'})
      .pipe(gulp.dest('build'));
 });
 
 gulp.task('index', function () {
   var target = gulp.src('./build/index.html');
-  var sources = gulp.src(['js/all.min.js'], {read: false});
+  var sources = gulp.src(['./build/js/all.min.js'], {read: false});
   return target.pipe(inject(sources))
     .pipe(gulp.dest('./build'));
 });
