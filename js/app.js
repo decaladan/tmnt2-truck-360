@@ -3,7 +3,7 @@ var app ={
 	/*DOM ELEMENTS */
 	container : document.getElementById("container"),
 	wrapper : document.getElementById('wrapper'),
-	centralDispatcher : new Dispatcher(),
+	
 
 	/*---------------------------------------------------
 	  INITIALIZER

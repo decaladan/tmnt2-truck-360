@@ -37,20 +37,20 @@ var settings = {
 		]
 	},
 	sounds : [
-		{ loop : true, type : "mp3", volume : 1 , id : "music_mp3" },
-		{ loop : false, type : "mp3", volume : 1 , id : "engine_off" }, 
-		{ loop : false, type : "mp3", volume : 1 , id : "engine_on" },
-		{ loop : false, type : "mp3", volume : 1 , id : "engine_revive" },
-		{ loop : false, type : "mp3", volume : 1 , id : "engine_speedUp_1" }, 
-		{ loop : false, type : "mp3", volume : 1 , id : "engine_speedUp_2" }, 
-		{ loop : false, type : "mp3", volume : 1 , id : "numchuck_movement" }, 
-		{ loop : false, type : "mp3", volume : 1 , id : "numchuck_movement_in" },
-		{ loop : false, type : "mp3", volume : 1 , id : "flames_1" },
-		{ loop : false, type : "mp3", volume : 1 , id : "flames_2" }, 
-		{ loop : false, type : "mp3", volume : 1 , id : "horn_blast" }, 
-		{ loop : false, type : "mp3", volume : 1 , id : "interior_panel_on" }, 
-		{ loop : false, type : "mp3", volume : 1 , id : "manhole_fire" }, 
-		{ loop : false, type : "mp3", volume : 1 , id : "manhole_open" }
+		{ videoActive: false, triggerStart:0, trigerEnd:2, loop : true, type : "mp3", volume : 1 , id : "music_mp3" },
+		{ videoActive: false, triggerStart:0, trigerEnd:2, loop : false, type : "mp3", volume : 1 , id : "engine_off" }, 
+		{ videoActive: false, triggerStart:0, trigerEnd:2, loop : false, type : "mp3", volume : 1 , id : "engine_on" },
+		{ videoActive: false, triggerStart:0, trigerEnd:2, loop : false, type : "mp3", volume : 1 , id : "engine_revive" },
+		{ videoActive: false, triggerStart:0, trigerEnd:2, loop : false, type : "mp3", volume : 1 , id : "engine_speedUp_1" }, 
+		{ videoActive: false, triggerStart:0, trigerEnd:2, loop : false, type : "mp3", volume : 1 , id : "engine_speedUp_2" }, 
+		{ videoActive: false, triggerStart:0, trigerEnd:2, loop : false, type : "mp3", volume : 1 , id : "numchuck_movement" }, 
+		{ videoActive: false, triggerStart:0, trigerEnd:2, loop : false, type : "mp3", volume : 1 , id : "numchuck_movement_in" },
+		{ videoActive: false, triggerStart:0, trigerEnd:2, loop : false, type : "mp3", volume : 1 , id : "flames_1" },
+		{ videoActive: false, triggerStart:0, trigerEnd:2, loop : false, type : "mp3", volume : 1 , id : "flames_2" }, 
+		{ videoActive: false, triggerStart:0, trigerEnd:2, loop : false, type : "mp3", volume : 1 , id : "horn_blast" }, 
+		{ videoActive: false, triggerStart:0, trigerEnd:2, loop : false, type : "mp3", volume : 1 , id : "interior_panel_on" }, 
+		{ videoActive: true, triggerStart:1.8, trigerEnd:3.2, loop : false, type : "mp3", volume : 1 , id : "manhole_fire" }, 
+		{ videoActive: false, triggerStart:0, trigerEnd:2, loop : false, type : "mp3", volume : 1 , id : "manhole_open" }
 	],
 
 	videoData:{

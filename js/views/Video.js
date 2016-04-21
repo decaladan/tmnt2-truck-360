@@ -27,6 +27,7 @@ Video.prototype = {
 	--------------------------------------------------*/
 
 	init:function(){
+		this.info.time = 0.1
 		this.addVideo();
 		this.initGL()
 		this.bindEvents();
@@ -283,12 +284,22 @@ Video.prototype = {
 
 		this.mouse.oldPos = this.mouse.x;
 	},
+
+	checkSoundTimes:function(){
+		for(var i=0;i<settings.sounds.length;i++){
+			//console.log(settings.sounds[i])
+		}
+	},
 	
-	render:function(){
+	render:function(){ 
+		if (Number(this.video.currentTime.toString().match(/^\d+(?:\.\d{0,5})?/)) === Number(this.info.time.toString().match(/^\d+(?:\.\d{0,5})?/))){
+			return
+		}
 
 		if(this.canPlay){
-			if (this.video.currentTime != this.info.time ) this.video.currentTime = this.info.time;
-		
+			this.video.currentTime = this.info.time;
+			this.checkSoundTimes();
+
 			if(this.info.time < 0){
 				this.info.time = this.info.duration;
 			}
