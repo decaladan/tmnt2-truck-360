@@ -33,6 +33,7 @@ var app ={
 		// book tickets 
 		if(data.nav.show_book_ticket_button){
 			document.getElementById('loc-book_tickets').innerHTML = (data.nav.book_tickets);
+			document.getElementById('loc-book_tickets').href = (data.nav.book_tickets_url);
 		} else {
 			document.getElementById('loc-book_tickets').style.display = 'none';
 		}
@@ -62,7 +63,7 @@ var app ={
 		}
 	},
 
-	initPreload:function(){ 
+	initPreload:function(){
 		app.selectVideo();
 		app.preloader = new AssetManager( settings.manifest);
 		app.preloader.dispatcher.addEventlistener("COMPLETE_EVENT",app.onAssetsReady);
@@ -84,8 +85,8 @@ var app ={
 
 
 	/*---------------------------------------------------
-	  EVENT HANDLERS
-	  --------------------------------------------------*/
+	EVENT HANDLERS
+	--------------------------------------------------*/
 	onVisibilityChange:function(){
 		if(document.hidden){
 			app.soundManager.muteAll();
@@ -95,7 +96,7 @@ var app ={
 				app.youtubeVideo.pause();
 			}else{
 				app.soundManager.unMute();
-			} 
+			}
 		}
 	},
 
@@ -113,7 +114,7 @@ var app ={
 	onResize:function(event){
 		app.video.resize();
 		app.hotspots.videoData = app.video.getVideoData();
-	}, 
+	},
 
 	onHotSpotClicked:function(event,index){
 		app.video.unBindEvents();
