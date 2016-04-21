@@ -77,12 +77,17 @@ var app ={
 	  --------------------------------------------------*/
 	onAssetsReady:function(event){
 		app.wrapper.style.display = 'block';
+		app.initSoundManager();
 		app.initSound();
 		app.initVideo();
 		app.initHotSpots();
 		app.initOverlay();
 		app.resize();
 		app.bindEvents();
+	},
+	
+	initSoundManager : function(){
+		app.soundManager = new SoundManager();
 	},
 
 	initSound:function(){

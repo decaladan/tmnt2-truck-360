@@ -5,7 +5,6 @@ YTVID = function(containerID, id, width, height,list, onPlayerReady, onPlayerSta
     this.height = height;
     this.width = width;
     this.dispatcher = new Dispatcher();
-    console.log(this.containerID, this.id, this.height,this.width);
     
     this.playerVars = {
         'origin': '',
@@ -97,14 +96,5 @@ YTVID.prototype = {
     stop : function(){
         if (this.ready) this.player.stopVideo();
     }
-
-};
-
-Function.prototype.bind = function(scope) {
-    var _function = this;
-
-    return function() {
-        return _function.apply(scope, arguments);
-    };
 
 };
