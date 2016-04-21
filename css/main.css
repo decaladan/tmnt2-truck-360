@@ -118,6 +118,14 @@ nav{
 #wrapper{
     display:none;
 }
+#loc-youtubeTrailer{
+    width: 100%;
+    height: calc(100%/2);
+    z-index: 1000;
+    background-color: red;
+    position: fixed;
+    display: none;
+}
 
 .fullscreen-bg__video {
     width: 100%;

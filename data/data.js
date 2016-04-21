@@ -1,7 +1,7 @@
 // This file is striclty for localization purposes. All site settings shoudl be in settings.js
 var data = {
 	title: 'Teenage Mutant Ninja Turtles: Out of the Shadows',
-	trailerURL:'https://www.youtube.com/watch?v=HeaugHGd1Kw',
+	trailerURL:'HeaugHGd1Kw',
 	// Site wide Sharing
 	socialSharing:{
 		// Facebook

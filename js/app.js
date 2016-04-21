@@ -163,8 +163,38 @@ var app ={
 
 	bindEvents:function(){
 		window.addEventListener("resize", app.resize);
+
+		// click for trailer,
+		// mute sounds
+		// instant ytvid for video
+		// if element closed. destroy YT
+		// resume sound?
+		document.getElementById("loc-trailer").addEventListener("click", app.showTrailer);
 	},
 
+	showTrailer:function(event){
+		event.preventDefault();
+		console.log('clover gggssss');
+		//(containerID, id, width, height,list, onPlayerReady, onPlayerStateChange);
+		document.getElementById("loc-youtubeTrailer").style.display = 'block';
+		document.getElementById("loc-youtubeTrailer").addEventListener('click', app.hideTrailer);
+		app.youtubeVideo = new YTVID('loc-youtubeTrailer', data.trailerURL, 500, 500, data.trailerURL, app.onPlayerReady, app.onPlayerStateChange);
+		app.youtubeVideo.add();
+	},
+
+	onPlayerReady:function(){
+		app.youtubeVideo.play();
+	},
+
+	onPlayerStateChange:function(){
+
+	},
+
+	hideTrailer:function(){
+		//stop video + mute
+		//hide trailer screen
+		document.getElementById("loc-youtubeTrailer").style.display = 'none';
+	},
 
 	/*---------------------------------------------------
 	  RENDER
