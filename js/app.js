@@ -1,13 +1,15 @@
 var app ={
 
 	/*DOM ELEMENTS */
-	container: document.getElementById("container"),
-	wrapper: document.getElementById('wrapper'),
+	container : document.getElementById("container"),
+	wrapper : document.getElementById('wrapper'),
+	centralDispatcher : new Dispatcher(),
 
 	/*---------------------------------------------------
 	  INITIALIZER
 	  --------------------------------------------------*/
 	init:function(){
+		app.trailerBtn  = document.getElementById("loc-trailer");
 		FastClick.attach(document.body);
 		app.initPreload();
 		app.initLocalisation();
@@ -87,8 +89,13 @@ var app ={
 	onVisibilityChange:function(){
 		if(document.hidden){
 			app.soundManager.muteAll();
+			if(document.getElementById("loc-youtubeTrailer").style.display === 'block') app.youtubeVideo.pause();
 		}else{
-			app.soundManager.unMute();
+			if(document.getElementById("loc-youtubeTrailer").style.display === 'block'){
+				app.youtubeVideo.pause();
+			}else{
+				app.soundManager.unMute();
+			} 
 		}
 	},
 
@@ -99,11 +106,11 @@ var app ={
 		app.initVideo();
 		app.initHotSpots();
 		app.initOverlay();
-		app.resize();
+		app.onResize();
 		app.bindEvents();
 	},
 	
-	resize:function(event){
+	onResize:function(event){
 		app.video.resize();
 		app.hotspots.videoData = app.video.getVideoData();
 	}, 
@@ -126,6 +133,28 @@ var app ={
 			app.video.playTo(time);
 		}
 
+	},
+	
+	onShowTrailer : function(event){
+		event.preventDefault();
+
+		if(!app.youtubeVideo) app.initTrailer();
+		document.getElementById("loc-youtubeTrailer").style.display = 'block';
+		app.soundManager.muteAll();
+	},
+
+	onHideTrailer:function(event){
+		event.preventDefault();
+		//hide trailer screen
+		document.getElementById("loc-youtubeTrailer").style.display = 'none';
+		//stop video + mute
+		app.youtubeVideo.restart();
+		app.soundManager.unMute();
+		
+	},
+
+	onPlayerReady:function(){
+		app.youtubeVideo.play();
 	},
 
 	/*--------------------------------------------*/  
@@ -174,8 +203,14 @@ var app ={
 		app.overlay.init();
 	},
 
+	initTrailer : function(){
+		app.youtubeVideo = new YTVID('loc-yt-holder', data.trailerURL, 640, 360, data.trailerURL, app.onPlayerReady, app.onPlayerStateChange);
+		app.youtubeVideo.add();
+		document.getElementById("loc-close-btn").addEventListener('click', app.onHideTrailer);
+	},
+
 	bindEvents:function(){
-		window.addEventListener("resize", app.resize);
+		window.addEventListener("resize", app.onResize);
 
 		app.getVisisibilityEvent();
 		document.addEventListener(app.visibilityChange, app.onVisibilityChange, false);
@@ -186,7 +221,7 @@ var app ={
 		// resume sound?
 
 		// trailer button
-		document.getElementById("loc-trailer").addEventListener("click", app.showTrailer);
+		app.trailerBtn.addEventListener("click", app.onShowTrailer);
 	},
 
 	getVisisibilityEvent:function(){
@@ -205,40 +240,9 @@ var app ={
 		}
 	},
 
-	showTrailer:function(event){
-		event.preventDefault();
-		document.getElementById("loc-youtubeTrailer").style.display = 'block';
-		document.getElementById("loc-close-btn").addEventListener('click', app.hideTrailer);
-		app.youtubeVideo = new YTVID('loc-yt-holder', data.trailerURL, 640, 360, data.trailerURL, app.onPlayerReady, app.onPlayerStateChange);
-		app.youtubeVideo.add();
-		// music should be muted.
-		if(app.sound.playing){
-			app.sound.pause();
-		} else {
-			return;
-		}
-	},
 
-	onPlayerReady:function(){
-		app.youtubeVideo.play();
-	},
 
-	onPlayerStateChange:function(){
-
-	},
-
-	hideTrailer:function(){
-		//hide trailer screen
-		document.getElementById("loc-youtubeTrailer").style.display = 'none';
-		//stop video + mute
-		app.youtubeVideo.restart();
-		// restart music 
-		if(!app.sound.playing){
-			app.sound.play();
-		} else {
-			return;
-		}
-	},
+	
 
 	/*---------------------------------------------------
 	  RENDER
