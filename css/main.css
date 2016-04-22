@@ -170,6 +170,7 @@ html, body {
 }
 
 a{
+
 	text-decoration: none;
 	color: #e7ba12;
 }
@@ -179,6 +180,7 @@ img {
 ul {
 	list-style: none;
 	padding: 0;margin: 0;
+
 }
 
 @media (min-width: 750px) {
@@ -225,7 +227,6 @@ ul {
 		right:0;
 		padding: 30px;
 	}
-	.
 }
 
 .logo {
@@ -726,25 +727,30 @@ h1:after {
     z-index: -1;
 }
 
-video::-webkit-media-controls {
-    display:none !important;
+#wrapper{
+    display:none;
+}
+
+/*// yt holder*/
+#loc-youtubeTrailer{
+    width: 100%;
+    height: calc(100%/2);
+    z-index: 1000;
+    background-color: red;
+    position: fixed;
+    display: none;
+}
+
+/*yt close btn*/
+#loc-close-btn{
+    cursor:pointer;
+    width:4rem;
+    height:4rem;
+    background-color: white;
+    color:black;
 }
 
 .fullscreen-bg__video {
-    /* position: absolute; */
-    /* top: 50%; */
-    /* left: 50%; */
-    /* min-width: 100%; */
-    /* min-height: 100%; */
-    /* width: 100%; */
-    /* height: auto; */
-    /* z-index: -100; */
-    /*-ms-transform: translateX(-50%) translateY(-50%);*/
-    /*-moz-transform: translateX(-50%) translateY(-50%);*/
-    /* -webkit-transform: translateX(-50%) translateY(-50%); */
-    /* transform: translateX(-50%) translateY(-50%); */
-    /* background-size: cover; */
-    /* background: black; */
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -754,7 +760,6 @@ video::-webkit-media-controls {
 .hotspots{
     position : absolute;
     z-index : 2;
-    top : 0px;
 }
 
 .hotspot{ 
@@ -769,13 +774,13 @@ video::-webkit-media-controls {
 	width: 30px;
 }
 #hotspotNav {
-    position : absolute;
+    position: fixed;
     display : -webkit-box;
     display : -moz-box;
     display : -ms-flexbox;
     display : -webkit-flex;
     display : flex;
-     flex-direction : column;
+    flex-direction: row;
     -webkit-box-pack : center;
     -moz-box-pack : center;
     -ms-flex-pack : center;
@@ -785,9 +790,11 @@ video::-webkit-media-controls {
     -moz-box-align : center;
     -ms-flex-align : center;
     -webkit-align-items : center;
-    align-items : center;
+    /* align-items : center; */
     padding : 0px;
     height : 100vh;
+    top: calc(75%/2);
+    width: 100%;
 }
 
 #hotspotNav .hotspotNav-button{
@@ -801,6 +808,7 @@ video::-webkit-media-controls {
     list-style : none;
     cursor : pointer;
     border : 1px solid black;
+    /* float: right; */
 }
 
 /*==========================================================================*/
@@ -822,6 +830,7 @@ transform: rotate(-90deg);
   width: 100%;
   height: 100%;
 }
+<<<<<<< HEAD
 .loader__unloaded {
   fill: rgba(25, 38, 19, 0.2);
   stroke: rgba(231, 186, 18, 0.2);
@@ -887,6 +896,7 @@ transform: rotate(-90deg);
   stroke-dashoffset: 1051.30257;
 }
 
+<<<<<<< HEAD
 .loader[data-percent="12"] .loader__loading {
   stroke-dashoffset: 1039.49018;
 }

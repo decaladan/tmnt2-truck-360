@@ -76,6 +76,7 @@
 
 
 
+
 			<div id="wrapper" class="viewport">
 				
 				<div id="preloader" class="preloader">
@@ -228,16 +229,10 @@
 				</footer>
 				
 				<div id="container" class="fullscreen-bg">
-<!--
-                    <div id="overlay">
-                        <div id="loc-close-button"></div>
-                        <h1 id="loc-title"></h1>
-                        <p id="loc-copy"></p>
-                        <div id="loc-share-content"></div>
-                    </div>
--->
+
                     <div id = "hotspotHolder" class="hotspots"> </div>
                     <ul id = "hotspotNav"> </ul>
+
                 </div>
 				
 				
@@ -254,6 +249,16 @@
             ga('create','UA-XXXXX-X','auto');ga('send','pageview');
         </script>
 
+        <!-- Youtube -->
+        <script src="https://www.youtube.com/iframe_api"></script>
+        <!-- Site Settings -->
+        <script src="data/settings.js"></script>
+        <!-- Site Data -->
+        <script src="data/data.js"></script>
+        <!-- Hotspot Tracking Data -->
+        <script src="data/trackData.js"></script>
+        
+        <!-- inject:js -->
         <!-- Jquery -->
         <script src="js/vendor/jquery-1.12.2.min.js"></script>
         <!-- REMOVES DELAY FROM IOS -->
@@ -278,22 +283,18 @@
         
         <!-- Preload JS -->
         <script src="js/vendor/preloadjs-0.6.2.min.js"></script>
-        
-        <!-- Site Settings -->
-        <script src="data/settings.js"></script>
-        <!-- Site Data -->
-        <script src="data/data.js"></script>
-        <!-- Hotspot Tracking Data -->
-        <script src="data/trackData.js"></script>
+
         <!-- App JS -->
         <script src="js/views/Dispatcher.js"></script>
         <script src="js/views/AssetManager.js"></script>
+        <script src="js/views/SoundManager.js"></script>
         <script src="js/views/PreloadView.js"></script>
+        <script src="js/views/YTVid.js"></script>
         <script src="js/views/Video.js"></script>
         <script src="js/views/Hotspots.js"></script>
         <script src="js/views/Overlay.js"></script>
         <script src="js/views/SoundPlayer.js"></script>
         <script src="js/app.js"></script>
-
+        <!-- endinject -->
     </body>
 </html>

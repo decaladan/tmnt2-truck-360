@@ -1,16 +1,19 @@
 var app ={
 
 	/*DOM ELEMENTS */
-	container: document.getElementById("container"),
+	container : document.getElementById("container"),
+	wrapper : document.getElementById('wrapper'),
+	
 
 	/*---------------------------------------------------
 	  INITIALIZER
 	  --------------------------------------------------*/
 	init:function(){
+		app.trailerBtn  = document.getElementById("loc-trailer");
 		FastClick.attach(document.body);
+		app.initPreload();
 		app.initLocalisation();
 		app.intiStats();
-		app.initPreload();
 	},
 
 	initLocalisation: function(){
@@ -31,13 +34,14 @@ var app ={
 		// book tickets 
 		if(data.nav.show_book_ticket_button){
 			document.getElementById('loc-book_tickets').innerHTML = (data.nav.book_tickets);
+			document.getElementById('loc-book_tickets').href = (data.nav.book_tickets_url);
 		} else {
 			document.getElementById('loc-book_tickets').style.display = 'none';
 		}
 
 		// legal button
 		if(data.footer.show_legal_button){
-			document.getElementById('loc-legal').innerHTML = (data.footer.legal);
+			document.getElementById('loc-legal').innerHTML = data.footer.legal;
 		} else {
 			document.getElementById('loc-legal').style.display = 'none';
 		}
@@ -50,7 +54,7 @@ var app ={
 	intiStats:function(){
 		if(settings.debug){
 			app.stats = new Stats();
-			app.stats.setMode( 0 ); 
+			app.stats.setMode(0);
 
 			app.stats.domElement.style.position = 'fixed';
 			app.stats.domElement.style.left = '0px';
@@ -61,10 +65,20 @@ var app ={
 	},
 
 	initPreload:function(){
+		app.selectVideo();
 		app.preloader = new AssetManager( settings.manifest);
-		app.preloader.view = true;
 		app.preloader.dispatcher.addEventlistener("COMPLETE_EVENT",app.onAssetsReady);
+		app.preloader.view = true;
 		app.preloader.init();
+	},
+
+	initSoundManager : function(){
+		app.soundManager = new SoundManager();
+	},
+
+	initSound:function(){
+		app.sound = new SoundPlayer();
+		app.sound.init();
 	},
 	
 	/* --------------------------------------------------*/
@@ -72,27 +86,36 @@ var app ={
 
 
 	/*---------------------------------------------------
-	  EVENT HANDLERS
-	  --------------------------------------------------*/
+	EVENT HANDLERS
+	--------------------------------------------------*/
+	onVisibilityChange:function(){
+		if(document.hidden){
+			app.soundManager.muteAll();
+			if(document.getElementById("loc-youtubeTrailer").style.display === 'block') app.youtubeVideo.pause();
+		}else{
+			if(document.getElementById("loc-youtubeTrailer").style.display === 'block'){
+				app.youtubeVideo.pause();
+			}else{
+				app.soundManager.unMute();
+			}
+		}
+	},
+
 	onAssetsReady:function(event){
+		app.wrapper.style.display = 'block';
+		app.initSoundManager();
 		app.initSound();
 		app.initVideo();
 		app.initHotSpots();
 		app.initOverlay();
-		app.resize();
+		app.onResize();
 		app.bindEvents();
-		
 	},
-
-	initSound:function(){
-		app.sound = new SoundPlayer();
-		app.sound.init();
-	},
-
-	resize:function(event){
+	
+	onResize:function(event){
 		app.video.resize();
 		app.hotspots.videoData = app.video.getVideoData();
-	}, 
+	},
 
 	onHotSpotClicked:function(event,index){
 		app.video.unBindEvents();
@@ -108,8 +131,32 @@ var app ={
 	},
 
 	onHotSpotNavClicked:function(event,time){
-		app.video.playTo(time)
+		if(!app.video.animatingTo){
+			app.video.playTo(time);
+		}
 
+	},
+	
+	onShowTrailer : function(event){
+		event.preventDefault();
+
+		if(!app.youtubeVideo) app.initTrailer();
+		document.getElementById("loc-youtubeTrailer").style.display = 'block';
+		app.soundManager.muteAll();
+	},
+
+	onHideTrailer:function(event){
+		event.preventDefault();
+		//hide trailer screen
+		document.getElementById("loc-youtubeTrailer").style.display = 'none';
+		//stop video + mute
+		app.youtubeVideo.restart();
+		app.soundManager.unMute();
+		
+	},
+
+	onPlayerReady:function(){
+		app.youtubeVideo.play();
 	},
 
 	/*--------------------------------------------*/  
@@ -120,10 +167,21 @@ var app ={
 	  --------------------------------------------------*/    
 
 	/*--------------------------------------------------*/ 
+	selectVideo : function() {
+		if (Detectizr.browser.name  == "chrome"){
+			settings.manifest.manifest.splice(0, 1);
+			settings.videoData.type = "video/webm";
+		} 
+		else{
+			settings.manifest.manifest.splice(1, 1);
+			settings.videoData.type = "video/mp4";
+		} 
+	},
+
 	initVideo:function(){
 		app.video = new Video(settings.videoData,app.container);
-		app.video.mp4Src = app.preloader.getAsset("videoMp4").src;
-	    app.video.webmSrc = app.preloader.getAsset("videoWebm").src;
+		app.video.src = app.preloader.getAsset("video360").src;
+		app.video.type = settings.manifest.manifest[0].type;
 	    app.video.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
 		app.video.init();
 	},
@@ -134,7 +192,7 @@ var app ={
 		app.hotspots.dispatcher.addEventlistener("HOTSPOT_NAV_CLICK",app.onHotSpotNavClicked);
 
 		app.hotspots.videoData = app.video.getVideoData();
-		console.log(app.hotspots.videoData)
+		console.log(app.hotspots.videoData);
 		app.hotspots.data.hotspots.forEach( function(element){
 			element.img = app.preloader.getAsset(element.manifestId);
 		});
@@ -147,6 +205,28 @@ var app ={
 		app.overlay.init();
 	},
 	
+	initTrailer : function(){
+		app.youtubeVideo = new YTVID('loc-yt-holder', data.trailerURL, 640, 360, data.trailerURL, app.onPlayerReady, app.onPlayerStateChange);
+		app.youtubeVideo.add();
+		document.getElementById("loc-close-btn").addEventListener('click', app.onHideTrailer);
+	},
+	
+	getVisisibilityEvent:function(){
+		if (typeof document.hidden !== "undefined") {
+		    app.hidden = "hidden";
+		    app.visibilityChange = "visibilitychange";
+		} else if (typeof document.mozHidden !== "undefined") {
+		    app.hidden = "mozHidden";
+		    app.visibilityChange = "mozvisibilitychange";
+		} else if (typeof document.msHidden !== "undefined") {
+		    app.hidden = "msHidden";
+		    app.visibilityChange = "msvisibilitychange";
+		} else if (typeof document.webkitHidden !== "undefined") {
+		    app.hidden = "webkitHidden";
+		    app.visibilityChange = "webkitvisibilitychange";
+		}
+	},
+	
 	mobileShareToggle:function() {
 		$('#shareMenuShelf').toggleClass('show');
 	},
@@ -157,6 +237,18 @@ var app ={
 	
 	bindEvents:function(){
 		window.addEventListener("resize", app.resize);
+		
+		app.getVisisibilityEvent();
+		document.addEventListener(app.visibilityChange, app.onVisibilityChange, false);
+		// click for trailer,
+		// mute sounds
+		// instant ytvid for video
+		// if element closed. destroy YT
+		// resume sound?
+
+		// trailer button
+		app.trailerBtn.addEventListener("click", app.onShowTrailer);
+		
 		$('#socialToggle').click(function(){
 			app.mobileShareToggle();
 		});
@@ -168,10 +260,9 @@ var app ={
 		});
 	},
 	
-
 	/*---------------------------------------------------
 	  RENDER
-	  --------------------------------------------------*/    
+	  --------------------------------------------------*/
 	
 	animate:function (){
 		settings.fps.now = Date.now();
@@ -187,10 +278,9 @@ var app ={
 
 	/*--------------------------------------------*/ 
 
+};
 
-}
-
-window.onload=app.init;
+window.onload = app.init;
 
 Function.prototype.bind = function(scope) {
     var _function = this;
