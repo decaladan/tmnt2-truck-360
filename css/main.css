@@ -561,12 +561,12 @@ btns--box a i {
 	background-color: rgba(27, 76, 59, 0.28);
 
 }
-.overlay__image, .overlay__text {
+.overlay__share-content, .overlay__text {
 	display: table-cell;
 	width: 100%; height: 100%;
 	vertical-align: middle;
 }
-.overlay__image {
+.overlay__share-content {
 	text-align: center;
 	padding: 38px 35px 30px 35px;
 }
@@ -577,15 +577,19 @@ btns--box a i {
 		padding-top: 25px;
 		height: 0;
 }
+
 .overlay__video iframe {
 		position: absolute;
 		top: 0;
 		left: 0;
 		width: 100%;
 		height: 100%;
+		border: 1px solid rgb(231, 186, 18);
 	}
-.overlay__image img {
+.overlay__image {
 	width: 100%;
+	height: auto;
+	border: 1px solid rgb(231, 186, 18);
 }
 .overlay__close {
 	position: absolute;
@@ -617,18 +621,16 @@ btns--box a i {
 		width: 50%;
 		padding: 40px;
 	} 
-	.overlay__image {
+	.overlay__share-content {
 		width: 100%;
 		max-width: 550px;
-		padding: 38px 92px 30px 35px;
+		padding: 38px 20% 30px 35px;
 	}
+	
 	.overlay img {
 		
-		display: inline-block;
-		margin: auto;
-		
-		height: auto;
-		max-height: 378px;
+
+
 	}
 	.overlay__text {
 		max-width: 550px;
@@ -790,7 +792,7 @@ h1:after {
 	width: 30px;
 }
 #hotspotNav {
-    position: fixed;
+    position: absolute;
     display : -webkit-box;
     display : -moz-box;
     display : -ms-flexbox;
@@ -808,9 +810,9 @@ h1:after {
     -webkit-align-items : center;
     /* align-items : center; */
     padding : 0px;
-    height : 100vh;
-    top: calc(75%/2);
-    width: 100%;
+    bottom: 10%;
+    left:50%;
+    transform: translateX(-50%);
 }
 
 #hotspotNav .hotspotNav-button{

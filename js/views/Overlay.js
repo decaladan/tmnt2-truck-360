@@ -7,6 +7,7 @@ Overlay = function(data) {
 	this.dispatcher = new Dispatcher();
 
 	this.title = document.getElementById("loc-title");
+	this.subtitle = document.getElementById("loc-subtitle");
 	this.copy = document.getElementById("loc-copy");
 	this.content = document.getElementById("loc-share-content");
 	this.close_button = document.getElementById("loc-close-button");
@@ -44,6 +45,8 @@ Overlay.prototype = {
 
 		// the title from data.js
 		this.title.innerHTML = data.hotspots[index].title;
+		// the subtitle from data.js
+		this.subtitle.innerHTML = data.hotspots[index].subtitle;
 		// the copy of the current hotspot
 		this.copy.innerHTML = data.hotspots[index].copy;
 		// check type of content
