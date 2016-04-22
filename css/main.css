@@ -570,6 +570,20 @@ btns--box a i {
 	text-align: center;
 	padding: 38px 35px 30px 35px;
 }
+.overlay__video {
+		position: relative;
+		width: 100%;
+		padding-bottom: 56.25%; /* 16:9 */
+		padding-top: 25px;
+		height: 0;
+}
+.overlay__video iframe {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+	}
 .overlay__image img {
 	width: 100%;
 }
@@ -604,13 +618,15 @@ btns--box a i {
 		padding: 40px;
 	} 
 	.overlay__image {
-		
+		width: 100%;
+		max-width: 550px;
+		padding: 38px 92px 30px 35px;
 	}
 	.overlay img {
 		
 		display: inline-block;
 		margin: auto;
-		max-width: 550px;
+		
 		height: auto;
 		max-height: 378px;
 	}
@@ -830,7 +846,6 @@ transform: rotate(-90deg);
   width: 100%;
   height: 100%;
 }
-<<<<<<< HEAD
 .loader__unloaded {
   fill: rgba(25, 38, 19, 0.2);
   stroke: rgba(231, 186, 18, 0.2);
@@ -896,7 +911,6 @@ transform: rotate(-90deg);
   stroke-dashoffset: 1051.30257;
 }
 
-<<<<<<< HEAD
 .loader[data-percent="12"] .loader__loading {
   stroke-dashoffset: 1039.49018;
 }

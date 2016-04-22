@@ -3,11 +3,6 @@ Overlay = function(data) {
 		VARIABLES
 	--------------------------------------------------*/
 	this.data = data;
-<<<<<<< HEAD
-  	this.view = document.getElementById("overlay");
-  	this.dispatcher = new Dispatcher();
-  	this.closer = document.getElementById("loc-close-button")
-=======
 	this.view = document.getElementById("overlay");
 	this.dispatcher = new Dispatcher();
 
@@ -20,7 +15,6 @@ Overlay = function(data) {
 	this.twitter_btn = document.getElementById("loc-share-twitter");
 	this.tumblr_btn = document.getElementById("loc-share-tumblr");
 	this.index = '';
->>>>>>> 6b632eeb719b9909f0d37f2beff346951665d94f
 };
 
 Overlay.prototype = {
@@ -46,11 +40,7 @@ Overlay.prototype = {
 	},
 
 	insertCopy:function(index){
-<<<<<<< HEAD
-		this.view.getElementsByTagName("H4")[0].innerHTML = data.hotspots[index].subtitle;
-		this.view.getElementsByTagName("H1")[0].innerHTML = data.hotspots[index].title;
-		this.view.getElementsByTagName("P")[0].innerHTML = data.hotspots[index].copy;
-=======
+
 
 		// the title from data.js
 		this.title.innerHTML = data.hotspots[index].title;
@@ -60,21 +50,26 @@ Overlay.prototype = {
 		console.log(data.hotspots[index].type);
 		if(data.hotspots[index].type === 'photo'){
 			// the image/gif/video to be shared
-			this.content.getElementsByTagName('img')[0].src = data.hotspots[index].content;
+			this.content.innerHTML = '<img class="overlay__image" src="'+data.hotspots[index].content+'" alt="" />';
 		}
 
 		if (data.hotspots[index].type === 'video'){
-			this.content.querySelector('#loc-hotspot-video').appendChild(this.createYoutubeFrame(index));
+			this.content.innerHTML = '<div class="overlay__video"><iframe style="border:none;" src="//www.youtube.com/embed/'+data.hotspots[index].content+'?&amp;autohide=1&amp;fs=1&amp;autoplay=0&amp;iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;showinfo=0&amp;hd=1">';
 		}
 	},
 
 	createYoutubeFrame:function(index){
 		// create a youtube iframe to return;
+		
+		
+		
+/*
 		this.youtubeIframe = document.createElement("iframe");
 		this.youtubeIframe.setAttribute("src", "//www.youtube.com/embed/"+data.hotspots[index].content+"?enablejsapi=1&amp;autohide=1&amp;fs=1&amp;autoplay=0&amp;iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;showinfo=0&amp;hd=1");
 		this.youtubeIframe.style.border = "none";
 		return this.youtubeIframe;
->>>>>>> 6b632eeb719b9909f0d37f2beff346951665d94f
+*/
+
 	},
 
 	/*--------------------------------------------------*/
@@ -91,15 +86,8 @@ Overlay.prototype = {
 		// copy
 		this.copy.innerHTML = '';
 
-		// clear photos
-		if(data.hotspots[this.index].type === 'photo'){
-			this.content.getElementsByTagName('img')[0].src = '';
-		}
-
-		// clear iframe
-		if (data.hotspots[this.index].type === 'video'){
-			this.content.querySelector('#loc-hotspot-video').innerHTML = '';
-		}
+		//Sharecontent
+		this.content.innerHTML = '';
 
 		// hide the overlay
 		this.hide();
@@ -154,10 +142,7 @@ Overlay.prototype = {
 	},
 
 	bindEvents:function(){
-<<<<<<< HEAD
-    	this.closer.addEventListener("click",this.onOverlayClosed.bind(this));
-    },
-=======
+
 		// close overlay
 		this.close_button.addEventListener("click", this.onOverlayClosed.bind(this));
 
@@ -166,7 +151,7 @@ Overlay.prototype = {
 		this.twitter_btn.addEventListener("click", this.onShare.bind(this));
 		this.tumblr_btn.addEventListener("click", this.onShare.bind(this));
 	},
->>>>>>> 6b632eeb719b9909f0d37f2beff346951665d94f
+
 
 	hide:function(){
 		this.view.style.display = "none";
