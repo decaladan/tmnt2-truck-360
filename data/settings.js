@@ -4,6 +4,7 @@ var settings = {
 	debug : true,
 	preloaded : false,
 	plAnimating : true,
+	olayAnimating : false,
 	language : 'en',
 	music_on:false,
 	music_playing: false,
