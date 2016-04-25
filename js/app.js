@@ -102,7 +102,6 @@ var app ={
 	},
 
 	onAssetsReady:function(event){
-		app.wrapper.style.display = 'block';
 		app.initSoundManager();
 		app.initSound();
 		app.initVideo();

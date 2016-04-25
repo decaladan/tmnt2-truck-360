@@ -33,7 +33,24 @@ Overlay.prototype = {
 	--------------------------------------------------*/
 
 	show:function(index){
-		this.view.style.display = "block";
+		var tl = new TimelineMax();
+			tl
+				.set('#overlay', {display: 'block'})
+				.from('#overlay', 1.0, {width:1, ease:Circ.easeInOut})
+				.from('#overlay', 1.0, {height:1, ease:Circ.easeInOut})
+				
+					.from('#loc-subtitle', 0.5, {y:-20, alpha:0, ease:Circ.easeOut}, 'grp1')
+					.from('#loc-title', 0.5, {y:-20, alpha:0, ease:Circ.easeOut, delay:0.1}, 'grp1')
+					.from('#overlay__copy-divider', 0.25, {width:0, ease:Circ.easeOut, delay:0.2} , 'grp1')
+					.from('#loc-copy', 0.5, {y:-20, alpha:0, ease:Circ.easeOut, delay:0.4} , 'grp1')
+					.from('.share-content', 0.5, {scaleY:0, alpha:0, ease:Circ.easeInOut, delay:0.25} , 'grp1')
+					.to('.share-content__cover', 0.5, {scaleY:0, ease:Circ.easeInOut, delay:0.75} , 'grp1')
+					.from('#loc-close-button', 0.5, {scale:0, ease:Circ.easeInOut, delay:1}, 'grp1')
+					.from('#loc-share-facebook', 0.5, {scale:0, ease:Circ.easeInOut, delay:1.5}, 'grp1')
+					.from('#loc-share-twitter', 0.5, {scale:0, ease:Circ.easeInOut, delay:1.7}, 'grp1')
+					.from('#loc-share-tumblr', 0.5, {scale:0, ease:Circ.easeInOut, delay:1.9}, 'grp1')
+				
+		//this.view.style.display = "block";
 		// handles copy inseration
 		this.insertCopy(index);
 		// save index for sharing functionality
@@ -53,11 +70,11 @@ Overlay.prototype = {
 		console.log(data.hotspots[index].type);
 		if(data.hotspots[index].type === 'photo'){
 			// the image/gif/video to be shared
-			this.content.innerHTML = '<img class="overlay__image" src="'+data.hotspots[index].content+'" alt="" />';
+			this.content.innerHTML = '<img class="share-content__image" src="'+data.hotspots[index].content+'" alt="" />';
 		}
 
 		if (data.hotspots[index].type === 'video'){
-			this.content.innerHTML = '<div class="overlay__video"><iframe style="border:none;" src="//www.youtube.com/embed/'+data.hotspots[index].content+'?&amp;autohide=1&amp;fs=1&amp;autoplay=0&amp;iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;showinfo=0&amp;hd=1">';
+			this.content.innerHTML = '<div class="share-content__video"><iframe style="border:none;" src="//www.youtube.com/embed/'+data.hotspots[index].content+'?&amp;autohide=1&amp;fs=1&amp;autoplay=0&amp;iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;showinfo=0&amp;hd=1">';
 		}
 	},
 
@@ -82,18 +99,43 @@ Overlay.prototype = {
 		EVENT HANDLERS
 	--------------------------------------------------*/
 	onOverlayClosed:function(event){
-		//subtitle
+		
+		var fin = function(){
+			
+			$('#overlay, #loc-subtitle, #loc-title, #overlay__copy-divider, #loc-copy, .share-content, .share-content__cover, #loc-close-button, #loc-share-facebook, #loc-share-twitter, #loc-share-tumblr').attr('style', '');
+			//subtitle
+			
+			
+			// hide the overlay
+			this.hide();
+		}.bind(this)
+		
+		var tl = new TimelineMax({onComplete:fin});
+			
+			tl
+				.to('#loc-share-tumblr', 0.5, {scale:0, ease:Circ.easeInOut,}, 'grp1')
+				.to('#loc-share-twitter', 0.5, {scale:0, ease:Circ.easeInOut, delay:0.2}, 'grp1')
+				.to('#loc-share-facebook', 0.5, {scale:0, ease:Circ.easeInOut, delay:0.4}, 'grp1')
+				.to('#loc-close-button', 0.5, {scale:0, ease:Circ.easeInOut, delay:0.9}, 'grp1')
+				.from('.share-content__cover', 0.5, {scaleY:0, ease:Circ.easeInOut, delay:0.65} , 'grp1')
+				.to('.share-content', 0.5, {scaleY:0, alpha:0, ease:Circ.easeInOut, delay:1.15} , 'grp1')
+				.to('#loc-copy', 0.5, {y:-20, alpha:0, ease:Circ.easeOut, delay:1.30} , 'grp1')
+				.to('#overlay__copy-divider', 0.25, {width:0, ease:Circ.easeOut, delay:1.50} , 'grp1')
+				.to('#loc-title', 0.5, {y:-20, alpha:0, ease:Circ.easeOut, delay:1.60}, 'grp1')
+				.to('#loc-subtitle', 0.5, {y:-20, alpha:0, ease:Circ.easeOut, delay:1.70}, 'grp1')
+				.to('#overlay', 1.0, {height:1, ease:Circ.easeInOut})
+				.to('#overlay', 1.0, {width:1, ease:Circ.easeInOut})
 
-		// title
-		this.title.innerHTML = '';
-		// copy
-		this.copy.innerHTML = '';
 
-		//Sharecontent
-		this.content.innerHTML = '';
-
-		// hide the overlay
-		this.hide();
+		
+		this.subtitle.innerHTML = '';
+			// title
+			this.title.innerHTML = '';
+			// copy
+			this.copy.innerHTML = '';
+			
+			//Sharecontent
+			this.content.innerHTML = '';
 	},
 
 	/*---------------------------------------------------

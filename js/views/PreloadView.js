@@ -52,8 +52,8 @@ PreloadView.prototype = {
 					//Record that the animation is finished
 					settings.plAnimating = false;
 					//Run the ready animation (incase the preloader already finished)
-					app.preloader.view.animateReady();//Self checks that the preloader has finished loading content
-				}
+					this.dispatcher.dispatch("INTRO_DONE_EVENT");
+				}.bind(this)
 				
 				var tl = new TimelineMax({onComplete:fin});
 				tl
@@ -70,7 +70,7 @@ PreloadView.prototype = {
 	
 	//...When the preloader is finished show the enter button..
 	animateReady:function(){
-
+		
 		//Check if both are true:
 			//1. Has the intro finished animating?
 			//2. Has the preloader finished loading
@@ -109,7 +109,7 @@ PreloadView.prototype = {
 	intro:function(){
 
 		this.animateIntro();
-		this.dispatcher.dispatch("INTRO_DONE_EVENT");
+		
 	},
 
 	outro:function(){
