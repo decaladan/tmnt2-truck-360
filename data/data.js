@@ -38,6 +38,29 @@ var data = {
 		legal_url:'http://',
 		loc_intl_release_dates_url:"http://www.teenagemutantninjaturtlesmovie.com/_apps/releasedates/release-dates.html",
 		legal_artwork_src:'',
+		legal_links: 
+			[
+				{
+					link_text: "link 1",
+					link_url: "http://google.com1",
+					link_show: true,
+				},
+				{
+					link_text: "link 2",
+					link_url: "http://google.com2",
+					link_show: true,
+				},
+				{
+					link_text: "link 3",
+					link_url: "http://google.com3",
+					link_show: false,
+				},
+				{
+					link_text: "link 4",
+					link_url: "http://google.com4",
+					link_show: true,
+				},
+			],
 	},
 	hotspots:
 		[

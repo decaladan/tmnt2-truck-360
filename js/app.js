@@ -48,6 +48,15 @@ var app ={
 
 		// international release dates:
 		document.getElementById('loc-release_dates').href = data.footer.loc_intl_release_dates_url;
+		
+		for (i = 0; i < data.footer.legal_links.length; i++) {
+			
+			
+			
+			if (data.footer.legal_links[i].link_show) {
+				document.getElementById('loc-legal-menu').innerHTML += '<li><a href="'+data.footer.legal_links[i].link_url+'" target="_blank">'+data.footer.legal_links[i].link_text+'</a></li>';
+			}
+		}
 
 	},
 	
