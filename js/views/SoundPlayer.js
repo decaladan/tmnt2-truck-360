@@ -10,14 +10,7 @@ SoundPlayer = function() {
 	}
 	this.dispatcher = new Dispatcher();
 	this.playing = false;
-	this.volume = settings.music_volume;
-	this.loop = settings.music_loop;
-	this.player = new Howl({
-		urls:[app.preloader.getAsset('music_mp3').src],
-		format: ['mp3'],
-		volume:this.volume,
-		loop:this.loop
-	});
+	
 };
 
 SoundPlayer.prototype = {
@@ -43,14 +36,14 @@ SoundPlayer.prototype = {
 	play:function(event){
 		//TODO replace with icon changes
 		this.button.innerHTML = "sound on";
-		this.player.play();
+		app.soundManager.play("music_mp3");
 		this.playing = true;
 		this.dispatcher.dispatch("MUSIC_PLAYING");
 	},
 
 	pause:function(event){
 		this.button.innerHTML = "sound paused";
-		this.player.pause();
+		app.soundManager.pause("music_mp3");
 		this.playing = false;
 		this.dispatcher.dispatch("MUSIC_PAUSED");
 	},
@@ -62,7 +55,7 @@ SoundPlayer.prototype = {
 	},
 
 	setVolume:function(val){
-		this.player.volume(val);
+		app.soundManager.volume("music_mp3",val);
 	},
 
 	/*--------------------------------------------------*/

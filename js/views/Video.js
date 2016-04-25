@@ -61,15 +61,15 @@ Video.prototype = {
 		this.eventUp = this.onMouseUp.bind(this);
 		this.eventMove = this.onMouseMove.bind(this);
 		
-		this.view.addEventListener((Detectizr.device.type == "desktop" ? "mousemove" : "touchmove"), this.eventMove, false);
-		this.view.addEventListener((Detectizr.device.type == "desktop" ? "mousedown" : "touchstart"), this.eventDown, false);
-		this.view.addEventListener((Detectizr.device.type == "desktop" ? "mouseup" : "touchend"), this.eventUp, false);
+		this.container.addEventListener((Detectizr.device.type == "desktop" ? "mousemove" : "touchmove"), this.eventMove, false);
+		this.container.addEventListener((Detectizr.device.type == "desktop" ? "mousedown" : "touchstart"), this.eventDown, false);
+		this.container.addEventListener((Detectizr.device.type == "desktop" ? "mouseup" : "touchend"), this.eventUp, false);
 	},
 
 	unBindEvents:function(){
-		this.view.removeEventListener((Detectizr.device.type == "desktop" ? "mousemove" : "touchmove"), this.eventMove, false);
-		this.view.removeEventListener((Detectizr.device.type == "desktop" ? "mousedown" : "touchstart"), this.eventDown, false);
-		this.view.removeEventListener((Detectizr.device.type == "desktop" ? "mouseup" : "touchend"), this.eventUp, false);
+		this.container.removeEventListener((Detectizr.device.type == "desktop" ? "mousemove" : "touchmove"), this.eventMove, false);
+		this.container.removeEventListener((Detectizr.device.type == "desktop" ? "mousedown" : "touchstart"), this.eventDown, false);
+		this.container.removeEventListener((Detectizr.device.type == "desktop" ? "mouseup" : "touchend"), this.eventUp, false);
 	},
 
 	playTo:function(time){
@@ -266,6 +266,7 @@ Video.prototype = {
 	},
 
 	setVideoDirection:function(){
+		console.log("direction")
 		if(this.mouse.x < this.mouse.oldPos){
 			this.info.direction = 1;
 		}
@@ -281,34 +282,26 @@ Video.prototype = {
 		}
 
 		this.timeTween = TweenMax.to(this.info,this.info.vidEaseTime,{ time:"+=" + num, ease: Power2.easeOut, overwrite:true });	
-
 		this.mouse.oldPos = this.mouse.x;
 	},
 
-	checkSoundTimes:function(){
-		for(var i=0;i<settings.sounds.length;i++){
-			//console.log(settings.sounds[i])
-		}
-	},
+
 	
 	render:function(){ 
-		if (Number(this.video.currentTime.toString().match(/^\d+(?:\.\d{0,5})?/)) === Number(this.info.time.toString().match(/^\d+(?:\.\d{0,5})?/))){
-			return
+		if(this.info.time < 0){
+			this.info.time = this.info.duration;
 		}
-
+		else{
+			if (this.info.time > this.info.duration){
+				this.info.time = 0;
+			} 
+		}
 		if(this.canPlay){
+			if (Number(this.video.currentTime.toString().match(/^\d+(?:\.\d{0,5})?/)) === Number(this.info.time.toString().match(/^\d+(?:\.\d{0,5})?/))){
+				return
+			}
 			this.video.currentTime = this.info.time;
-			this.checkSoundTimes();
-
-			if(this.info.time < 0){
-				this.info.time = this.info.duration;
-			}
-			else{
-				if (this.info.time > this.info.duration){
-					this.info.time = 0;
-				} 
-			}
-
+			app.soundManager.checkVideoSound(this.info.time,this.info.direction);
 			this.renderer.render(this.scene, this.camera);
 		}
 

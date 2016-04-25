@@ -56,6 +56,23 @@ SoundManager.prototype = {
 	unMute : function(){
 		Howler.unmute();
 		this.muted = false;
+	},
+
+	checkVideoSound:function(time,direction){
+		time = Number(time.toString().match(/^\d+(?:\.\d{0,1})?/))
+		if(direction === 0) return
+		var dir  = direction > 0 ? "triggerStart" : "triggerEnd";
+		var rate = direction > 0 ? 1 : -1;
+		for(var i=0;i<settings.sounds.length;i++){
+			if(settings.sounds[i].video360Active){
+				if(time == settings.sounds[i][dir]){
+					if(! this[settings.sounds[i].id].isPlaying ){
+						this[settings.sounds[i].id].rate = rate;
+						this[settings.sounds[i].id].play();
+					}
+				}
+			}
+		}
 	}
 
 	/*---------------------------------------------------*/
