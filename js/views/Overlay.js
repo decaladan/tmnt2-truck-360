@@ -34,12 +34,17 @@ Overlay.prototype = {
 
 	show:function(index){
 		
+		var finAni = function() {
+			settings.olayAnimating = false;
+		}
+		
+		settings.olayAnimating = true;
 		// handles copy inseration
 		this.insertCopy(index);
 		// save index for sharing functionality
 		this.index = index;
 		
-		var tl = new TimelineMax();
+		var tl = new TimelineMax({onComplete:finAni});
 			 tl
 			
 				//Set starting points
@@ -117,20 +122,12 @@ Overlay.prototype = {
 	--------------------------------------------------*/
 	onOverlayClosed:function(event){
 		
+		settings.olayAnimating === true;
 
-		var fin = function(){
-			
-/*
-			$('#overlay, #loc-subtitle, #loc-title, #overlay__copy-divider, #loc-copy, .share-content, .share-content__cover, #loc-close-button, #loc-share-facebook, #loc-share-twitter, #loc-share-tumblr').attr('style', '');
-			//subtitle
-			
-			
-			
-			this.hide();
-*/			
-			// hide the overlay
-			
+		var finAni = function(){
 
+			settings.olayAnimating === false;
+			
 			this.subtitle.innerHTML = '';
 			// title
 			this.title.innerHTML = '';
@@ -146,7 +143,7 @@ Overlay.prototype = {
 		}.bind(this)
 
 		
-		var tl = new TimelineMax({onComplete:fin});
+		var tl = new TimelineMax({onComplete:finAni});
 			
 			tl
 				.to('#loc-close-button', 0.5, {scale:0, alpha:0, ease:Circ.easeInOut})
