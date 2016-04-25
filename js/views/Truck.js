@@ -1,4 +1,4 @@
-Video = function(info,container) {
+Truck = function(info,container) {
 
 	/*---------------------------------------------------
 		VARIABLES
@@ -18,9 +18,9 @@ Video = function(info,container) {
 	this.dispatcher = new Dispatcher();
 };
 
-Video.prototype = {
+Truck.prototype = {
 
-	constructor : Video,
+	constructor : Truck,
 
 	/*---------------------------------------------------
 		INITIALIZER
@@ -28,9 +28,9 @@ Video.prototype = {
 
 	init:function(){
 		this.info.time = 0.1
-		this.addVideo();
-		this.initGL()
-		this.bindEvents();
+		this.videoTexture = new Video5(this.src,this.info.type);
+		this.videoTexture.dispatcher.addEventlistener("VIDEO_READY",this.onVideoReady.bind(this));
+		this.videoTexture.init();
 	},
 
 	/*---------------------------------------------------
@@ -119,6 +119,14 @@ Video.prototype = {
 		}
 	},
 
+	show : function() {
+        this.view.style.display = "block";
+    },
+
+    hide : function(){
+        this.view.style.display = "none";
+    },
+    
 	/*---------------------------------------------------
 		EVENT HANDLERS
 	--------------------------------------------------*/
@@ -148,54 +156,19 @@ Video.prototype = {
 		this.renderer.setSize(window.innerWidth, window.innerHeight);
 		this.camera.aspect = window.innerWidth / window.innerHeight;
 		this.camera.updateProjectionMatrix();
+		this.renderer.render(this.scene, this.camera);
 	},
 
 	onVideoReady:function(){
+		this.video = this.videoTexture.video;
+		this.initGL()
+		this.bindEvents();
 		this.dispatcher.dispatch("VIDEO_READY");
 	},
 
 	/*---------------------------------------------------
 		FUNCTIONS
 	--------------------------------------------------*/
-	addVideo:function(){
-		this.video = document.createElement("video");
-		// this.video.oncanplaythrough
-		this.video.preload = true;
-		this.video.onloadeddata = this.onVideoReady.bind(this);
-		this.video.load();
-		this.video.className = this.info.class;
-		this.video.id = this.info.id;
-
-		this.video.appendChild(this.addSource(this.src,this.info.type));
-		
-		this.videoHack();
-	},
-
-	addSource:function(src,type){
-		var source = document.createElement("source");
-		source.type = type;
-		source.src = src;
-		console.log('src is ', source);
-		return source;
-	},
-	
-	videoHack:function(){
-		if(Detectizr.device.type != "desktop"){
-			this.video.load();
-			this.video.play();
-			this.video.pause();
-			if(Detectizr.device.model == "iphone"){
-				this.video.pause();
-				this.video.currentTime = 0;
-			}else{
-				TweenMax.delayedCall(0.3,function(){
-					this.video.currentTime = 0;
-					this.video.pause();}.bind(this)
-				);
-			}
-		}
-	},
-
 	initGL:function(){
 		this.camera = new THREE.PerspectiveCamera( this.info.lensSize, window.innerWidth / window.innerHeight, this.info.cameraNear, this.info.cameraFar );
 		this.camera.position.z = this.info.cameraDistance;
@@ -217,7 +190,6 @@ Video.prototype = {
 	},
 	
 	addVideoPlane:function(){
-		if(this.planeMesh) this.destoyMesh();
 		this.texture = new THREE.VideoTexture( this.video );
 		this.texture.minFilter = THREE.LinearFilter;
 		this.texture.magFilter = THREE.LinearFilter;

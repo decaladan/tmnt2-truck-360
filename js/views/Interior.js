@@ -1,0 +1,187 @@
+Interior = function(container) {
+
+	/*---------------------------------------------------
+		VARIABLES
+	--------------------------------------------------*/
+	this.container = container;
+	this.view;
+	this.src; //VIDEO SOURCE BLOB
+	this.type = "video/mp4"; //VIDEO TYPE
+	this.ready = false;
+	this.mouse = {};
+	this.dispatcher = new Dispatcher();
+};
+
+Interior.prototype = {
+
+	constructor : Interior,
+
+	/*---------------------------------------------------
+		INITIALIZER
+	--------------------------------------------------*/
+
+	init:function(){
+		this.addVideo();
+	},
+
+	/*---------------------------------------------------
+		SUPPOSED PUBLIC METHODS
+	--------------------------------------------------*/
+	
+	intro:function() {
+		this.videoTexture.video.loop = true;
+		this.videoTexture.video.play();
+		app.soundManager.play("interior_panel_on");
+		TweenMax.to(this.ambientLight,0.5,{delay:0.8,intensity:1});
+    	TweenMax.fromTo(this.camera.position,1,{delay:0.8,z:1000,y:20},{y:0,z:60,onComplete:this.bindEvents.bind(this)});
+	},
+
+	outro : function(){
+		this.videoTexture.video.pause();
+		app.soundManager.play("interior_panel_off");
+		TweenMax.to(this.ambientLight,0.5,{delay:0.4,intensity:0});
+    	TweenMax.to(this.camera.position,1,{delay:0.4,z:1000,y:20,onComplete:this.hide.bind(this)});
+	},
+
+	
+
+	hide : function(){
+		this.unbindEvents();
+		this.view.style.display = "none";
+		this.dispatcher.dispatch("OUTRO_COMPLETE")
+	},
+
+	show : function(){
+		this.view.style.display = "block";
+		this.intro();
+	},
+
+	/*---------------------------------------------------
+		EVENT HANDLERS
+	--------------------------------------------------*/
+	onMouseMove : function(event){
+
+		this.mouse.x = ( (Detectizr.device.type == "desktop" ? event.clientX : event.targetTouches[0].pageX) / window.innerWidth ) * 2 - 1;
+	  	this.mouse.y = - ( (Detectizr.device.type == "desktop" ? event.clientY : event.targetTouches[0].pageY) / window.innerHeight ) * 2 + 1; 
+	  	var rotX = (214 * Math.PI/180) + (12 * (Math.PI/180) * this.mouse.x);
+	  	var rotY =  (3 * (Math.PI/180) * this.mouse.y);
+		if(this.mesh){
+			TweenMax.to(this.mesh.rotation,2,{x:-rotY,y:rotX})
+		}	
+	},
+
+	resize : function(){
+		this.calculateVisibleRegion();
+		this.renderer.setSize( window.innerWidth, window.innerHeight );
+		this.camera.aspect = window.innerWidth / window.innerHeight;
+		this.camera.updateProjectionMatrix();
+	},
+
+	onVideoReady : function(){
+		this.initGL();
+		this.hide();
+		this.addCurvedMesh();
+		this.ready = true;
+	},
+	
+	onClick : function(){
+		this.outro();
+	},
+
+	/*---------------------------------------------------
+		FUNCTIONS
+	--------------------------------------------------*/
+	addVideo : function(){
+		this.videoTexture = new Video5(this.src,this.type);
+		this.videoTexture.dispatcher.addEventlistener("VIDEO_READY",this.onVideoReady.bind(this));
+		this.videoTexture.init();
+	},
+
+	initGL : function(){
+    	this.camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 2000 );
+		this.camera.position.z = 60;
+
+		this.scene = new THREE.Scene();
+		
+		this.renderer = new THREE.WebGLRenderer( { antialias : false } );
+		this.renderer.setPixelRatio( window.devicePixelRatio );
+		this.renderer.setSize( window.innerWidth, window.innerHeight );
+		
+		this.container.appendChild( this.renderer.domElement );
+		this.view = this.renderer.domElement;
+
+    	this.ambientLight = new THREE.AmbientLight( 0xffffff, 1)
+    	this.ambientLight.intensity = 0.01
+    	this.scene.add( this.ambientLight );
+	},
+
+	addCurvedMesh : function(){
+		this.geometry = new THREE.SphereGeometry(300, 32, 16, 0, 2, 1, 1.2);
+
+    	this.material = new THREE.MeshLambertMaterial({
+        	color: 0xffffff,
+        	wireframe: false,
+        	side:2
+    	});
+
+    	this.texture = new THREE.VideoTexture( this.videoTexture.video );
+		this.texture.minFilter = THREE.LinearFilter;
+		this.texture.magFilter = THREE.LinearFilter;
+		this.texture.format = THREE.RGBFormat;
+		this.texture.needsUpdate = true;
+
+		this.material.map = this.texture;
+
+   		this.mesh = new THREE.Mesh(this.geometry, this.material);
+   		this.mesh.rotation.y = 214 * Math.PI/180;
+    	this.scene.add(this.mesh);
+
+    	this.mesh.scale.set(1,1,1);
+
+    	this.calculateVisibleRegion();
+	},
+
+	bindEvents:function(){
+		this.eventMove = this.onMouseMove.bind(this);
+		this.eventClick = this.onClick.bind(this);
+		this.container.addEventListener((Detectizr.device.type == "desktop" ? "mousemove" : "touchmove"), this.eventMove, false);
+		this.container.addEventListener((Detectizr.device.type == "desktop" ? "click" : "click"), this.eventClick, false);
+	},
+	
+	unbindEvents : function(){
+		this.container.removeEventListener((Detectizr.device.type == "desktop" ? "mousemove" : "touchmove"), this.eventMove, false);
+		this.container.removeEventListener((Detectizr.device.type == "desktop" ? "click" : "click"), this.eventClick, false);
+	},
+
+	calculateVisibleRegion:function(){
+		this.aspect = window.innerWidth / window.innerHeight;
+
+		var vFOV = this.camera.fov * Math.PI / 180; 
+		var GLheight = 2 * Math.tan( vFOV / 2 ) * this.camera.position.z;
+		console.log(vFOV)
+
+		var hFOV = 2 * Math.atan( Math.tan( vFOV / 2 ) * this.aspect );
+		var GLwidth  = 2 * Math.tan( ( hFOV / 2 ) ) * this.camera.position.z;
+
+ 		var ratio;
+ 		var tm = 40;
+ 		if(GLheight < GLwidth){
+ 			ratio = GLheight * this.aspect;
+ 		}else{
+ 			tm = 40;
+			ratio = GLwidth / this.aspect;
+ 		}
+ 		console.log(ratio)
+		this.mesh.scale.x = 1 * (ratio / tm);
+		this.mesh.scale.y = 1 * (ratio / tm);
+		this.mesh.scale.z = 1 * (ratio / tm);
+	},
+
+	render : function(){
+		if(this.ready){
+			this.renderer.render(this.scene, this.camera);
+		} 
+	}
+
+};
+

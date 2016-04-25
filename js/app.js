@@ -3,7 +3,7 @@ var app ={
 	/*DOM ELEMENTS */
 	container : document.getElementById("container"),
 	wrapper : document.getElementById('wrapper'),
-	
+	state : 0,
 
 	/*---------------------------------------------------
 	  INITIALIZER
@@ -104,36 +104,49 @@ var app ={
 	onAssetsReady:function(event){
 		app.initSoundManager();
 		app.initSound();
-		app.initVideo();
+		app.initTruck();
+		app.initInterior();
 		app.initHotSpots();
 		app.initOverlay();
-		app.onResize();
 		app.bindEvents();
 	},
 	
 	onResize:function(event){
-		app.video.resize();
-		app.hotspots.videoData = app.video.getVideoData();
+		app.truck.resize();
+		app.hotspots.videoData = app.truck.getVideoData();
 	},
 
 	onHotSpotClicked:function(event,index){
-		app.video.unBindEvents();
-		app.overlay.show(index);
+	
+		if(index!=8){
+			app.truck.unBindEvents();
+			app.overlay.show(index);
+		}else{
+			app.state = 1;
+			app.truck.hide();
+			app.hotspots.hide();
+			app.interior.show();
+			app.interior.intro();
+		}
+
 	}, 
 
 	onOverlayClosed:function(event){
-		app.video.bindEvents();
+		app.truck.bindEvents();
 	},
 
 	onVideoReady:function(event){
+
+		//app.hotspots.hide();
+	//	app.truck.hide();
 		app.animate();
+		app.onResize();
 	},
 
 	onHotSpotNavClicked:function(event,time){
-		if(!app.video.animatingTo){
-			app.video.playTo(time);
+		if(!app.truck.animatingTo){
+			app.truck.playTo(time);
 		}
-
 	},
 	
 	onShowTrailer : function(event){
@@ -157,6 +170,12 @@ var app ={
 	onPlayerReady:function(){
 		app.youtubeVideo.play();
 	},
+	
+	onExitInterior : function(){
+		app.hotspots.show();
+		app.truck.show();
+		app.state = 0;
+	},
 
 	/*--------------------------------------------*/  
 
@@ -177,12 +196,19 @@ var app ={
 		} 
 	},
 
-	initVideo:function(){
-		app.video = new Video(settings.videoData,app.container);
-		app.video.src = app.preloader.getAsset("video360").src;
-		app.video.type = settings.manifest.manifest[0].type;
-	    app.video.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
-		app.video.init();
+	initTruck : function(){
+		app.truck = new Truck(settings.videoData,app.container);
+		app.truck.src = app.preloader.getAsset("video360").src;
+		app.truck.type = settings.manifest.manifest[0].type;
+	    app.truck.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
+		app.truck.init();
+	},
+	
+	initInterior : function(){
+		app.interior = new Interior(app.container);
+		app.interior.src  =  app.preloader.getAsset("interior").src;
+		app.interior.dispatcher.addEventlistener("OUTRO_COMPLETE",app.onExitInterior);
+		app.interior.init();
 	},
 
 	initHotSpots:function(){
@@ -190,8 +216,7 @@ var app ={
 		app.hotspots.dispatcher.addEventlistener("HOTSPOT_CLICK",app.onHotSpotClicked);
 		app.hotspots.dispatcher.addEventlistener("HOTSPOT_NAV_CLICK",app.onHotSpotNavClicked);
 
-		app.hotspots.videoData = app.video.getVideoData();
-		console.log(app.hotspots.videoData);
+		app.hotspots.videoData = app.truck.getVideoData();
 		app.hotspots.data.hotspots.forEach( function(element){
 			element.img = app.preloader.getAsset(element.manifestId);
 		});
@@ -235,10 +260,11 @@ var app ={
 	},
 	
 	bindEvents:function(){
-		window.addEventListener("resize", app.resize);
+		///window.addEventListener("resize", app.resize);
 		
 		app.getVisisibilityEvent();
 		document.addEventListener(app.visibilityChange, app.onVisibilityChange, false);
+		window.addEventListener('resize', app.onResize, false);
 		// click for trailer,
 		// mute sounds
 		// instant ytvid for video
@@ -258,7 +284,13 @@ var app ={
 			app.legalsToggle();
 		});
 	},
-	
+
+	showInterior : function(){
+		app.state = "interior";
+		app.hotspots.hide();
+		app.truck.hide();
+	},
+
 	/*---------------------------------------------------
 	  RENDER
 	  --------------------------------------------------*/
@@ -268,8 +300,14 @@ var app ={
 		settings.fps.delta = settings.fps.now - settings.fps.then;
 		if (settings.fps.delta > settings.fps.interval) {
 			if(settings.debug) app.stats.update();
-			app.video.render();
-			app.hotspots.render(app.video.video.currentTime);
+				if(app.state === 0){
+					app.truck.render();
+					app.hotspots.render(app.truck.video.currentTime);
+				}else{
+					app.interior.render();
+				}
+				
+			
 			settings.fps.then = settings.fps.now - (settings.fps.delta % settings.fps.interval);
 		}
 		requestAnimationFrame(app.animate);

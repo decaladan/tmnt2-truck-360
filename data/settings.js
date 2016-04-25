@@ -14,6 +14,7 @@ var settings = {
 		manifest: [
 				{id : "video360", src : "vid/tmnt_truck2_720.mp4"},
 				{id : "video360", src : "vid/tmnt_truck_480.webm"},
+				{id : "interior", src : "vid/interior_720.mp4"},
 				{id : "hotspot1", src : "img/hotspot/hotspot1.png"},
 				{id : "hotspot2", src : "img/hotspot/hotspot2.png"},
 				{id : "hotspot3", src : "img/hotspot/hotspot3.png"},
@@ -30,11 +31,11 @@ var settings = {
 				{id : "engine_speedUp_1", src : "sound/Engine_speeding_up_01.mp3"},
 				{id : "engine_speedUp_2", src : "sound/Engine_speeding_up_02.mp3"},
 				{id : "numchuck_movement", src : "sound/numchuk3.mp3"},
-				{id : "numchuck_movement_in", src : "sound/Interior_control_panels _OFF.mp3"},
 				{id : "flames_1", src : "sound/exhaust.mp3"},
 				{id : "flames_2", src : "sound/flames_from_exhaust_02.mp3"},
 				{id : "horn_blast", src : "sound/Horn_Blast.mp3"},
 				{id : "interior_panel_on", src : "sound/Interior_control_ panels_ON.mp3"},
+				{id : "interior_panel_off", src : "sound/Interior_control_panels_OFF.mp3"},
 				{id : "manhole_fire", src : "sound/Manhole_Cover_shooter_firing.mp3"},
 				{id : "manhole_open", src : "sound/Manhole_Cover_shooter_OPEN.mp3"}
 		]
@@ -47,7 +48,7 @@ var settings = {
 		{ video360Active: false, triggerStart:0, triggerEnd:2, loop : false, type : "mp3", volume : 1 , id : "engine_speedUp_1" }, 
 		{ video360Active: false, triggerStart:0, triggerEnd:2, loop : false, type : "mp3", volume : 1 , id : "engine_speedUp_2" }, 
 		{ video360Active: true, triggerStart:7.40, triggerEnd:11.30, loop : false, type : "mp3", volume : 1 , id : "numchuck_movement" }, 
-		{ video360Active: false, triggerStart:0, triggerEnd:2, loop : false, type : "mp3", volume : 1 , id : "numchuck_movement_in" },
+		{ video360Active: false, triggerStart:0, triggerEnd:2, loop : false, type : "mp3", volume : 1 , id : "interior_panel_off" },
 		{ video360Active: true, triggerStart:14.5, triggerEnd:18.3, loop : false, type : "mp3", volume : 1 , id : "flames_1" },
 		{ video360Active: false, triggerStart:0, triggerEnd:2, loop : false, type : "mp3", volume : 1 , id : "flames_2" }, 
 		{ video360Active: false, triggerStart:0, triggerEnd:2, loop : false, type : "mp3", volume : 1 , id : "horn_blast" }, 

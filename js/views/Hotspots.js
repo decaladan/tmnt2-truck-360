@@ -20,9 +20,13 @@ Hotspots.prototype = {
     /*---------------------------------------------------
         SUPPOSED PUBLIC METHODS
     --------------------------------------------------*/
-    
-    hide:function(){
+    show : function() {
+        this.view.style.display = "block";
+    },
 
+    hide : function(){
+        console.log(this.view.display)
+        this.view.style.display = "none";
     },
     
     /*---------------------------------------------------
