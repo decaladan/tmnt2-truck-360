@@ -58,7 +58,7 @@ Overlay.prototype = {
 				//Overlay Animations
 				.to('#overlay', 1.0, {width:'100%', ease:Circ.easeInOut})
 				.from('#overlay', 1.0, {height:0, ease:Circ.easeInOut})
-				
+				.set('#overlay', {clearProps:'height'})
 				//Overlay COmpenent Animations
 				.to('#loc-subtitle', 0.5, {y:0, alpha:1, ease:Circ.easeOut}, 'grp1')
 				.to('#loc-title', 0.5, {y:0, alpha:1, ease:Circ.easeOut, delay:0.1}, 'grp1')

@@ -57,9 +57,10 @@ PreloadView.prototype = {
 				
 				var tl = new TimelineMax({onComplete:fin});
 				tl
+					.set('.preloader__bkg', {width:1, height:1})
 					.to('.preloader__frame', 0.1, {alpha:1})
-					.from('.preloader__bkg', 1.0, {width:1, ease:Circ.easeInOut})
-					.from('.preloader__bkg', 1.0, {height:1, ease:Circ.easeInOut})
+					.to('.preloader__bkg', 1.0, {width:'100%', ease:Circ.easeInOut})
+					.to('.preloader__bkg', 1.0, {height:'100%', ease:Circ.easeInOut})
 					.from('.preloader__loader', 0.75, {scale:0, ease:Circ.easeInOut}, 'grp-1')
 					.from('.loader__guage', 0.75, {scale:0, alpha:.0, rotation:-360, ease:Circ.easeOut, delay:0.05}, 'grp-1')
 					.from('.preloader__truck', 0.5, {scaleX:0, scaleY:0, alpha:0, ease:Circ.easeInOut, delay:0.65}, 'grp-1')

@@ -649,6 +649,7 @@ btns--box a i {
 		bottom: auto;
 		height: 70vh;
 		overflow: hidden;
+		overflow: auto;
 	}
 	.overlay__inner {
 		position: relative;
@@ -656,6 +657,7 @@ btns--box a i {
 		float: right;
 		width: 50%;
 		padding: 40px;
+		
 	} 
 	.overlay__share-content {
 		width: 100%;
@@ -666,7 +668,7 @@ btns--box a i {
 		max-width: 550px;
 		margin: auto;
 		padding: 0 20px;
-/* 		overflow: scroll; */
+		
 	}
 	.overlay__close {
 		top:35px; right:35px;
