@@ -22,6 +22,7 @@ var app ={
 
 		//key art
 		document.getElementById('loc-keyart').src = data.nav.keyart;
+		document.getElementById('loc-release').innerHTML = data.nav.release_date;
 
 		// trailer button
 		if(data.nav.show_trailer_button){
@@ -101,7 +102,6 @@ var app ={
 	},
 
 	onAssetsReady:function(event){
-		app.wrapper.style.display = 'block';
 		app.initSoundManager();
 		app.initSound();
 		app.initVideo();
@@ -203,28 +203,13 @@ var app ={
 		app.overlay.dispatcher.addEventlistener("OVERLAY_HIDE",app.onOverlayClosed);
 		app.overlay.init();
 	},
-
+	
 	initTrailer : function(){
 		app.youtubeVideo = new YTVID('loc-yt-holder', data.trailerURL, 640, 360, data.trailerURL, app.onPlayerReady, app.onPlayerStateChange);
 		app.youtubeVideo.add();
 		document.getElementById("loc-close-btn").addEventListener('click', app.onHideTrailer);
 	},
-
-	bindEvents:function(){
-		window.addEventListener("resize", app.onResize);
-
-		app.getVisisibilityEvent();
-		document.addEventListener(app.visibilityChange, app.onVisibilityChange, false);
-		// click for trailer,
-		// mute sounds
-		// instant ytvid for video
-		// if element closed. destroy YT
-		// resume sound?
-
-		// trailer button
-		app.trailerBtn.addEventListener("click", app.onShowTrailer);
-	},
-
+	
 	getVisisibilityEvent:function(){
 		if (typeof document.hidden !== "undefined") {
 		    app.hidden = "hidden";
@@ -240,11 +225,40 @@ var app ={
 		    app.visibilityChange = "webkitvisibilitychange";
 		}
 	},
-
-
-
 	
+	mobileShareToggle:function() {
+		$('#shareMenuShelf').toggleClass('show');
+	},
+	
+	legalsToggle:function() {
+		$('#legalsSlider').toggleClass('show');
+	},
+	
+	bindEvents:function(){
+		window.addEventListener("resize", app.resize);
+		
+		app.getVisisibilityEvent();
+		document.addEventListener(app.visibilityChange, app.onVisibilityChange, false);
+		// click for trailer,
+		// mute sounds
+		// instant ytvid for video
+		// if element closed. destroy YT
+		// resume sound?
 
+		// trailer button
+		app.trailerBtn.addEventListener("click", app.onShowTrailer);
+		
+		$('#socialToggle').click(function(){
+			app.mobileShareToggle();
+		});
+		$('#loc-legal').click(function(){
+			app.legalsToggle();
+		});
+		$('#legalsClose').click(function(){
+			app.legalsToggle();
+		});
+	},
+	
 	/*---------------------------------------------------
 	  RENDER
 	  --------------------------------------------------*/

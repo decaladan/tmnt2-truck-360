@@ -43,9 +43,8 @@
         <link rel="icon" type="image/png" href="img/icons/favicon-16x16.png" sizes="16x16">
 
         <!-- Font -->
-        <link href='https://fonts.googleapis.com/css?family=Play:700' rel='stylesheet' type='text/css'>
-        <!-- <script src="https://use.typekit.net/uvj3htq.js"></script>
-        <script>try{Typekit.load({ async: true });}catch(e){}</script>-->
+        <script src="https://use.typekit.net/zmp7jvz.js"></script>
+		  <script>try{Typekit.load({ async: true });}catch(e){}</script>
 
         <!-- Stylesheets -->
         <link rel="stylesheet" href="css/normalize.min.css">
@@ -75,116 +74,176 @@
            }(document, 'script', 'facebook-jssdk'));
         </script>
 
-                <div id="preloader">
-                    <div class ="info">
-                        <p class="info-progress"></p> 
-                        <p id="tabToStart" class="info-button" ></p>
-                    </div>
-                </div> 
 
-        <div id="wrapper">
-            <nav class="nav">
 
-                <div class="info"> 
-                    <ul>
-                        <li>
-                            <a href="#" id="loc-trailer" target="_blank">
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#" id="loc-book_tickets" target="_blank">
-                            </a>
-                        </li>
-                    </ul>
+
+			<div class="viewport">
+				
+				<div id="preloader" class="preloader">
+					
+					<div class="preloader__frame"><!--##-->
+						
+						<div class="preloader__bkg"></div>
+					
+						<figure class="preloader__group"><!--##-->
+							
+							<div class="preloader__loader ">
+								<svg id="loadBar" class="loader" data-percent="0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="402" height="402">
+								
+									<circle class="loader__unloaded" cx="201" cy="201" r="188px"></circle>
+									<circle class="loader__loading" cx="201" cy="201" r="188px" ></circle>
+								</svg>
+								
+							</div>
+							
+							<div class="loader__guage">
+								<svg  data-percent="0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="402" height="402">
+									<circle cx="201" cy="201" r="200px" ></circle><!--##-->
+								</svg>
+							</div>
+								
+							<img class="preloader__title" src="img/keyart/preload-title.png" alt="preload-title" /><!--##-->
+							
+							<img class="preloader__truck" src="img/keyart/preload-truck.png" alt="preload-truck" /><!--##-->
+							
+							<p class="preloader__count"><!--##-->
+								<span id="loadCount" ></span>
+								<span class="preloader__count__bar"></span><!--##-->
+							</p> 
+							
+							<div id="peloaderEnter" class="preloader__cta">
+								<span class="cta__bracket cta__bracket--left"></span>
+								<span id="tabToStart">ENTER</span>
+								<span class="cta__bracket cta__bracket--right"></span>
+							</div><!--##-->
+							
+						</figure>
+					</div>
+					
+					
+					
+					
+					
+				</div>
+				
+				<div class="logo no-select">
+					<img id="loc-keyart" src="img/keyart/logo.png" />
+					<p id="loc-release" class="logo__release"></p>
+				</div>
+				
+				<nav class="nav nav--top no-select">
+					
+					
+					
+					<ul class="menu menu--horizontal menu--links btns btns--box">
+						<li><a id="loc-trailer" href="" target="_blank"><span>BOOK TICKETS</span></a></li>
+						<li><a id="loc-book_tickets" href="" target="_blank"><span>TRAILER</span></a></li>
+					</ul>
+					
+					
+					
+					<ul class="menu menu--horizontal menu--share btns btns--box mob-active">
+						<li class="share-menu">
+							<a class="share-menu__toggle show-mob" id="socialToggle" href="#"><i class="icon-share2"></i></a>
+							<ul id="shareMenuShelf" class="share-menu__shelf">
+								<li class="share-menu__link">
+									<a id="loc-socFacebook" href="#" target="_blank">
+										<i class="icon-facebook"></i></a></li>
+								<li class="share-menu__link">
+									<a id="loc-socTwitter" href="#" target="_blank">
+										<i class="icon-twitter"></i></a></li>
+								<li class="share-menu__link">
+									<a id="loc-socInsta" href="#" target="_blank">
+										<i class="icon-instagram"></i></a></li>
+								<li class="share-menu__link">
+									<a id="loc-socGoogle" href="#" target="_blank">
+										<i class="icon-google-plus"></i></a></li>
+								<li class="share-menu__link">
+									<a id="loc-socYoutube" href="#" target="_blank">
+										<i class="icon-youtube"></i></a></li>
+							</ul>
+						
+						</li>
+						
+						<li><a id="mute-button" href="#"><i class="icon-facebook"></i></a></li>
+					</ul>
+					
+				</nav>
+				
+				<div id="loc-youtubeTrailer">
+					<div id="loc-yt-holder"></div>
+				</div>
+				
+				<section id="overlay" class="overlay">
+					
+					<div class="overlay__inner">
+						<figure class="overlay__share-content">
+							<div class="share-content">
+								<div id="loc-share-content"></div>
+								<div class="share-content__cover"></div>
+							</div>
+						</figure>
+						
+						<ul id="loc-share-content" class="menu overlay__share">
+							<li><a class="btn btn--diamond" id="loc-share-facebook" href="#"><i class="icon-facebook"></i></a></li>
+							<li><a class="btn btn--diamond" id="loc-share-twitter" href="#"><i class="icon-twitter"></i></a></li>
+							<li><a class="btn btn--diamond" id="loc-share-tumblr" href="#"><i class="icon-tumblr"></i></a></li>
+						</ul>
+						
+					</div>
+					
+					
+					
+					<div class="overlay__inner">
+						<article class="overlay__text">
+							<h4 id="loc-subtitle"></h4>
+							<h1>
+								<span id="loc-title"></span>
+								<span class="overlay__copy-divider"></span>
+							</h1>
+							<p id="loc-copy"></p>
+						</article>
+					</div>
+					
+					
+					
+					
+					
+					<a href="#" id="loc-close-button" class="overlay__close btn btn--diamond">
+						<span>X</span>
+					</a>
+					
+					
+					
+				</section>
+				
+				<nav class="nav nav--bottom no-select">
+						<ul class="menu menu--horizontal menu--links btns btns--box">
+							<li>
+								<a id="loc-release_dates" href="" target="_blank">
+									<img class="footer__regions" src="img/intl/intl_flags.png" alt="intl_flags">
+								</a>
+							</li>
+							<li>
+								<a id="loc-legal" href="#">legals</a>
+							</li>
+					</nav>
+				
+				<footer id="legalsSlider" class="legals no-select">
+					<div id="legalsClose" class="legals__close btn btn--diamond"><span>X</span></div>
+					<img id="loc-legal-credits" src="http://placehold.it/600x200" class="legals__credits" />
+				</footer>
+				
+				<div id="container" class="fullscreen-bg">
+
+                    <div id= "hotspotHolder" class="hotspots"> </div>
+                    <ul id="hotspotNav" class="no-select"> </ul>
+
                 </div>
-
-                <div class="keyart">
-                    <img id="loc-keyart" src="" alt="">
-                </div>
-
-                <div class="social">
-                    <ul class="share">
-                    <li>
-                        <a href="https://www.facebook.com/TMNT" target="_blank">
-                            Facebook
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.instagram.com/TMNTmovie" target="_blank">
-                            Instagram
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.twitter.com/TMNTmovie" target="_blank">
-                            Twitter
-                        </a>
-                    </li>
-                    <li>
-                        <a id="mute-button" href="#">
-                            sound
-                        </a>
-                    </li>
-                </ul>
-                </div>
-            </nav>
-            
-            
-            <div class="main">
-                <div id="loc-youtubeTrailer">
-                    <div id="loc-close-btn">CLOSE</div>
-                    <div id="loc-yt-holder"></div>
-                </div>
-
-                <div id="container" class="fullscreen-bg">
-                    <div id="overlay">
-                        <div id="loc-close-button">close</div>
-                        
-                        <h1 id="loc-title"></h1>
-                        
-                        <p id="loc-copy"></p>
-                        
-                        <div id="loc-share-content">
-                            <div id="loc-hotspot-video">
-                                 
-                            </div>
-                            <!-- youtube / image / gif  PLACEHOLDER W and H -->
-                            <img id="loc-hotspot-img" src="" alt="">
-                        </div>
-
-                        <div id="loc-social">
-                            <ul>
-                                <li>
-                                    <a href="#" id="loc-share-facebook">facebook</a>
-                                </li>
-                                <li>
-                                    <a href="#" id="loc-share-twitter">twitter</a>
-                                </li>
-                                <li>
-                                    <a href="#" id="loc-share-tumblr">tumblr</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div id="hotspotHolder" class="hotspots"> </div>
-                    <ul id="hotspotNav"> </ul>
-                </div>
-            
-            </div>
-            
-
-            <footer>
-                <ul>
-                    <li>
-                        <a href="" id="loc-legal" target="_blank">
-                        </a>
-                    </li>
-                    <li>
-                        <a id="loc-release_dates" class="flags" href="" target="_blank">
-                        </a>
-                    </li>
-                </ul>
-            </footer>
-        </div>
+				
+				
+				
+			</div>
 
         <!-- Google Analytics: change UA-XXXXX-X to be your site's ID. -->
         <script>

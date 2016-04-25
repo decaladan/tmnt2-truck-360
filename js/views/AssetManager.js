@@ -64,6 +64,7 @@ AssetManager.prototype = {
 	/*---------------------------------------------------*/
 
 	startLoad:function(){
+		
 		this.preload.loadManifest(this.manifest);
 		this.bindEvents();
 		this.preload.setMaxConnections(this.maxConections);
