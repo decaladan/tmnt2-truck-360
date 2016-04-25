@@ -41,23 +41,13 @@ var data = {
 		legal_links: 
 			[
 				{
-					link_text: "link 1",
-					link_url: "http://google.com1",
+					link_text: "PRIVACY POLICY",
+					link_url: "http://www.paramountmovies.com/legal/ukprivacypolicy.php",
 					link_show: true,
 				},
 				{
-					link_text: "link 2",
-					link_url: "http://google.com2",
-					link_show: true,
-				},
-				{
-					link_text: "link 3",
-					link_url: "http://google.com3",
-					link_show: false,
-				},
-				{
-					link_text: "link 4",
-					link_url: "http://google.com4",
+					link_text: "TERMS OF USE",
+					link_url: "http://www.paramountmovies.com/legal/uktermsofuse.php",
 					link_show: true,
 				},
 			],

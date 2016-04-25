@@ -48,6 +48,7 @@ Overlay.prototype = {
 			 tl
 			
 				//Set starting points
+				
 				.set('#overlay', {display: 'block', width: 1}, 'setup')
 				.set('#loc-subtitle',{y:-20, alpha:0}, 'setup')
 				.set('#loc-title',{y:-20, alpha:0}, 'setup')
@@ -75,6 +76,7 @@ Overlay.prototype = {
 				.to('#loc-share-facebook', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.5}, 'grp1')
 				.to('#loc-share-twitter', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.7}, 'grp1')
 				.to('#loc-share-tumblr', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.9}, 'grp1')
+
 				
 		
 	},
@@ -96,7 +98,7 @@ Overlay.prototype = {
 		}
 
 		if (data.hotspots[index].type === 'video'){
-			this.content.innerHTML = '<div class="share-content__video"><iframe style="border:none;" src="//www.youtube.com/embed/'+data.hotspots[index].content+'?&amp;autohide=1&amp;fs=1&amp;autoplay=0&amp;iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;showinfo=0&amp;hd=1">';
+			this.content.innerHTML = '<div class="share-content__video"><iframe src="//www.youtube.com/embed/'+data.hotspots[index].content+'?&amp;autohide=1&amp;fs=1&amp;autoplay=0&amp;iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;showinfo=0&amp;hd=1">';
 		}
 	},
 
@@ -226,9 +228,11 @@ Overlay.prototype = {
 		
 
 		//onShare functions
+/*
 		this.facebook_btn.addEventListener("click", this.onShare.bind(this));
 		this.twitter_btn.addEventListener("click", this.onShare.bind(this));
 		this.tumblr_btn.addEventListener("click", this.onShare.bind(this));
+*/
 	},
 
 
