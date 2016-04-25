@@ -26,3 +26,9 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+
+# NPM + gulp
+node_modules/
+
+#ignore builds
+build/
