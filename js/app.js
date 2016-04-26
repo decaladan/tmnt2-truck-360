@@ -26,22 +26,30 @@ var app ={
 
 		// trailer button
 		if(data.nav.show_trailer_button){
-			document.getElementById('loc-trailer').innerHTML = (data.nav.trailer);
+			document.getElementById('loc-trailer').innerHTML = ('<span>'+data.nav.trailer+'</span>');
 		} else {
 			document.getElementById('loc-trailer').style.display = 'none';
 		}
 		
 		// book tickets 
 		if(data.nav.show_book_ticket_button){
-			document.getElementById('loc-book_tickets').innerHTML = (data.nav.book_tickets);
+			document.getElementById('loc-book_tickets').innerHTML = ('<span>'+data.nav.book_tickets+'</span>');
 			document.getElementById('loc-book_tickets').href = (data.nav.book_tickets_url);
 		} else {
 			document.getElementById('loc-book_tickets').style.display = 'none';
 		}
-
+		
+		//Social Menu 
+			
+			for ( i=0; i < data.nav.social_links.length; i++) {
+				if (data.nav.social_links[i].link_show) {
+					document.getElementById('shareMenuShelf').innerHTML += '<li class="share-menu__link"><a href="'+data.nav.social_links[i].link_url+'" target="_blank"><i class="'+data.nav.social_links[i].link_icon+'"></i></a></li>';
+				}
+			}
+		
 		// legal button
 		if(data.footer.show_legal_button){
-			document.getElementById('loc-legal').innerHTML = data.footer.legal;
+			document.getElementById('loc-legal').innerHTML = '<span>'+data.footer.legal+'</span>';
 		} else {
 			document.getElementById('loc-legal').style.display = 'none';
 		}
