@@ -6,10 +6,10 @@ var app ={
 	
 
 	/*---------------------------------------------------
-	  INITIALIZER
-	  --------------------------------------------------*/
+		INITIALIZER
+	--------------------------------------------------*/
 	init:function(){
-		app.trailerBtn  = document.getElementById("loc-trailer");
+		app.trailerBtn = document.getElementById("loc-trailer");
 		FastClick.attach(document.body);
 		app.initPreload();
 		app.initLocalisation();
@@ -190,7 +190,7 @@ var app ={
 		app.video = new Video(settings.videoData,app.container);
 		app.video.src = app.preloader.getAsset("video360").src;
 		app.video.type = settings.manifest.manifest[0].type;
-	    app.video.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
+		app.video.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
 		app.video.init();
 	},
 
@@ -216,22 +216,22 @@ var app ={
 	initTrailer : function(){
 		app.youtubeVideo = new YTVID('loc-yt-holder', data.trailerURL, 640, 360, data.trailerURL, app.onPlayerReady, app.onPlayerStateChange);
 		app.youtubeVideo.add();
-		document.getElementById("loc-close-btn").addEventListener('click', app.onHideTrailer);
+		// document.getElementById("loc-close-btn").addEventListener('click', app.onHideTrailer);
 	},
 	
 	getVisisibilityEvent:function(){
 		if (typeof document.hidden !== "undefined") {
-		    app.hidden = "hidden";
-		    app.visibilityChange = "visibilitychange";
+			app.hidden = "hidden";
+			app.visibilityChange = "visibilitychange";
 		} else if (typeof document.mozHidden !== "undefined") {
-		    app.hidden = "mozHidden";
-		    app.visibilityChange = "mozvisibilitychange";
+			app.hidden = "mozHidden";
+			app.visibilityChange = "mozvisibilitychange";
 		} else if (typeof document.msHidden !== "undefined") {
-		    app.hidden = "msHidden";
-		    app.visibilityChange = "msvisibilitychange";
+			app.hidden = "msHidden";
+			app.visibilityChange = "msvisibilitychange";
 		} else if (typeof document.webkitHidden !== "undefined") {
-		    app.hidden = "webkitHidden";
-		    app.visibilityChange = "webkitvisibilitychange";
+			app.hidden = "webkitHidden";
+			app.visibilityChange = "webkitvisibilitychange";
 		}
 	},
 	
@@ -291,10 +291,10 @@ var app ={
 window.onload = app.init;
 
 Function.prototype.bind = function(scope) {
-    var _function = this;
+	var _function = this;
 
-    return function() {
-        return _function.apply(scope, arguments);
-    };
+	return function() {
+		return _function.apply(scope, arguments);
+	};
 
 };

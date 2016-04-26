@@ -2,7 +2,6 @@ Hotspots = function(data,container,fps) {
     this.data = data;
     this.view = document.getElementById("hotspotHolder");
     this.navView = document.getElementById("hotspotNav"); /*Should have its own class,but maybe too much */
-    this.videoData;
     this.dispatcher = new Dispatcher();
 };
 

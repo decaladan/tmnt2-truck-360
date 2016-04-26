@@ -9,10 +9,10 @@ SoundManager = function() {
 };
 
 SoundManager.prototype = {
-    
+	
 	constructor: SoundManager,
 
-    /*---------------------------------------------------
+	/*---------------------------------------------------
 		INITIALIZER
 	--------------------------------------------------*/
 	
@@ -59,9 +59,9 @@ SoundManager.prototype = {
 	},
 
 	checkVideoSound:function(time,direction){
-		time = Number(time.toString().match(/^\d+(?:\.\d{0,1})?/))
-		if(direction === 0) return
-		var dir  = direction > 0 ? "triggerStart" : "triggerEnd";
+		time = Number(time.toString().match(/^\d+(?:\.\d{0,1})?/));
+		if(direction === 0) return;
+		var dir = direction > 0 ? "triggerStart" : "triggerEnd";
 		var rate = direction > 0 ? 1 : -1;
 		for(var i=0;i<settings.sounds.length;i++){
 			if(settings.sounds[i].video360Active){

@@ -36,7 +36,7 @@ Overlay.prototype = {
 		
 		var finAni = function() {
 			settings.olayAnimating = false;
-		}
+		};
 		
 		settings.olayAnimating = true;
 		// handles copy inseration
@@ -45,10 +45,8 @@ Overlay.prototype = {
 		this.index = index;
 		
 		var tl = new TimelineMax({onComplete:finAni});
-			 tl
-			
+			tl
 				//Set starting points
-				
 				.set('#overlay', {display: 'block', width: 1}, 'setup')
 				.set('#loc-subtitle',{y:-20, alpha:0}, 'setup')
 				.set('#loc-title',{y:-20, alpha:0}, 'setup')
@@ -75,14 +73,10 @@ Overlay.prototype = {
 				.to('#loc-close-button', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1}, 'grp1')
 				.to('#loc-share-facebook', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.5}, 'grp1')
 				.to('#loc-share-twitter', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.7}, 'grp1')
-				.to('#loc-share-tumblr', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.9}, 'grp1')
-
-				
-		
+				.to('#loc-share-tumblr', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.9}, 'grp1');
 	},
 
 	insertCopy:function(index){
-
 
 		// the title from data.js
 		this.title.innerHTML = data.hotspots[index].title;
@@ -102,20 +96,6 @@ Overlay.prototype = {
 		}
 	},
 
-	createYoutubeFrame:function(index){
-		// create a youtube iframe to return;
-		
-		
-		
-/*
-		this.youtubeIframe = document.createElement("iframe");
-		this.youtubeIframe.setAttribute("src", "//www.youtube.com/embed/"+data.hotspots[index].content+"?enablejsapi=1&amp;autohide=1&amp;fs=1&amp;autoplay=0&amp;iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;showinfo=0&amp;hd=1");
-		this.youtubeIframe.style.border = "none";
-		return this.youtubeIframe;
-*/
-
-	},
-
 	/*--------------------------------------------------*/
 
 	
@@ -124,11 +104,11 @@ Overlay.prototype = {
 	--------------------------------------------------*/
 	onOverlayClosed:function(event){
 		
-		settings.olayAnimating === true;
+		settings.olayAnimating = true;
 
 		var finAni = function(){
 
-			settings.olayAnimating === false;
+			settings.olayAnimating = false;
 			
 			this.subtitle.innerHTML = '';
 			// title
@@ -142,7 +122,7 @@ Overlay.prototype = {
 			
 			this.hide();
 			
-		}.bind(this)
+		}.bind(this);
 
 		
 		var tl = new TimelineMax({onComplete:finAni});
@@ -163,7 +143,7 @@ Overlay.prototype = {
 				
 				.to('#overlay', 0.5, {height:1, ease:Circ.easeInOut})
 				.to('#overlay', 0.5, {width:1, ease:Circ.easeInOut})
-				.set('#overlay', {clearProps:'all'})
+				.set('#overlay', {clearProps:'all'});
 
 
 		

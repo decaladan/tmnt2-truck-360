@@ -5,10 +5,6 @@ Video = function(info,container) {
 	--------------------------------------------------*/
 	this.container = container;
 	this.info = info;
-	this.view;
-	this.src; //VIDEO SOURCE BLOB
-	this.type; //VIDEO TYPE
-
 	this.mouse = {};
 	this.mouse.x = 0;
 	this.mouse.oldPos = 0;
@@ -27,9 +23,9 @@ Video.prototype = {
 	--------------------------------------------------*/
 
 	init:function(){
-		this.info.time = 0.1
+		this.info.time = 0.1;
 		this.addVideo();
-		this.initGL()
+		this.initGL();
 		this.bindEvents();
 	},
 
@@ -79,10 +75,11 @@ Video.prototype = {
 			var obj = this.calculateDistances(time);
 			var value1 = obj.value1;
 			var value2 = obj.value2;
-
+			var tweenTime = null;
+			var myObject = null;
 			if( Math.abs(value1) < Math.abs(value2) ) {
-			var tweenTime = Math.abs( (value1 * this.info.animateToTime) / this.info.duration); //
-				var myObject = { 
+				tweenTime = Math.abs( (value1 * this.info.animateToTime) / this.info.duration); //
+				myObject = {
 					value:0, to:value1, start:this.video.currentTime
 				};
 	
@@ -90,24 +87,24 @@ Video.prototype = {
 				onUpdate:function(v){
 					this.info.time = v.target.start - (v.target.value / v.target.to) * v.target.to;
 					if(this.info.time < 0){
-						this.info.time = ((this.info.duration) - (v.target.value / v.target.to) * v.target.to) + v.target.start
+						this.info.time = ((this.info.duration) - (v.target.value / v.target.to) * v.target.to) + v.target.start;
 					}
 	
-				}.bind(this), 
+				}.bind(this),
 				onUpdateParams:["{self}"],
-				onComplete:this.bindEvents.bind(this)});	
+				onComplete:this.bindEvents.bind(this)});
 			}
 			else {
-				var tweenTime = Math.abs((value2 * this.info.animateToTime) / this.info.duration );
-				var myObject = { 
+				tweenTime = Math.abs((value2 * this.info.animateToTime) / this.info.duration );
+				myObject = {
 					value:0, to:value2, start:this.video.currentTime
 				};
 	
 				TweenMax.to(myObject,tweenTime,{ value:value2, ease: Power2.easeOut,
 					onUpdate:function(v){
-						this.info.time  = v.target.start  + (v.target.value/v.target.to) *  v.target.to 
+						this.info.time  = v.target.start  + (v.target.value/v.target.to) *  v.target.to;
 						if(this.info.time > this.info.duration){
-							this.info.time =((v.target.value/v.target.to) * v.target.to) - (this.info.duration - v.target.start) 
+							this.info.time =((v.target.value/v.target.to) * v.target.to) - (this.info.duration - v.target.start);
 						}
 					}.bind(this),
 					onUpdateParams:["{self}"],
@@ -248,7 +245,7 @@ Video.prototype = {
 	calculateVisibleRegion:function(){
 		this.aspect = window.innerWidth / window.innerHeight;
 
-		var vFOV = this.camera.fov * Math.PI / 180; 
+		var vFOV = this.camera.fov * Math.PI / 180;
 		var GLheight = 2 * Math.tan( vFOV / 2 ) * this.info.cameraDistance;
 
 		var hFOV = 2 * Math.atan( Math.tan( vFOV / 2 ) * this.aspect );
@@ -266,14 +263,14 @@ Video.prototype = {
 	},
 
 	setVideoDirection:function(){
-		console.log("direction")
+		console.log("direction");
 		if(this.mouse.x < this.mouse.oldPos){
 			this.info.direction = 1;
 		}
 
 		else{
 			this.info.direction = -1;
-		}  
+		}
 
 		var num = this.info.direction * this.info.speed;
 
@@ -281,24 +278,22 @@ Video.prototype = {
 			this.timeTween.kill();
 		}
 
-		this.timeTween = TweenMax.to(this.info,this.info.vidEaseTime,{ time:"+=" + num, ease: Power2.easeOut, overwrite:true });	
+		this.timeTween = TweenMax.to(this.info,this.info.vidEaseTime,{ time:"+=" + num, ease: Power2.easeOut, overwrite:true });
 		this.mouse.oldPos = this.mouse.x;
 	},
 
-
-	
-	render:function(){ 
+	render:function(){
 		if(this.info.time < 0){
 			this.info.time = this.info.duration;
 		}
 		else{
 			if (this.info.time > this.info.duration){
 				this.info.time = 0;
-			} 
+			}
 		}
 		if(this.canPlay){
 			if (Number(this.video.currentTime.toString().match(/^\d+(?:\.\d{0,5})?/)) === Number(this.info.time.toString().match(/^\d+(?:\.\d{0,5})?/))){
-				return
+				return;
 			}
 			this.video.currentTime = this.info.time;
 			app.soundManager.checkVideoSound(this.info.time,this.info.direction);
