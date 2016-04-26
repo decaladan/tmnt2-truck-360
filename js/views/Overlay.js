@@ -90,7 +90,7 @@ Overlay.prototype = {
 	},
 
 	insertCopy:function(index){
-		console.log(index, this.title.innerHTML);
+		console.log(index, this.title.innerHTML,data.hotspots[index].type);
 		// the title from data.js
 		this.title.innerHTML = data.hotspots[index].title;
 		// the subtitle from data.js
@@ -98,7 +98,6 @@ Overlay.prototype = {
 		// the copy of the current hotspot
 		this.copy.innerHTML = data.hotspots[index].copy;
 		// check type of content
-		console.log(data.hotspots[index].type);
 		if(data.hotspots[index].type === 'photo'){
 			// the image/gif/video to be shared
 			this.content.innerHTML = '<img class="share-content__image" src="'+data.hotspots[index].content+'" alt="" />';
@@ -155,12 +154,7 @@ Overlay.prototype = {
 				.to('#loc-copy', 0.25, {y:-20, alpha:0, ease:Circ.easeOut} , 'grp2')
 				.to('#overlay', 0.75, {height:1, ease:Circ.easeInOut})
 				.to('#overlay', 0.75, {width:1, ease:Circ.easeInOut})
-				.set('#overlay', {clearProps:'all'})
-
-
-
-		
-		
+				.set('#overlay', {clearProps:'all'});
 	},
 
 	/*---------------------------------------------------
@@ -221,11 +215,10 @@ Overlay.prototype = {
 		
 
 		//onShare functions
-/*
 		this.facebook_btn.addEventListener("click", this.onShare.bind(this));
 		this.twitter_btn.addEventListener("click", this.onShare.bind(this));
 		this.tumblr_btn.addEventListener("click", this.onShare.bind(this));
-*/
+
 	},
 
 
