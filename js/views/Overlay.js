@@ -52,7 +52,7 @@ Overlay.prototype = {
 				.set('#overlay', {display: 'block', width: 1}, 'setup')
 				.set('#loc-subtitle',{y:-20, alpha:0}, 'setup')
 				.set('#loc-title',{y:-20, alpha:0}, 'setup')
-				.set('#overlay__copy-divider', {scaleX:0}, 'setup')
+				.set('.overlay__copy-divider', {scaleX:0}, 'setup')
 				.set('#loc-copy', {y:-20, alpha:0}, 'setup')
 				.set('.share-content', {scaleY:0, alpha:0}, 'setup')
 				.set('.share-content__cover', {scaleY:1}, 'setup')
@@ -62,22 +62,32 @@ Overlay.prototype = {
 				.set('#loc-share-tumblr', {scale:0, alpha:0}, 'setup')
 				
 				//Overlay Animations
-				.to('#overlay', 1.0, {width:'100%', ease:Circ.easeInOut})
-				.from('#overlay', 1.0, {height:0, ease:Circ.easeInOut})
+				.to('#overlay', 0.75, {width:'100%', ease:Circ.easeInOut})
+				.from('#overlay', 0.75, {height:0, ease:Circ.easeInOut})
 				.set('#overlay', {clearProps:'height'})
 				//Overlay COmpenent Animations
 				.to('#loc-subtitle', 0.5, {y:0, alpha:1, ease:Circ.easeOut}, 'grp1')
-				.to('#loc-title', 0.5, {y:0, alpha:1, ease:Circ.easeOut, delay:0.1}, 'grp1')
-				.to('#overlay__copy-divider', 0.25, {scaleX:1, ease:Circ.easeOut, delay:0.2} , 'grp1')
-				.to('#loc-copy', 0.5, {y:0, alpha:1, ease:Circ.easeOut, delay:0.4} , 'grp1')
-				.to('.share-content', 0.5, {scaleY:1, alpha:1, ease:Circ.easeInOut, delay:0.25} , 'grp1')
+				.to('#loc-title', 0.5, {y:0, alpha:1, ease:Circ.easeOut, delay:0.25}, 'grp1')//0.75
+				.to('.overlay__copy-divider', 0.25, {scaleX:1, ease:Circ.easeOut, delay:0.25} , 'grp1')//1.25
+				.to('#loc-copy', 0.5, {y:0, alpha:1, ease:Circ.easeOut, delay:0.75} , 'grp1')
+				.to('.share-content', 0.5, {scaleY:1, alpha:1, ease:Circ.easeInOut, delay:0.3} , 'grp1')
 				.to('.share-content__cover', 0.5, {scaleY:0, ease:Circ.easeInOut, delay:0.75} , 'grp1')
-				.to('#loc-close-button', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1}, 'grp1')
-				.to('#loc-share-facebook', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.5}, 'grp1')
-				.to('#loc-share-twitter', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.7}, 'grp1')
-				.to('#loc-share-tumblr', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.9}, 'grp1')
+				.to('#loc-close-button', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:0.75}, 'grp1')
+				.to('#loc-share-facebook', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1}, 'grp1')
+				.to('#loc-share-twitter', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.25}, 'grp1')
+				.to('#loc-share-tumblr', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.55}, 'grp1')
 
-				
+				.set('#overlay', {clearProps:'width'}, 'reset')
+				.set('#overlay', {clearProps:'height'}, 'reset')
+				.set('#loc-subtitle',{clearProps:'all'}, 'reset')
+				.set('#loc-title',{clearProps:'all'}, 'reset')
+				.set('.overlay__copy-divider', {clearProps:'all'}, 'reset')
+				.set('#loc-copy', {clearProps:'all'}, 'reset')
+				.set('.share-content', {clearProps:'all'}, 'reset')
+				.set('#loc-close-button', {clearProps:'all'}, 'reset')
+				.set('#loc-share-facebook', {clearProps:'all'}, 'reset')
+				.set('#loc-share-twitter', {clearProps:'all'}, 'reset')
+				.set('#loc-share-tumblr', {clearProps:'all'}, 'reset')
 		
 	},
 
@@ -148,21 +158,21 @@ Overlay.prototype = {
 		var tl = new TimelineMax({onComplete:finAni});
 			
 			tl
-				.to('#loc-close-button', 0.5, {scale:0, alpha:0, ease:Circ.easeInOut})
-				.to('#loc-share-tumblr', 0.5, {scale:0, alpha:0, ease:Circ.easeInOut}, 'grp1')
-				.to('#loc-share-facebook', 0.5, {scale:0, alpha:0, ease:Circ.easeInOut}, 'grp1')
-				.to('#loc-share-twitter', 0.5, {scale:0, alpha:0, ease:Circ.easeInOut}, 'grp1')
+				.to('#loc-close-button', 0.25, {scale:0, alpha:0, ease:Circ.easeInOut})
+				.to('#loc-share-tumblr', 0.25, {scale:0, alpha:0, ease:Circ.easeInOut}, 'grp1')
+				.to('#loc-share-facebook', 0.25, {scale:0, alpha:0, ease:Circ.easeInOut}, 'grp1')
+				.to('#loc-share-twitter', 0.25, {scale:0, alpha:0, ease:Circ.easeInOut}, 'grp1')
 				
-				.to('.share-content__cover', 0.5, {scaleY:1, ease:Circ.easeInOut})
-				.to('.share-content', 0.5, {scaleY:0, alpha:0, ease:Circ.easeInOut})
+				.to('.share-content__cover', 0.5, {scaleY:1, ease:Circ.easeInOut, delay:0.15}, 'grp1')
+				.to('.share-content', 0.5, {scaleY:0, alpha:0, ease:Circ.easeInOut}, 'grp2')
 				
-				.to('#loc-title', 0.5, {y:-20, alpha:0, ease:Circ.easeOut}, 'grp2')
-				.to('#loc-subtitle', 0.5, {y:-20, alpha:0, ease:Circ.easeOut}, 'grp2')
-				.to('#overlay__copy-divider', 0.25, {width:0, ease:Circ.easeOut} , 'grp2')
-				.to('#loc-copy', 0.5, {y:-20, alpha:0, ease:Circ.easeOut} , 'grp2')
+				.to('#loc-title', 0.25, {y:-20, alpha:0, ease:Circ.easeOut}, 'grp2')
+				.to('#loc-subtitle', 0.25, {y:-20, alpha:0, ease:Circ.easeOut}, 'grp2')
+				.to('.overlay__copy-divider', 0.15, {width:0, ease:Circ.easeOut} , 'grp2')
+				.to('#loc-copy', 0.25, {y:-20, alpha:0, ease:Circ.easeOut} , 'grp2')
 				
-				.to('#overlay', 0.5, {height:1, ease:Circ.easeInOut})
-				.to('#overlay', 0.5, {width:1, ease:Circ.easeInOut})
+				.to('#overlay', 0.75, {height:1, ease:Circ.easeInOut})
+				.to('#overlay', 0.75, {width:1, ease:Circ.easeInOut})
 				.set('#overlay', {clearProps:'all'})
 
 

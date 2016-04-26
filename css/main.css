@@ -130,6 +130,9 @@ i {
     -moz-osx-font-smoothing: grayscale;
 }
 
+.icon-cross:before {
+    content: "\e907";
+}
 .icon-share2:before {
     content: "\e906";
 }
@@ -419,6 +422,8 @@ ul {
 	position: relative;
 	display: inline-block;
 	font-family: "industry",sans-serif;
+	margin: 0;
+	padding: 0;
 	font-weight: 700;
 	letter-spacing: 0.1em;
 	font-size: 12px;
@@ -436,7 +441,6 @@ ul {
 	vertical-align: middle;
 }
 .menu li i {
-/* 	width: 30px; */
 	overflow: hidden;
 	font-size: 15px;
 	margin-top: 2px;
@@ -461,7 +465,9 @@ ul {
 .menu--share, .menu--links {
 	color:rgb(231, 186, 18);
 }
-
+.share-menu__link {
+	width: 30px;
+}
 @media (max-width: 749px) {
 	.share-menu__toggle {
 		margin-bottom: 10px;
@@ -472,6 +478,7 @@ ul {
 	.share-menu__shelf {
 		display: none;
 		margin-top: 8px;
+		margin-left: -4px;
 	}
 	.share-menu__shelf.show {
 		display: block;
@@ -489,7 +496,10 @@ ul {
 		margin-bottom: 10px;
 	}
 }
-
+@media (min-width: 750px) {
+	li.share-menu__link {
+	}
+}
 
 /*==========================================================================*/
 /*!	Btns	*/
@@ -497,27 +507,94 @@ ul {
 .btns a {
 	
 }
-
+.btns--box li {
+	margin-left: 3px;
+}
+.btns--box li li:first-child {
+	margin-left: 0;
+}
 .btns--box a {
+	position: relative;
 	height:37px;
 	padding:3px 10px 0px 10px;
 	border: 1px solid rgba(231, 186, 18, 0.7);
 	background: rgba(29, 34, 43, 0.7);
+	overflow:hidden;
+}
+.btns--box a:before, .btns--box a:after {
+	content: '';
+  display: block;
+  position: absolute;
+  top: 0;
+  z-index: 0;
+  width: 190%;
+  height: 100%;
+  background: rgb(231, 186, 18);
+  -webkit-transform: skewX(-45deg);
+          transform: skewX(-45deg);
+}
+.btns--box a:before {
+	right: 145%;
+  opacity: 1;
+  -webkit-transition: right 0.4s ease 0.0s, opacity 0.0s ease 0.4s;
+  transition: right 0.4s ease 0.0s, opacity 0.0s ease 0.4s;
+}
+.btns--box a:after {
+	left: 145%;
+  opacity: 0;
+  -webkit-transition: left 0.4s ease 0.0s, opacity 0.0s ease 0.4s;
+  transition: left 0.4s ease 0.0s, opacity 0.0s ease 0.4s;
+}
+.menu--share.btns--box a:before {
+	-webkit-transition: right 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
+  transition: right 0.2s ease 0.0s, opacity 0.0s ease 0.42s;
+}
+.menu--share.btns--box a:after{
+	  -webkit-transition: left 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
+  transition: left 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
+}
+.btns--box a:hover {
+	color:rgb(29, 34, 43);
+}
+.btns--box a:hover:before {
+	right: -45%;
+  opacity: 0;
+}
+.btns--box a:hover:after {
+	left: -45%;
+  opacity: 1;
+}
+.btns--box a {
+	overflow: hidden;
 }
 .btns--box a i {
-	width: 10px;
 	overflow: hidden;
-	
+	position: relative;
+	left:1px;
+	z-index: 10;
+	transition:color 0.2s ease;
+}
+.btns--box a span {
+	position: relative;
+	transition:color 0.2s ease;
+	z-index: 10;
 }
 .btn--diamond {
+  
   -webkit-transform-origin: center;
           transform-origin: center;
   position: relative;
   z-index: 0;
-  display: block;
+  display: block!important;
   width: 30px;
   height: 30px;
+  padding-top: 0.55em;
   text-align: center;
+  transition:color 0.4s ease;
+  font-size: 12px;
+}
+.btn--diamond:hover {
+	color: rgb(29, 34, 43);
 }
 .btn--diamond i {
   position: relative;
@@ -535,7 +612,7 @@ ul {
   width: 100%;
   height: 100%;
   transform: rotate(45deg);
-  border: 2px solid;
+  border: 1px solid;
   border-color: inherit;
   border-radius: 5px;
   background: rgba(29, 34, 43, 0.7);
@@ -548,16 +625,16 @@ ul {
   top: 0;
   width: 100%;
   height: 100%;
+  background-color: inherit;
 }
 .btn--diamond span:before {
-  background: green;
+  
   right: 100%;
   opacity: 1;
   -webkit-transition: right 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
   transition: right 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
 }
 .btn--diamond span:after {
-  background: green;
   left: 100%;
   opacity: 0;
   -webkit-transition: left 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
@@ -574,9 +651,28 @@ ul {
 @media (min-width: 750px) {
 	.btn--diamond {
 		width: 45px; height: 45px;
-		font-size: 24px;
+		font-size: 15px;
+		padding-top: 0.95em;
 	}
 	
+}
+.overlay__close.btn--diamond span {
+	border-color: rgb(231, 186, 18);
+}
+.overlay__close.btn--diamond span:before, .overlay__close.btn--diamond span:after {
+	background-color: rgb(231, 186, 18);
+}
+.overlay__share .btn--diamond span {
+	border-color:rgb(34, 203, 0) ;
+}
+.overlay__share .btn--diamond span:before, .overlay__share .btn--diamond span:after {
+	background-color: rgb(34, 203, 0);
+}
+.legals__close.btn--diamond span {
+	border-color: rgb(194, 194, 194);
+}
+.legals__close.btn--diamond span:before, .legals__close.btn--diamond span:after {
+	background-color: rgb(194, 194, 194);
 }
 /*==========================================================================*/
 /*!	Overlay	*/
@@ -649,7 +745,7 @@ ul {
 	transform-origin: bottom;
 	position: relative;
 	width: 100%;
-	padding-bottom: 56.25%; /* 16:9 */
+	padding-bottom: 56%; /* 16:9 */
 	height: 0;
 }
 
@@ -666,6 +762,7 @@ ul {
 }
 
 .overlay__close {
+	padding-top: 0.45em;
 	position: absolute;
 	top:25px; right:14px;
 	border-color: rgba(231, 186, 18, 0.7);
@@ -698,6 +795,7 @@ ul {
 		width: 50%;
 		padding: 40px;
 		overflow: hidden;
+		overflow-x: hidden;
 	} 
 	.overlay__share-content {
 		width: 100%;
@@ -712,6 +810,7 @@ ul {
 	}
 	.overlay__close {
 		top:35px; right:35px;
+		padding-top: 0.7em;
 	}
 	.overlay__share {
 		top: 50%;
@@ -799,6 +898,7 @@ h1 {
 }
 .legals__close {
 	position: absolute;
+	padding-top: 0.45em;
 	top: 20px; right:20px;
 	border-color: rgba(194, 194, 194, 0.45);
 	color: rgba(194, 194, 194, 0.45);
@@ -810,7 +910,11 @@ h1 {
 	height: auto;
 }
 
-
+@media (min-width: 750px) {
+	.legals__close {
+		padding-top: 0.65em;
+	}
+}
 
 
 /*==========================================================================*/
@@ -862,12 +966,15 @@ h1 {
     cursor: pointer;
     position: absolute;
     z-index : 3;
-    width : 30px;
-    height : 30px;
-    border : black 1px solid;
+    width : 80px;
+    height : 80px;
+    
 }
-.hotspot img {
-	width: 30px;
+.hotspot svg {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	z-index: -10;
 }
 #hotspotNav {
     position: absolute;
@@ -907,6 +1014,36 @@ h1 {
     /* float: right; */
 }
 
+/*==========================================================================*/
+/*!	Hspot animation	*/
+/*==========================================================================*/
+.hspot { width: 100%;}
+.hspot__bkg { 
+	fill:rgba(29, 34, 43, 0.8);
+	stroke-width:1.8742;
+	stroke:rgb(231, 186, 18);
+	transition:all 0.2s ease;
+}
+.hspot__ring {
+	fill:none;
+	stroke-width:0.75;
+	stroke:rgb(231, 186, 18);
+	transition:all 0.4s ease;
+}
+.hspot__shell {
+	fill:rgb(231, 186, 18);
+	stroke:none;
+	transition:all 0.2s ease;
+}
+.hotspot:hover .hspot__bkg {
+	transform: scale(1.08);
+}
+.hotspot:hover .hspot__ring {
+	transform: rotate(-90deg) scale(1.08);
+}
+.hotspot:hover .hspot__shell {
+	fill:rgb(34, 203, 0);
+}
 /*==========================================================================*/
 /*!	loader	*/
 /*==========================================================================*/

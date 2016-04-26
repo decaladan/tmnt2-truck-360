@@ -31,6 +31,33 @@ var data = {
 		show_book_ticket_button: true,
 		keyart:"img/keyart/logo.png",
 		release_date: "IN CINEMAS JUNE 3",
+		social_links: [
+			{
+				link_icon: "icon-facebook",
+				link_url: "#",
+				link_show: true,
+			},
+			{
+				link_icon: "icon-twitter",
+				link_url: "#",
+				link_show: true,
+			},
+			{
+				link_icon: "icon-instagram",
+				link_url: "#",
+				link_show: true,
+			},
+			{
+				link_icon: "icon-google-plus",
+				link_url: "#",
+				link_show: true,
+			},
+			{
+				link_icon: "icon-youtube",
+				link_url: "#",
+				link_show: true,
+			},
+		]
 	},
 	footer:{
 		legal: "LEGAL",
