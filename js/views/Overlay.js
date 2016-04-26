@@ -70,12 +70,7 @@ Overlay.prototype = {
 				.to('#loc-copy', 0.5, {y:0, alpha:1, ease:Circ.easeOut, delay:0.75} , 'grp1')
 				.to('.share-content', 0.5, {scaleY:1, alpha:1, ease:Circ.easeInOut, delay:0.3} , 'grp1')
 				.to('.share-content__cover', 0.5, {scaleY:0, ease:Circ.easeInOut, delay:0.75} , 'grp1')
-<<<<<<< HEAD
-				.to('#loc-close-button', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1}, 'grp1')
-				.to('#loc-share-facebook', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.5}, 'grp1')
-				.to('#loc-share-twitter', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.7}, 'grp1')
-				.to('#loc-share-tumblr', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.9}, 'grp1');
-=======
+
 				.to('#loc-close-button', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:0.75}, 'grp1')
 				.to('#loc-share-facebook', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1}, 'grp1')
 				.to('#loc-share-twitter', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.25}, 'grp1')
@@ -91,13 +86,11 @@ Overlay.prototype = {
 				.set('#loc-close-button', {clearProps:'all'}, 'reset')
 				.set('#loc-share-facebook', {clearProps:'all'}, 'reset')
 				.set('#loc-share-twitter', {clearProps:'all'}, 'reset')
-				.set('#loc-share-tumblr', {clearProps:'all'}, 'reset')
-		
->>>>>>> 003cfd0a92b6531f7dd0694d87e476583e8c828f
+				.set('#loc-share-tumblr', {clearProps:'all'}, 'reset');
 	},
 
 	insertCopy:function(index){
-
+		console.log(index, this.title.innerHTML);
 		// the title from data.js
 		this.title.innerHTML = data.hotspots[index].title;
 		// the subtitle from data.js
