@@ -601,8 +601,10 @@ ul {
   width: 100%;
   text-align: center;
   line-height: 1;
+  pointer-events: none;
 }
 .btn--diamond span {
+	pointer-events: none;
   position: absolute;
   top: 0;
   left: 0;
