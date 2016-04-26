@@ -7,7 +7,9 @@ html {
     overflow: hidden;
     box-sizing: border-box;
 }
-
+a, a:hover, a:visited {
+	text-decoration: none;
+}
 ::-moz-selection {
     background: #b3d4fc;
     text-shadow: none;
