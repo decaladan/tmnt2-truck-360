@@ -16,6 +16,7 @@ PreloadView.prototype = {
 	--------------------------------------------------*/
 	init:function(){
 		this.intro();
+		// this.test();
 		this.bindEvents();
 	},
 
