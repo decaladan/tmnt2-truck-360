@@ -22,19 +22,22 @@ var app ={
 
 		//key art
 		document.getElementById('loc-keyart').src = data.nav.keyart;
-		document.getElementById('loc-release').innerHTML = data.nav.release_date;
+		document.getElementById('loc-release').innerHTML = data.nav.release_date.text;
+		document.getElementById('loc-release').style.fontSize = data.nav.release_date.fsize;
 
 		// trailer button
-		if(data.nav.show_trailer_button){
-			document.getElementById('loc-trailer').innerHTML = ('<span>'+data.nav.trailer+'</span>');
+		if(data.nav.trailer.show){
+			document.getElementById('loc-trailer').innerHTML = ('<span>'+data.nav.trailer.text+'</span>');
+			document.getElementById('loc-trailer').style.fontsize = data.nav.trailer.fsize;
 		} else {
 			document.getElementById('loc-trailer').style.display = 'none';
 		}
 		
 		// book tickets 
-		if(data.nav.show_book_ticket_button){
-			document.getElementById('loc-book_tickets').innerHTML = ('<span>'+data.nav.book_tickets+'</span>');
-			document.getElementById('loc-book_tickets').href = (data.nav.book_tickets_url);
+		if(data.nav.book_tickets.show){
+			document.getElementById('loc-book_tickets').innerHTML = ('<span>'+data.nav.book_tickets.text+'</span>');
+			document.getElementById('loc-book_tickets').href = (data.nav.book_tickets.url);
+			document.getElementById('loc-book_tickets').style.fontSize = data.nav.book_tickets.fsize;
 		} else {
 			document.getElementById('loc-book_tickets').style.display = 'none';
 		}
@@ -48,8 +51,9 @@ var app ={
 			}
 		
 		// legal button
-		if(data.footer.show_legal_button){
-			document.getElementById('loc-legal').innerHTML = '<span>'+data.footer.legal+'</span>';
+		if(data.footer.legals.show){
+			document.getElementById('loc-legal').innerHTML = '<span>'+data.footer.legals.text+'</span>';
+			document.getElementById('loc-legal').style.fontSize = data.footer.legals.fsize;
 		} else {
 			document.getElementById('loc-legal').style.display = 'none';
 		}
@@ -62,7 +66,7 @@ var app ={
 			
 			
 			if (data.footer.legal_links[i].link_show) {
-				document.getElementById('loc-legal-menu').innerHTML += '<li><a href="'+data.footer.legal_links[i].link_url+'" target="_blank">'+data.footer.legal_links[i].link_text+'</a></li>';
+				document.getElementById('loc-legal-menu').innerHTML += '<li><a href="'+data.footer.legal_links[i].link_url+'" target="_blank" style="font-size:'+data.footer.legal_links[i].fsize+';" >'+data.footer.legal_links[i].link_text+'</a></li>';
 			}
 		}
 
