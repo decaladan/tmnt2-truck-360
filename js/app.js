@@ -3,7 +3,7 @@ var app ={
 	/*DOM ELEMENTS */
 	container : document.getElementById("container"),
 	wrapper : document.getElementById('wrapper'),
-	
+	state : 0,
 
 	/*---------------------------------------------------
 		INITIALIZER
@@ -87,7 +87,7 @@ var app ={
 	},
 
 	initPreload:function(){
-		app.selectVideo();
+		app.editManifest();
 		app.preloader = new AssetManager( settings.manifest);
 		app.preloader.dispatcher.addEventlistener("COMPLETE_EVENT",app.onAssetsReady);
 		app.preloader.view = true;
@@ -110,6 +110,17 @@ var app ={
 	/*---------------------------------------------------
 	EVENT HANDLERS
 	--------------------------------------------------*/
+	onAssetsReady:function(event){
+		app.initSoundManager();
+		app.initSound();
+		app.initInterior();
+		app.initTruck();
+		app.initHotSpots();
+		app.initOverlay();
+		app.bindEvents();
+	},
+	
+
 	onVisibilityChange:function(){
 		if(document.hidden){
 			app.soundManager.muteAll();
@@ -123,39 +134,42 @@ var app ={
 		}
 	},
 
-	onAssetsReady:function(event){
-		app.initSoundManager();
-		// app.initSound();
-		app.initVideo();
-		app.initHotSpots();
-		app.initOverlay();
-		app.onResize();
-		app.bindEvents();
-	},
-	
 	onResize:function(event){
-		app.video.resize();
-		app.hotspots.videoData = app.video.getVideoData();
+		app.truck.resize();
+		app.interior.resize();
+		app.hotspots.videoData = app.truck.getVideoData();
+	},
+
+	onOrientationChange : function(event){
+
+		app.truck.orientationchange();
+		app.interior.orientationchange();
 	},
 
 	onHotSpotClicked:function(event,index){
-		app.video.unBindEvents();
-		app.overlay.show(index);
+	
+		if(index!=8){
+			app.truck.unBindEvents();
+			app.overlay.show(index);
+		}else{
+			app.onShowInterior();
+		}
+
 	}, 
 
 	onOverlayClosed:function(event){
-		app.video.bindEvents();
+		app.truck.bindEvents();
 	},
 
 	onVideoReady:function(event){
 		app.animate();
+		app.onResize();
 	},
 
 	onHotSpotNavClicked:function(event,time){
-		if(!app.video.animatingTo){
-			app.video.playTo(time);
+		if(!app.truck.animatingTo){
+			app.truck.playTo(time);
 		}
-
 	},
 	
 	onShowTrailer : function(event){
@@ -198,6 +212,27 @@ var app ={
 	onPlayerReady:function(){
 		app.youtubeVideo.play();
 	},
+	
+	onInteriorReady : function(){
+		app.interior.resize();
+	},
+	
+	onShowInterior : function(){
+		app.state = 1;
+		app.truck.hide();
+		app.hotspots.hide();
+
+		app.interior.show();
+		app.interior.intro();
+		//app.onResize();
+	},
+
+	onExitInterior : function(){
+		app.hotspots.show();
+		app.truck.show();
+		app.onResize();
+		app.state = 0;
+	},
 
 	/*--------------------------------------------*/  
 
@@ -207,23 +242,44 @@ var app ={
 	  --------------------------------------------------*/    
 
 	/*--------------------------------------------------*/ 
-	selectVideo : function() {
+	editManifest : function() {
+		var size = "";
+		var type = "";
+		if(Detectizr.device.type === "desktop"){
+			size = settings.resolutionDesktop;
+		}else{
+			size = settings.resolutionMobile;
+		}
+
 		if (Detectizr.browser.name  == "chrome"){
-			settings.manifest.manifest.splice(0, 1);
-			settings.videoData.type = "video/webm";
+			settings.videoType = settings.videoTypeChrome;
+			type = ".webm";
 		} 
 		else{
-			settings.manifest.manifest.splice(1, 1);
-			settings.videoData.type = "video/mp4";
+			settings.videoType = settings.videoTypeOthers;
+			type = ".mp4";
 		} 
+
+		settings.manifest.manifest[0].src += size + type;
+		settings.manifest.manifest[1].src += size + ".mp4"
+		console.log(settings.manifest.manifest[1].src)
+
 	},
 
-	initVideo:function(){
-		app.video = new Video(settings.videoData,app.container);
-		app.video.src = app.preloader.getAsset("video360").src;
-		app.video.type = settings.manifest.manifest[0].type;
-		app.video.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
-		app.video.init();
+	initTruck : function(){
+		app.truck = new Truck(settings.videoData,app.container);
+		app.truck.src = app.preloader.getAsset("video360").src;
+		app.truck.type = settings.manifest.manifest[0].type;
+	    app.truck.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
+		app.truck.init();
+	},
+	
+	initInterior : function(){
+		app.interior = new Interior(app.container);
+		app.interior.src  =  app.preloader.getAsset("interior").src;
+		app.interior.dispatcher.addEventlistener("VIDEO_READY",app.onInteriorReady);
+		app.interior.dispatcher.addEventlistener("OUTRO_COMPLETE",app.onExitInterior);
+		app.interior.init();
 	},
 
 	initHotSpots:function(){
@@ -231,10 +287,10 @@ var app ={
 		app.hotspots.dispatcher.addEventlistener("HOTSPOT_CLICK",app.onHotSpotClicked);
 		app.hotspots.dispatcher.addEventlistener("HOTSPOT_NAV_CLICK",app.onHotSpotNavClicked);
 
-		app.hotspots.videoData = app.video.getVideoData();
-		console.log(app.hotspots.videoData);
+		app.hotspots.videoData = app.truck.getVideoData();
 		app.hotspots.data.hotspots.forEach( function(element){
 			element.img = app.preloader.getAsset(element.manifestId);
+
 		});
 		app.hotspots.init();
 	},
@@ -248,6 +304,7 @@ var app ={
 	initTrailer : function(){
 		app.youtubeVideo = new YTVID('loc-yt-vid', data.trailerURL, 640, 360, data.trailerURL, app.onPlayerReady, app.onPlayerStateChange);
 		app.youtubeVideo.add();
+
 		 document.getElementById("loc-trailer-close-button").addEventListener('click', app.onHideTrailer);
 	},
 	
@@ -276,30 +333,27 @@ var app ={
 	},
 	
 	bindEvents:function(){
-		window.addEventListener("resize", app.resize);
-		
 		app.getVisisibilityEvent();
-		document.addEventListener(app.visibilityChange, app.onVisibilityChange, false);
-		// click for trailer,
-		// mute sounds
-		// instant ytvid for video
-		// if element closed. destroy YT
-		// resume sound?
-
-		// trailer button
-		app.trailerBtn.addEventListener("click", app.onShowTrailer);
 		
-		$('#socialToggle').click(function(){
-			app.mobileShareToggle();
-		});
-		$('#loc-legal').click(function(){
-			app.legalsToggle();
-		});
-		$('#legalsClose').click(function(){
-			app.legalsToggle();
-		});
+		document.addEventListener(app.visibilityChange, app.onVisibilityChange, false);
+		window.addEventListener('resize', app.onResize, false);
+
+		if(Detectizr.device.type != "desktop"){
+			window.addEventListener("orientationchange", app.onOrientationChange);
+		}
+		
+		app.trailerBtn.addEventListener("click", app.onShowTrailer);
+		$('#socialToggle').click(app.mobileShareToggle);
+		$('#loc-legal').click(app.legalsToggle);
+		$('#legalsClose').click(app.legalsToggle);
 	},
-	
+
+	showInterior : function(){
+		app.state = 1;
+		app.hotspots.hide();
+		app.truck.hide();
+	},
+
 	/*---------------------------------------------------
 	  RENDER
 	  --------------------------------------------------*/
@@ -309,8 +363,14 @@ var app ={
 		settings.fps.delta = settings.fps.now - settings.fps.then;
 		if (settings.fps.delta > settings.fps.interval) {
 			if(settings.debug) app.stats.update();
-			app.video.render();
-			app.hotspots.render(app.video.video.currentTime);
+				if(app.state === 0){
+					app.truck.render();
+					app.hotspots.render(app.truck.video.currentTime);
+				}else{
+					app.interior.render();
+				}
+				
+			
 			settings.fps.then = settings.fps.now - (settings.fps.delta % settings.fps.interval);
 		}
 		requestAnimationFrame(app.animate);

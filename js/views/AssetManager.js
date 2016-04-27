@@ -22,7 +22,6 @@ AssetManager.prototype = {
 			this.view = new PreloadView();
 			this.view.dispatcher.addEventlistener("INTRO_DONE_EVENT",this.startLoad.bind(this));
 			this.view.dispatcher.addEventlistener("OUTRO_DONE_EVENT",this.onOutroDone.bind(this));
-
 			this.view.init();
 		}
 		else{

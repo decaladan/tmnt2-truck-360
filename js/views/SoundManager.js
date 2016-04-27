@@ -27,6 +27,7 @@ SoundManager.prototype = {
 
 	/*---------------------------------------------------*/
 	addSounds : function(element,index){
+		console.log(element.id)
 		this[element.id] = new Howl({
 			urls:[app.preloader.getAsset(element.id).src],
 			format: [element.type],
