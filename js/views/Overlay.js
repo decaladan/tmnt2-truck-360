@@ -33,28 +33,52 @@ Overlay.prototype = {
 	--------------------------------------------------*/
 
 	show:function(index){
-		var tl = new TimelineMax();
-			tl
-				.set('#overlay', {display: 'block'})
-				.from('#overlay', 1.0, {width:1, ease:Circ.easeInOut})
-				.from('#overlay', 1.0, {height:1, ease:Circ.easeInOut})
-				
-					.from('#loc-subtitle', 0.5, {y:-20, alpha:0, ease:Circ.easeOut}, 'grp1')
-					.from('#loc-title', 0.5, {y:-20, alpha:0, ease:Circ.easeOut, delay:0.1}, 'grp1')
-					.from('#overlay__copy-divider', 0.25, {width:0, ease:Circ.easeOut, delay:0.2} , 'grp1')
-					.from('#loc-copy', 0.5, {y:-20, alpha:0, ease:Circ.easeOut, delay:0.4} , 'grp1')
-					.from('.share-content', 0.5, {scaleY:0, alpha:0, ease:Circ.easeInOut, delay:0.25} , 'grp1')
-					.to('.share-content__cover', 0.5, {scaleY:0, ease:Circ.easeInOut, delay:0.75} , 'grp1')
-					.from('#loc-close-button', 0.5, {scale:0, ease:Circ.easeInOut, delay:1}, 'grp1')
-					.from('#loc-share-facebook', 0.5, {scale:0, ease:Circ.easeInOut, delay:1.5}, 'grp1')
-					.from('#loc-share-twitter', 0.5, {scale:0, ease:Circ.easeInOut, delay:1.7}, 'grp1')
-					.from('#loc-share-tumblr', 0.5, {scale:0, ease:Circ.easeInOut, delay:1.9}, 'grp1')
-				
-		//this.view.style.display = "block";
+		
+		var finAni = function() {
+			settings.olayAnimating = false;
+		}
+		
+		settings.olayAnimating = true;
 		// handles copy inseration
 		this.insertCopy(index);
 		// save index for sharing functionality
 		this.index = index;
+		
+		var tl = new TimelineMax({onComplete:finAni});
+			 tl
+			
+				//Set starting points
+				
+				.set('#overlay', {display: 'block', width: 1}, 'setup')
+				.set('#loc-subtitle',{y:-20, alpha:0}, 'setup')
+				.set('#loc-title',{y:-20, alpha:0}, 'setup')
+				.set('#overlay__copy-divider', {scaleX:0}, 'setup')
+				.set('#loc-copy', {y:-20, alpha:0}, 'setup')
+				.set('.share-content', {scaleY:0, alpha:0}, 'setup')
+				.set('.share-content__cover', {scaleY:1}, 'setup')
+				.set('#loc-close-button', {scale:0, alpha:0}, 'setup')
+				.set('#loc-share-facebook', {scale:0, alpha:0}, 'setup')
+				.set('#loc-share-twitter', {scale:0, alpha:0}, 'setup')
+				.set('#loc-share-tumblr', {scale:0, alpha:0}, 'setup')
+				
+				//Overlay Animations
+				.to('#overlay', 1.0, {width:'100%', ease:Circ.easeInOut})
+				.from('#overlay', 1.0, {height:0, ease:Circ.easeInOut})
+				.set('#overlay', {clearProps:'height'})
+				//Overlay COmpenent Animations
+				.to('#loc-subtitle', 0.5, {y:0, alpha:1, ease:Circ.easeOut}, 'grp1')
+				.to('#loc-title', 0.5, {y:0, alpha:1, ease:Circ.easeOut, delay:0.1}, 'grp1')
+				.to('#overlay__copy-divider', 0.25, {scaleX:1, ease:Circ.easeOut, delay:0.2} , 'grp1')
+				.to('#loc-copy', 0.5, {y:0, alpha:1, ease:Circ.easeOut, delay:0.4} , 'grp1')
+				.to('.share-content', 0.5, {scaleY:1, alpha:1, ease:Circ.easeInOut, delay:0.25} , 'grp1')
+				.to('.share-content__cover', 0.5, {scaleY:0, ease:Circ.easeInOut, delay:0.75} , 'grp1')
+				.to('#loc-close-button', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1}, 'grp1')
+				.to('#loc-share-facebook', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.5}, 'grp1')
+				.to('#loc-share-twitter', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.7}, 'grp1')
+				.to('#loc-share-tumblr', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.9}, 'grp1')
+
+				
+		
 	},
 
 	insertCopy:function(index){
@@ -74,7 +98,7 @@ Overlay.prototype = {
 		}
 
 		if (data.hotspots[index].type === 'video'){
-			this.content.innerHTML = '<div class="share-content__video"><iframe style="border:none;" src="//www.youtube.com/embed/'+data.hotspots[index].content+'?&amp;autohide=1&amp;fs=1&amp;autoplay=0&amp;iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;showinfo=0&amp;hd=1">';
+			this.content.innerHTML = '<div class="share-content__video"><iframe src="//www.youtube.com/embed/'+data.hotspots[index].content+'?&amp;autohide=1&amp;fs=1&amp;autoplay=0&amp;iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;showinfo=0&amp;hd=1">';
 		}
 	},
 
@@ -100,35 +124,13 @@ Overlay.prototype = {
 	--------------------------------------------------*/
 	onOverlayClosed:function(event){
 		
-		var fin = function(){
-			
-			$('#overlay, #loc-subtitle, #loc-title, #overlay__copy-divider, #loc-copy, .share-content, .share-content__cover, #loc-close-button, #loc-share-facebook, #loc-share-twitter, #loc-share-tumblr').attr('style', '');
-			//subtitle
-			
-			
-			// hide the overlay
-			this.hide();
-		}.bind(this)
-		
-		var tl = new TimelineMax({onComplete:fin});
-			
-			tl
-				.to('#loc-share-tumblr', 0.5, {scale:0, ease:Circ.easeInOut,}, 'grp1')
-				.to('#loc-share-twitter', 0.5, {scale:0, ease:Circ.easeInOut, delay:0.2}, 'grp1')
-				.to('#loc-share-facebook', 0.5, {scale:0, ease:Circ.easeInOut, delay:0.4}, 'grp1')
-				.to('#loc-close-button', 0.5, {scale:0, ease:Circ.easeInOut, delay:0.9}, 'grp1')
-				.from('.share-content__cover', 0.5, {scaleY:0, ease:Circ.easeInOut, delay:0.65} , 'grp1')
-				.to('.share-content', 0.5, {scaleY:0, alpha:0, ease:Circ.easeInOut, delay:1.15} , 'grp1')
-				.to('#loc-copy', 0.5, {y:-20, alpha:0, ease:Circ.easeOut, delay:1.30} , 'grp1')
-				.to('#overlay__copy-divider', 0.25, {width:0, ease:Circ.easeOut, delay:1.50} , 'grp1')
-				.to('#loc-title', 0.5, {y:-20, alpha:0, ease:Circ.easeOut, delay:1.60}, 'grp1')
-				.to('#loc-subtitle', 0.5, {y:-20, alpha:0, ease:Circ.easeOut, delay:1.70}, 'grp1')
-				.to('#overlay', 1.0, {height:1, ease:Circ.easeInOut})
-				.to('#overlay', 1.0, {width:1, ease:Circ.easeInOut})
+		settings.olayAnimating === true;
 
+		var finAni = function(){
 
-		
-		this.subtitle.innerHTML = '';
+			settings.olayAnimating === false;
+			
+			this.subtitle.innerHTML = '';
 			// title
 			this.title.innerHTML = '';
 			// copy
@@ -136,6 +138,36 @@ Overlay.prototype = {
 			
 			//Sharecontent
 			this.content.innerHTML = '';
+			
+			
+			this.hide();
+			
+		}.bind(this)
+
+		
+		var tl = new TimelineMax({onComplete:finAni});
+			
+			tl
+				.to('#loc-close-button', 0.5, {scale:0, alpha:0, ease:Circ.easeInOut})
+				.to('#loc-share-tumblr', 0.5, {scale:0, alpha:0, ease:Circ.easeInOut}, 'grp1')
+				.to('#loc-share-facebook', 0.5, {scale:0, alpha:0, ease:Circ.easeInOut}, 'grp1')
+				.to('#loc-share-twitter', 0.5, {scale:0, alpha:0, ease:Circ.easeInOut}, 'grp1')
+				
+				.to('.share-content__cover', 0.5, {scaleY:1, ease:Circ.easeInOut})
+				.to('.share-content', 0.5, {scaleY:0, alpha:0, ease:Circ.easeInOut})
+				
+				.to('#loc-title', 0.5, {y:-20, alpha:0, ease:Circ.easeOut}, 'grp2')
+				.to('#loc-subtitle', 0.5, {y:-20, alpha:0, ease:Circ.easeOut}, 'grp2')
+				.to('#overlay__copy-divider', 0.25, {width:0, ease:Circ.easeOut} , 'grp2')
+				.to('#loc-copy', 0.5, {y:-20, alpha:0, ease:Circ.easeOut} , 'grp2')
+				
+				.to('#overlay', 0.5, {height:1, ease:Circ.easeInOut})
+				.to('#overlay', 0.5, {width:1, ease:Circ.easeInOut})
+				.set('#overlay', {clearProps:'all'})
+
+
+		
+		
 	},
 
 	/*---------------------------------------------------
@@ -187,19 +219,24 @@ Overlay.prototype = {
 	},
 
 	bindEvents:function(){
-
+		
+		//Stop close button working during animation
+		if (settings.olayAnimating === false ) {
+			this.close_button.addEventListener("click", this.onOverlayClosed.bind(this));
+		}
 		// close overlay
-		this.close_button.addEventListener("click", this.onOverlayClosed.bind(this));
+		
 
 		//onShare functions
+/*
 		this.facebook_btn.addEventListener("click", this.onShare.bind(this));
 		this.twitter_btn.addEventListener("click", this.onShare.bind(this));
 		this.tumblr_btn.addEventListener("click", this.onShare.bind(this));
+*/
 	},
 
 
 	hide:function(){
-		this.view.style.display = "none";
 		this.dispatcher.dispatch("OVERLAY_HIDE");
 	}
 };

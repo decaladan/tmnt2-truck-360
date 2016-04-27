@@ -4,6 +4,17 @@ ffmpeg -i tmnt_truck_480.mp4 -c:v libvpx -minrate 1M -maxrate 4M -g 1 -b:v 1M -c
 
 ffmpeg  -i tmnt_truck_720.mp4 -c:v libx264 -crf 20 -maxrate 4M  -g 1 -bufsize 1835k tmnt_truck2_720.mp4
 
+
+
 ffmpeg -i "${ORIGINAL}" -ss "${START}" -t "${END}" -vcodec libx264 -crf 24 -vf scale=1280:720 -async 1 "${FILE}"
 
 ffmpeg -i "${FILE}" -q:v 10 img/image%03d.jpg
+
+
+ffmpeg -i tmnt_interior_720.mp4 -c:v libvpx -minrate 1M -maxrate 4M  -lossless 1 -g 10 -b:v 1M -c:a libvorbis tmnt_interior_720.webm
+
+
+ffmpeg -i test.mov -c:v libvpx -quality good -minrate 1M -maxrate 4M  -lossless 1 -g 10 -b:v 1M -c:a libvorbis tmnt_interior_720.webm
+
+
+ffmpeg -i test.mov -codec:v libvpx -quality good -cpu-used 0 -b:v 500k -qmin 10 -qmax 42 -maxrate 500k -g 10 -bufsize 1000k -threads 4 -vf -codec:a libvorbis -b:a tmnt_interior_720.webm

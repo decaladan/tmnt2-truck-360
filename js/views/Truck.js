@@ -27,8 +27,8 @@ Truck.prototype = {
 	--------------------------------------------------*/
 
 	init:function(){
-		this.info.time = 0.1
-		this.videoTexture = new Video5(this.src,this.info.type);
+		this.info.time = 0.1;
+		this.videoTexture = new Video5(this.src,settings.videoType);
 		this.videoTexture.dispatcher.addEventlistener("VIDEO_READY",this.onVideoReady.bind(this));
 		this.videoTexture.init();
 	},
@@ -152,18 +152,26 @@ Truck.prototype = {
 	},
 
 	resize:function(){
-		this.calculateVisibleRegion();
-		this.renderer.setSize(window.innerWidth, window.innerHeight);
-		this.camera.aspect = window.innerWidth / window.innerHeight;
-		this.camera.updateProjectionMatrix();
-		this.renderer.render(this.scene, this.camera);
+		if(this.ready){
+			this.calculateVisibleRegion();
+			this.renderer.setSize(window.innerWidth, window.innerHeight);
+			this.camera.aspect = window.innerWidth / window.innerHeight;
+			this.camera.updateProjectionMatrix();
+			this.renderer.render(this.scene, this.camera);
+		}
 	},
-
+	orientationchange : function(){
+		if(this.ready) this.resize();
+	},	
+	
 	onVideoReady:function(){
+		this.ready = true;
 		this.video = this.videoTexture.video;
 		this.initGL()
 		this.bindEvents();
-		this.dispatcher.dispatch("VIDEO_READY");
+		TweenMax.delayedCall(0.1, function(){
+			this.dispatcher.dispatch("VIDEO_READY")
+		}.bind(this) );
 	},
 
 	/*---------------------------------------------------
@@ -197,10 +205,10 @@ Truck.prototype = {
 		this.texture.needsUpdate = true;
 
 		var planeGeo = new THREE.PlaneBufferGeometry( this.info.meshSize,this.info.meshSize );
-		var vidMat = new THREE.MeshBasicMaterial( { color: 0xffffff,map:this.texture } );
-		vidMat.needsUpdate = true;
+		this.vidMat = new THREE.MeshBasicMaterial( { color: 0xffffff,map:this.texture } );
+		this.vidMat.needsUpdate = true;
 	
-		this.planeMesh = new THREE.Mesh( planeGeo, vidMat );
+		this.planeMesh = new THREE.Mesh( planeGeo, this.vidMat );
 		this.scene.add(this.planeMesh);
 	},
 

@@ -4,18 +4,26 @@ var settings = {
 	debug : true,
 	preloaded : false,
 	plAnimating : true,
+	olayAnimating : false,
 	language : 'en',
 	music_on:false,
 	music_playing: false,
 	music_volume: 0.04,
 	music_loop:true,
+
+
+	resolutionDesktop : "_720",
+	resolutionMobile : "_720",
+	videoTypeChrome : "video/webm",
+	videoTypeOthers : "video/mp4",
+	videoType : "",
+	
 	manifest : {
 		path : "",
 		manifest: [
-				{id : "video360", src : "vid/tmnt_truck2_720.mp4"},
-				{id : "video360", src : "vid/tmnt_truck_480.webm"},
-				{id : "interior", src : "vid/interior_720.mp4"},
-				{id : "hotspot1", src : "img/hotspot/hotspot1.png"},
+				{id : "video360", src : "vid/tmnt_exterior"},
+				{id : "interior", src : "vid/tmnt_interior"},
+				{id : "hotspot1", src : "img/hotspot/test.svg"},
 				{id : "hotspot2", src : "img/hotspot/hotspot2.png"},
 				{id : "hotspot3", src : "img/hotspot/hotspot3.png"},
 				{id : "hotspot4", src : "img/hotspot/hotspot4.png"},

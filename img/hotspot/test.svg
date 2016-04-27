@@ -1,0 +1,32 @@
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 52 52" style="enable-background:new 0 0 52 52;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:none;stroke:#E7BA12;stroke-width:0.75;stroke-miterlimit:10;}
+	.st1{fill:#E7BA12;}
+</style>
+<g id="back_circle">
+</g>
+<g id="drills">
+	<path class="st0" d="M26,1C12.2,1,1,12.2,1,26s11.2,25,25,25s25-11.2,25-25S39.8,1,26,1z M26,43.3c-9.5,0-17.3-7.7-17.3-17.3
+		S16.5,8.7,26,8.7S43.3,16.5,43.3,26S35.5,43.3,26,43.3z"/>
+	<g>
+		<circle class="st0" cx="26" cy="4.9" r="2"/>
+		<circle class="st0" cx="26" cy="47.1" r="2"/>
+		<circle class="st0" cx="4.9" cy="26" r="2"/>
+		<circle class="st0" cx="47.1" cy="26" r="2"/>
+		<ellipse transform="matrix(0.7071 -0.7071 0.7071 0.7071 4.1235 32.1791)" class="st0" cx="40.9" cy="11.1" rx="2" ry="2"/>
+		<ellipse transform="matrix(0.7071 -0.7071 0.7071 0.7071 -25.6872 19.8311)" class="st0" cx="11.1" cy="40.9" rx="2" ry="2"/>
+		<ellipse transform="matrix(0.7071 -0.7071 0.7071 0.7071 -4.6079 11.0998)" class="st0" cx="11.1" cy="11.1" rx="2" ry="2"/>
+		<ellipse transform="matrix(0.7071 -0.7071 0.7071 0.7071 -16.9559 40.9105)" class="st0" cx="40.9" cy="40.9" rx="2" ry="2"/>
+	</g>
+</g>
+<g id="shell">
+	<g>
+		<path class="st1" d="M33.7,25.5l0.5,0.5l-0.5,0.5l-2.9,2.9l4.2,4.2c1.9-2,3-4.7,3-7.7c0-3-1.2-5.7-3-7.7l-4.2,4.2L33.7,25.5z"/>
+		<polygon class="st1" points="29.2,29.2 32.3,26 29.2,22.8 22.8,22.8 19.7,26 22.8,29.2 		"/>
+		<path class="st1" d="M18.3,26.5L17.8,26l0.5-0.5l2.9-2.9L17,18.3c-1.9,2-3,4.7-3,7.7c0,3,1.2,5.7,3,7.7l4.2-4.2L18.3,26.5z"/>
+		<path class="st1" d="M22.8,21.2h6.3h0.2l4.2-4.2c-2-1.8-4.7-3-7.6-3s-5.6,1.1-7.6,3l4.2,4.2H22.8z"/>
+		<path class="st1" d="M29.2,30.8h-6.3h-0.2L18.4,35c2,1.8,4.7,3,7.6,3c2.9,0,5.6-1.1,7.6-3l-4.2-4.2H29.2z"/>
+	</g>
+</g>
+</svg>

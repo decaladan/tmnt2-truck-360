@@ -40,8 +40,6 @@ PreloadView.prototype = {
 	},
 
 	onIntroComplete : function(event){
-		//Record that the animation is finished
-		this.introAnimating = false;
 		//Run the ready animation (incase the preloader already finished)
 		this.dispatcher.dispatch("INTRO_DONE_EVENT");
 	},

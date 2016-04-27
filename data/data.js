@@ -38,6 +38,19 @@ var data = {
 		legal_url:'http://',
 		loc_intl_release_dates_url:"http://www.teenagemutantninjaturtlesmovie.com/_apps/releasedates/release-dates.html",
 		legal_artwork_src:'',
+		legal_links: 
+			[
+				{
+					link_text: "PRIVACY POLICY",
+					link_url: "http://www.paramountmovies.com/legal/ukprivacypolicy.php",
+					link_show: true,
+				},
+				{
+					link_text: "TERMS OF USE",
+					link_url: "http://www.paramountmovies.com/legal/uktermsofuse.php",
+					link_show: true,
+				},
+			],
 	},
 	hotspots:
 		[

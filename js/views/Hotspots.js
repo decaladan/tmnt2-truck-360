@@ -25,8 +25,8 @@ Hotspots.prototype = {
     },
 
     hide : function(){
-        console.log(this.view.display)
         this.view.style.display = "none";
+         this.navView.style.display = "none";
     },
     
     /*---------------------------------------------------

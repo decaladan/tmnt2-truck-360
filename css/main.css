@@ -5,6 +5,7 @@ html {
     font-size: 0.9em;
     line-height: 1.8;
     overflow: hidden;
+    box-sizing: border-box;
 }
 
 ::-moz-selection {
@@ -108,7 +109,9 @@ zindex:
     font-weight: normal;
     font-style: normal;
 }
-
+i {
+	font-style: normal;
+}
 [class^="icon-"], [class*=" icon-"] {
     /* use !important to prevent issues with browser extensions that change fonts */
     font-family: 'icomoon' !important;
@@ -156,7 +159,6 @@ html, body {
 	width:100%;
 	height:100%;
 	overflow: hidden;
-	
 	font-family: "canada-type-gibson",sans-serif;
 	font-size: 18px;
 	line-height: 1.9;
@@ -239,7 +241,7 @@ ul {
 	padding: 0 20px;
 	text-align: center;
 	font-family: "industry",sans-serif;
-	font-weight: 900;
+	font-weight: 700;
 }
 .logo img {
 	width: 180px;
@@ -336,7 +338,7 @@ ul {
 	font-family:"orbitron",sans-serif ;
 	font-size: 24px;
 	color: rgb(194, 194, 194);
-	font-weight: 900;
+	font-weight: 500;
 }
 .preloader__count__bar  {
 	content: '';
@@ -418,6 +420,7 @@ ul {
 	display: inline-block;
 	font-family: "industry",sans-serif;
 	font-weight: 700;
+	letter-spacing: 0.1em;
 	font-size: 12px;
 	line-height: 1.1;
 	vertical-align: baseline;
@@ -428,22 +431,36 @@ ul {
 	vertical-align: middle;
 }
 .menu a {
+	color: inherit;
 	display: table-cell;
 	vertical-align: middle;
 }
 .menu li i {
-	width: 30px;
+/* 	width: 30px; */
 	overflow: hidden;
 	font-size: 15px;
 	margin-top: 2px;
 }
 
 .menu--vetical li i {
+	
+}
+.menu--legals {
+	display: block;
+	width: 100%;
+	text-align: center;
+}
+.menu--legals li {
+	display: inline-block;
+	margin: 0 10px 10px 10px
 }
 
 /*--------------------------------------------------------------------------*/
 /*!	Mobile menu--share 	*/
 /*--------------------------------------------------------------------------*/
+.menu--share, .menu--links {
+	color:rgb(231, 186, 18);
+}
 
 @media (max-width: 749px) {
 	.share-menu__toggle {
@@ -487,48 +504,79 @@ ul {
 	border: 1px solid rgba(231, 186, 18, 0.7);
 	background: rgba(29, 34, 43, 0.7);
 }
-btns--box a i {
+.btns--box a i {
 	width: 10px;
 	overflow: hidden;
 	
 }
 .btn--diamond {
-	position: relative;
-	z-index: 0;
-	display: table;
-	width: 30px; height: 30px;
+  -webkit-transform-origin: center;
+          transform-origin: center;
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 30px;
+  height: 30px;
+  text-align: center;
 }
-.btn--diamond:before {
-	content: '';
-	position: absolute;
-	z-index: -1;
-	top:0; left:0;
-	display: block;
-	width: 30px; height: 30px;
-	border: 1px solid;
-	border-color: inherit;
-	border-radius:5px;
-	background: rgba(29, 34, 43, 0.7);
-	transform: rotate(45deg);
+.btn--diamond i {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  line-height: 1;
 }
-.btn--diamond > * {
-	display: table-cell;
-	vertical-align: middle;
-	text-align: center;
-	line-height: 1;
-	font-size: 12px;
-	padding-top: 2px;
-	padding-left: 2px;
-	font-weight: 700;
+.btn--diamond span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right:0; bottom:0;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotate(45deg);
+  border: 2px solid;
+  border-color: inherit;
+  border-radius: 5px;
+  background: rgba(29, 34, 43, 0.7);
+  overflow: hidden;
+}
+.btn--diamond span:before, .btn--diamond span:after {
+  content:'';
+  display: block;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.btn--diamond span:before {
+  background: green;
+  right: 100%;
+  opacity: 1;
+  -webkit-transition: right 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
+  transition: right 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
+}
+.btn--diamond span:after {
+  background: green;
+  left: 100%;
+  opacity: 0;
+  -webkit-transition: left 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
+  transition: left 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
+}
+.btn--diamond:hover span:before {
+  right: 0;
+  opacity: 0;
+}
+.btn--diamond:hover span:after {
+  left: 0;
+  opacity: 1;
 }
 @media (min-width: 750px) {
-	.btn--diamond, .btn--diamond:before {
+	.btn--diamond {
 		width: 45px; height: 45px;
+		font-size: 24px;
 	}
-	.btn--diamond > * {
-		font-size: 18px;
-		padding-top: 4px;
-	}
+	
 }
 /*==========================================================================*/
 /*!	Overlay	*/
@@ -572,15 +620,16 @@ btns--box a i {
 .overlay__share-content {
 	text-align: center;
 	padding: 38px 35px 30px 35px;
+	
 }
 .overlay__content-holder {
 	transform-origin: top;
 	background: rgb(231, 186, 18);
-	border: 1px solid rgb(231, 186, 18);
+	
 }
 .share-content {
 	position: relative;
-	padding: 1px;
+	border: 1px solid rgb(231, 186, 18);
 	background: rgb(231, 186, 18);
 	overflow: hidden;
 	transform-origin: top;
@@ -601,7 +650,6 @@ btns--box a i {
 	position: relative;
 	width: 100%;
 	padding-bottom: 56.25%; /* 16:9 */
-	padding-top: 25px;
 	height: 0;
 }
 
@@ -609,9 +657,11 @@ btns--box a i {
 	position: absolute;
 	top: 0;
 	left: 0;
+	right:0;
+	bottom:0;
 	width: 100%;
 	height: 100%;
-	border: 1px solid rgb(231, 186, 18);
+	border:none;
 	z-index: 0;
 }
 
@@ -621,6 +671,8 @@ btns--box a i {
 	border-color: rgba(231, 186, 18, 0.7);
 }
 .overlay__share {
+	float: right;
+	display: block;
 	position: absolute;
 	bottom:36px; right: 75px;
 }
@@ -637,6 +689,7 @@ btns--box a i {
 		bottom: auto;
 		height: 70vh;
 		overflow: hidden;
+
 	}
 	.overlay__inner {
 		position: relative;
@@ -644,6 +697,7 @@ btns--box a i {
 		float: right;
 		width: 50%;
 		padding: 40px;
+		overflow: hidden;
 	} 
 	.overlay__share-content {
 		width: 100%;
@@ -654,14 +708,15 @@ btns--box a i {
 		max-width: 550px;
 		margin: auto;
 		padding: 0 20px;
-/* 		overflow: scroll; */
+		
 	}
 	.overlay__close {
 		top:35px; right:35px;
 	}
 	.overlay__share {
 		top: 50%;
-		transform: translateY(-30%);
+		bottom: auto;
+		transform: translateY(-50%);
 		right: 35px;
 	}
 	.overlay__share li {
@@ -727,12 +782,17 @@ h1 {
 	bottom: 0;
 	width: 100%;
 	text-align: center;
-	padding: 5px 50px;
+	padding: 5px 20px;
 	border-top:1px solid rgba(34, 203, 0,0.45);
-	background: #000;
+	background: rgba(0, 0, 0, 0.9);
 	z-index: 300;
 	transform: translateY(100%);
 	transition: all 0.25s ease 0s;
+	font-family: "canada-type-gibson",sans-serif;
+	color: rgb(194, 194, 194);
+}
+.legals a:hover {
+	color: #fff;
 }
 .legals.show {
 	transform: translateY(0%);
@@ -744,12 +804,11 @@ h1 {
 	color: rgba(194, 194, 194, 0.45);
 }
 .legals__credits {
-	max-width: 100%;
+	width: 100%;
+	max-width: 870px;
+	margin: 10px 20px 10px 0px;
 	height: auto;
 }
-
-
-
 
 
 
