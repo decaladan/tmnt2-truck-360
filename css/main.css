@@ -681,6 +681,125 @@ ul {
 .legals__close.btn--diamond span:before, .legals__close.btn--diamond span:after {
 	background-color: rgb(194, 194, 194);
 }
+/*--------------------------------------------------------------------------*/
+/*!	EQ button	*/
+/*--------------------------------------------------------------------------*/
+#mute-button {
+	display: block;
+	position: relative;
+	width: 39px; height:37px;
+}
+.eq {
+  position: absolute;
+  top: 10px;
+  z-index: 10;
+  display: block;
+  width: 20px;
+  height: 15px;
+}
+.eq__bar {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  float: left;
+  width: 0;
+  height: 15px;
+  border-left: 2px solid rgb(231, 186, 18);
+  -webkit-transition: height 0.2s ease-out 0.2s;
+  transition: height 0.2s ease-out 0.2s;
+}
+a:hover .eq__bar {
+	border-color: rgb(29, 34, 43);
+}
+.eq__1 {
+  left: 0;
+}
+.eq__2 {
+  left: 4px;
+}
+.eq__3 {
+  left: 8px;
+}
+.eq__4 {
+  left: 12px;
+}
+.eq__5 {
+  left: 16px;
+}
+.eq--on .eq__bar {
+  -webkit-animation-name: eq-play;
+          animation-name: eq-play;
+  -webkit-animation-iteration-count: infinite;
+          animation-iteration-count: infinite;
+  -webkit-animation-timing-function: ease;
+          animation-timing-function: ease;
+  -webkit-animation-fill-mode: both;
+          animation-fill-mode: both;
+}
+.eq--on .eq__1 {
+  -webkit-animation-duration: 0.5s;
+          animation-duration: 0.5s;
+}
+.eq--on .eq__2 {
+  -webkit-animation-duration: 0.4s;
+          animation-duration: 0.4s;
+}
+.eq--on .eq__3 {
+  -webkit-animation-duration: 0.48s;
+          animation-duration: 0.48s;
+}
+.eq--on .eq__4 {
+  -webkit-animation-duration: 0.42s;
+          animation-duration: 0.42s;
+}
+.eq--on .eq__5 {
+  -webkit-animation-duration: 0.46s;
+          animation-duration: 0.46s;
+}
+.eq--off .eq__bar {
+	-webkit-animation-duration: 0.8s;
+     		animation-duration: 0.8s;
+  -webkit-animation-name: eq-stop;
+          animation-name: eq-stop;
+  -webkit-animation-iteration-count: 1;
+          animation-iteration-count: 1;
+  -webkit-animation-fill-mode: forwards;
+          animation-fill-mode: forwards;
+}
+
+@-webkit-keyframes eq-play {
+  0%, 100% {
+    height: 5px;
+  }
+  50% {
+    height: 15px;
+  }
+}
+
+@keyframes eq-play {
+  0%, 100% {
+    height: 5px;
+  }
+  50% {
+    height: 15px;
+  }
+}
+@-webkit-keyframes eq-stop {
+  0% {
+    height: 15px;
+  }
+  100% {
+    height: 3px;
+  }
+}
+@keyframes eq-stop {
+  0% {
+    height: 15px;
+  }
+  100% {
+    height: 3px;
+  }
+}
 /*==========================================================================*/
 /*!	Overlay	*/
 /*==========================================================================*/
