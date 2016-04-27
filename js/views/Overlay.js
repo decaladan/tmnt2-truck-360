@@ -141,10 +141,10 @@ Overlay.prototype = {
 		var tl = new TimelineMax({onComplete:finAni});
 			
 			tl
-				.to('.overlay__inner', 0.25, {alpha:0, ease:Circ.easeInOut}, 'grp1')
-				.set('#loc-close-button', 0.25, {alpha:0, ease:Circ.easeInOut}, 'grp1')
-				.to('#overlay', 0.75, {height:1, ease:Circ.easeInOut})
-				.to('#overlay', 0.75, {width:1, ease:Circ.easeInOut})
+				.to('.overlay__inner', 0.25, {alpha:0, ease:Circ.easeInOut})
+				.to('#loc-close-button', 0.25, {alpha:0, ease:Circ.easeInOut})
+				.to('#overlay', 0.75, {height:'1px', ease:Circ.easeInOut})
+				.to('#overlay', 0.75, {width:'1px', ease:Circ.easeInOut})
 				
 				//RESET
 				.set('#overlay', {clearProps:'all'})
