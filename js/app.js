@@ -177,6 +177,7 @@ var app ={
 	onHideTrailer:function(event){
 		event.preventDefault();
 		//hide trailer screen
+		app.youtubeVideo.stop();
 		var tl = new TimelineMax();
 			tl
 				
@@ -184,10 +185,12 @@ var app ={
 				
 				.to('#loc-youtubeTrailer', 0.75, {height:1, ease:Circ.easeInOut})
 				.to('#loc-youtubeTrailer', 0.75, {width:'0%', ease:Circ.easeInOut})
-				.set('#loc-youtubeTrailer', {display:'none'});
+				.set('#loc-youtubeTrailer', {clearProps:'all'})
+				.to('#loc-yt-vid', {clearProps:'all'});
+				
 				
 		//stop video + mute
-		app.youtubeVideo.stop();
+		
 		app.soundManager.unMute();
 		
 	},
