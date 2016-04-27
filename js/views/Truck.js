@@ -273,7 +273,7 @@ Truck.prototype = {
 				return;
 			}
 			this.video.currentTime = this.info.time;
-			app.soundManager.checkVideoSound(this.info.time,this.info.direction);
+			//app.soundManager.checkVideoSound(this.info.time,this.info.direction);
 			this.renderer.render(this.scene, this.camera);
 		}
 

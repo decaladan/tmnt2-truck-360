@@ -34,19 +34,25 @@ SoundPlayer.prototype = {
 	/*---------------------------------------------------
 		SUPPOSED PUBLIC METHODS
 	--------------------------------------------------*/
+
 	play:function(event){
-		//TODO replace with icon changes
-		this.button.className = "eq--on";
-		app.soundManager.play("music_mp3");
-		this.playing = true;
-		this.dispatcher.dispatch("MUSIC_PLAYING");
+		if(!app.soundManager.muted){
+			//TODO replace with icon changes
+			this.button.className = "eq--on";
+			app.soundManager.play("music_mp3");
+			this.playing = true;
+			this.dispatcher.dispatch("MUSIC_PLAYING");
+		}
+		
 	},
 
 	pause:function(event){
-		this.button.className = "eq--off";
-		app.soundManager.pause("music_mp3");
-		this.playing = false;
-		this.dispatcher.dispatch("MUSIC_PAUSED");
+		if(!app.soundManager.muted){
+			this.button.className = "eq--off";
+			app.soundManager.pause("music_mp3");
+			this.playing = false;
+			this.dispatcher.dispatch("MUSIC_PAUSED");
+		}
 	},
 
 	mute:function(event){
@@ -57,6 +63,18 @@ SoundPlayer.prototype = {
 
 	setVolume:function(val){
 		app.soundManager.volume("music_mp3",val);
+	},
+	
+	forceMute : function(){
+		if(this.playing){
+			this.button.className = "eq--off";
+		}
+	},
+
+	unForceMute : function(){
+		if(this.playing){
+			this.button.className = "eq--on";
+		}
 	},
 
 	/*--------------------------------------------------*/

@@ -148,13 +148,13 @@ var app ={
 
 	onHotSpotClicked:function(event,index){
 	
-		if(index!=8){
-			app.truck.unBindEvents();
-			app.overlay.show(index);
-		}else{
+		if((index==7)||(index ==8)){
 			app.onShowInterior();
 		}
-
+		else{
+			app.truck.unBindEvents();
+			app.overlay.show(index);
+		}
 	}, 
 
 	onOverlayClosed:function(event){
@@ -185,6 +185,7 @@ var app ={
 				.to('#loc-youtubeTrailer', 0.75, {width:'100%', ease:Circ.easeInOut})
 				.from('#loc-youtubeTrailer', 0.75, {height:0, ease:Circ.easeInOut})
 				.to('#loc-yt-vid', 0.75, {alpha:1});
+		app.sound.forceMute();
 		app.soundManager.muteAll();
 	},
 
@@ -202,6 +203,7 @@ var app ={
 				
 		//stop video + mute
 		app.youtubeVideo.stop();
+		app.sound.unForceMute();
 		app.soundManager.unMute();
 		
 	},
@@ -301,8 +303,7 @@ var app ={
 	initTrailer : function(){
 		app.youtubeVideo = new YTVID('loc-yt-vid', data.trailerURL, 640, 360, data.trailerURL, app.onPlayerReady, app.onPlayerStateChange);
 		app.youtubeVideo.add();
-
-		 document.getElementById("loc-trailer-close-button").addEventListener('click', app.onHideTrailer);
+		document.getElementById("loc-trailer-close-button").addEventListener('click', app.onHideTrailer);
 	},
 	
 	getVisisibilityEvent:function(){
