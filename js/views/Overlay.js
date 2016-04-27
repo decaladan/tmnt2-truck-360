@@ -141,23 +141,14 @@ Overlay.prototype = {
 		var tl = new TimelineMax({onComplete:finAni});
 			
 			tl
-				.to('#loc-close-button', 0.25, {scale:0, alpha:0, ease:Circ.easeInOut})
-				.to('#loc-share-tumblr', 0.25, {scale:0, alpha:0, ease:Circ.easeInOut}, 'grp1')
-				.to('#loc-share-facebook', 0.25, {scale:0, alpha:0, ease:Circ.easeInOut}, 'grp1')
-				.to('#loc-share-twitter', 0.25, {scale:0, alpha:0, ease:Circ.easeInOut}, 'grp1')
-				
-				.to('.share-content__cover', 0.5, {scaleY:1, ease:Circ.easeInOut, delay:0.15}, 'grp1')
-				.to('.share-content', 0.5, {scaleY:0, alpha:0, ease:Circ.easeInOut}, 'grp2')
-				
-				.to('#loc-title', 0.25, {y:-20, alpha:0, ease:Circ.easeOut}, 'grp2')
-				.to('#loc-subtitle', 0.25, {y:-20, alpha:0, ease:Circ.easeOut}, 'grp2')
-				.to('.overlay__copy-divider', 0.15, {width:0, ease:Circ.easeOut} , 'grp2')
-				.to('#loc-copy', 0.25, {y:-20, alpha:0, ease:Circ.easeOut} , 'grp2')
-				.to('#overlay', 0.75, {height:1, ease:Circ.easeInOut})
-				.to('#overlay', 0.75, {width:1, ease:Circ.easeInOut})
+				.to('.overlay__inner', 0.25, {alpha:0, ease:Circ.easeInOut})
+				.to('#loc-close-button', 0.25, {alpha:0, ease:Circ.easeInOut})
+				.to('#overlay', 0.75, {height:'1px', ease:Circ.easeInOut})
+				.to('#overlay', 0.75, {width:'1px', ease:Circ.easeInOut})
 				
 				//RESET
 				.set('#overlay', {clearProps:'all'})
+				.set('.overlay__inner', {clearProps:'all'})
 				.set('#loc-subtitle',{clearProps:'all'}, 'reset')
 				.set('#loc-title',{clearProps:'all'}, 'reset')
 				.set('.overlay__copy-divider', {clearProps:'all'}, 'reset')
