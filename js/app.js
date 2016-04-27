@@ -184,7 +184,9 @@ var app ={
 				
 				.to('#loc-youtubeTrailer', 0.75, {width:'100%', ease:Circ.easeInOut})
 				.from('#loc-youtubeTrailer', 0.75, {height:0, ease:Circ.easeInOut})
-				.to('#loc-yt-vid', 0.75, {alpha:1});
+				.set('#loc-youtubeTrailer', {clearProps:'height'})
+				.to('#loc-yt-vid', 0.75, {alpha:1})
+				.from('#loc-trailer-close-button', 0.5, {scale:0, alpha:0, ease:Circ.easeInOut});
 		app.soundManager.muteAll();
 	},
 
@@ -194,12 +196,13 @@ var app ={
 		app.youtubeVideo.stop();
 		var tl = new TimelineMax();
 			tl
-				
-				.to('#loc-yt-vid', 0.75, {alpha:0})
+				.to('#loc-trailer-close-button', 0.5, {scale:0, alpha:0, ease:Circ.easeInOut}, 'grp1')
+				.to('#loc-yt-vid', 0.75, {alpha:0}, 'grp1')
 				
 				.to('#loc-youtubeTrailer', 0.75, {height:1, ease:Circ.easeInOut})
 				.to('#loc-youtubeTrailer', 0.75, {width:'0%', ease:Circ.easeInOut})
 				.set('#loc-youtubeTrailer', {clearProps:'all'})
+				.set('#loc-trailer-close-button', {clearProps:'all'})
 				.to('#loc-yt-vid', {clearProps:'all'});
 				
 				
