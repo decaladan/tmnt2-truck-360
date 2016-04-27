@@ -36,6 +36,8 @@ PreloadView.prototype = {
 
 	onTabTostart:function(event){
 		this.animateOutro();
+		// start music
+		app.initSound();
 	},
 
 	/*--------------------------------------------------*/

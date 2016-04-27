@@ -125,7 +125,7 @@ var app ={
 
 	onAssetsReady:function(event){
 		app.initSoundManager();
-		app.initSound();
+		// app.initSound();
 		app.initVideo();
 		app.initHotSpots();
 		app.initOverlay();

@@ -6,9 +6,9 @@ var settings = {
 	plAnimating : true,
 	olayAnimating : false,
 	language : 'en',
-	music_on:false,
+	music_on:true,
 	music_playing: false,
-	music_volume: 0.009,
+	music_volume: 0.15,
 	music_loop:true,
 	manifest : {
 		path : "",

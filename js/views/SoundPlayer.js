@@ -24,6 +24,7 @@ SoundPlayer.prototype = {
 		this.bindEvents();
 		if(settings.music_on){
 			this.play();
+			this.setVolume(settings.music_volume);
 		} else {
 			console.log('SoundPlayer.js:Music is disabled. Enable in settings.js');
 		}
