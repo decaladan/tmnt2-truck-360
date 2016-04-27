@@ -1,14 +1,14 @@
 // all site functionality settings should reside here. But not the LOCALIZATION options. 
 var settings = {
 	
-	debug : true,
+	debug : false,
 	preloaded : false,
 	plAnimating : true,
 	olayAnimating : false,
 	language : 'en',
 	music_on:true,
 	music_playing: false,
-	music_volume: 0.15,
+	music_volume: 0.05,
 	music_loop:true,
 
 
