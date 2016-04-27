@@ -636,6 +636,11 @@ ul {
   -webkit-transition: right 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
   transition: right 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
 }
+@media (max-width: 749px) {
+	.btn--diamond span:before {
+		display: none;
+	}
+}
 .btn--diamond span:after {
   left: 100%;
   opacity: 0;

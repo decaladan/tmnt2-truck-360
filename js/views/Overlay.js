@@ -76,27 +76,28 @@ Overlay.prototype = {
 				.to('#loc-share-twitter', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.25}, 'grp1')
 				.to('#loc-share-tumblr', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.55}, 'grp1')
 
-				.set('#overlay', {clearProps:'width'}, 'reset')
-				.set('#overlay', {clearProps:'height'}, 'reset')
-				.set('#loc-subtitle',{clearProps:'all'}, 'reset')
-				.set('#loc-title',{clearProps:'all'}, 'reset')
-				.set('.overlay__copy-divider', {clearProps:'all'}, 'reset')
-				.set('#loc-copy', {clearProps:'all'}, 'reset')
-				.set('.share-content', {clearProps:'all'}, 'reset')
-				.set('#loc-close-button', {clearProps:'all'}, 'reset')
-				.set('#loc-share-facebook', {clearProps:'all'}, 'reset')
-				.set('#loc-share-twitter', {clearProps:'all'}, 'reset')
-				.set('#loc-share-tumblr', {clearProps:'all'}, 'reset');
+				
 	},
 
 	insertCopy:function(index){
 		console.log(index, this.title.innerHTML,data.hotspots[index].type);
 		// the title from data.js
 		this.title.innerHTML = data.hotspots[index].title;
+		if (	Detectizr.device.type == "mobile" ) {
+			this.title.style.fontSize = data.hotspots[index].title_fsize_mob;
+		} else if (	Detectizr.device.type == "tablet" ) {
+			this.title.style.fontSize = data.hotspots[index].title_fsize_tab;
+		} else {
+			this.title.style.fontSize = data.hotspots[index].title_fsize_desk;
+		}
+		
+		
 		// the subtitle from data.js
 		this.subtitle.innerHTML = data.hotspots[index].subtitle;
+		this.subtitle.style.fontSize = data.hotspots[index].subtitle_fsize
 		// the copy of the current hotspot
 		this.copy.innerHTML = data.hotspots[index].copy;
+		this.copy.style.fontSize = data.hotspots[index].copy_fsize;
 		// check type of content
 		if(data.hotspots[index].type === 'photo'){
 			// the image/gif/video to be shared
@@ -154,7 +155,18 @@ Overlay.prototype = {
 				.to('#loc-copy', 0.25, {y:-20, alpha:0, ease:Circ.easeOut} , 'grp2')
 				.to('#overlay', 0.75, {height:1, ease:Circ.easeInOut})
 				.to('#overlay', 0.75, {width:1, ease:Circ.easeInOut})
-				.set('#overlay', {clearProps:'all'});
+				
+				//RESET
+				.set('#overlay', {clearProps:'all'})
+				.set('#loc-subtitle',{clearProps:'all'}, 'reset')
+				.set('#loc-title',{clearProps:'all'}, 'reset')
+				.set('.overlay__copy-divider', {clearProps:'all'}, 'reset')
+				.set('#loc-copy', {clearProps:'all'}, 'reset')
+				.set('.share-content', {clearProps:'all'}, 'reset')
+				.set('#loc-close-button', {clearProps:'all'}, 'reset')
+				.set('#loc-share-facebook', {clearProps:'all'}, 'reset')
+				.set('#loc-share-twitter', {clearProps:'all'}, 'reset')
+				.set('#loc-share-tumblr', {clearProps:'all'}, 'reset');
 	},
 
 	/*---------------------------------------------------
