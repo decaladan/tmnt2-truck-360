@@ -3,8 +3,8 @@
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-        <title>Teenage Mutant Ninja Turtles: Out of the Shadows | In Cinemas June 3rd 2016</title>
-        <meta name="description" content="Official site for Teenage Mutant Ninja Turtles: Out Of The Shadows. IN CINEMAS JUNE 3">
+        <title>Teenage Mutant Ninja Turtles: Out of the Shadows | In Cinemas MAY 30thrd 2016</title>
+        <meta name="description" content="Official site for Teenage Mutant Ninja Turtles: Out Of The Shadows. IN CINEMAS MAY 30th">
         
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
         <meta name="HandheldFriendly" content="true">
@@ -14,7 +14,7 @@
         <!-- Facebook -->
         <meta property="og:title" content="Teenage Mutant Ninja Turtles: Out of the Shadows"/>
         <meta property="og:type" content="video.movie"/>
-        <meta property="og:site_name" content="Official site for Teenage Mutant Ninja Turtles: Out Of The Shadows. IN CINEMAS JUNE 3"/>
+        <meta property="og:site_name" content="Official site for Teenage Mutant Ninja Turtles: Out Of The Shadows. IN CINEMAS MAY 30th"/>
         <meta property="og:url" content=""/>
         <meta property="og:description" content="The Turtles return to save the city from a dangerous threat."/>
         <meta property="og:image" content="img/social/shareimage.jpg"/>
@@ -24,7 +24,7 @@
         <meta name="twitter:site" content="Teenage Mutant Ninja Turtles: Out of the Shadows" />
         <meta name="twitter:url" content="">
         <meta name="twitter:title" content="Teenage Mutant Ninja Turtles: Out of the Shadows">
-        <meta name="twitter:description" content="Official site for Teenage Mutant Ninja Turtles: Out Of The Shadows. IN CINEMAS JUNE 3">
+        <meta name="twitter:description" content="Official site for Teenage Mutant Ninja Turtles: Out Of The Shadows. IN CINEMAS MAY 30th">
         <meta name="twitter:image" content="img/social/shareimage.jpg">
 
         <!-- Mobile Icons -->
@@ -135,44 +135,46 @@
 					
 					
 					
-					<ul class="menu menu--horizontal menu--links btns btns--box">
-						<li><a id="loc-trailer" href="" target="_blank"><span>BOOK TICKETS</span></a></li>
-						<li><a id="loc-book_tickets" href="" target="_blank"><span>TRAILER</span></a></li>
-					</ul>
+					<ul id="loc-menu_main" class="menu menu--horizontal menu--links btns btns--box">
+						<li><a id="loc-trailer" href="" target="_blank"><span>BOOK TICKETS</span></a></li><!--
+						--><li><a id="loc-book_tickets" href="" target="_blank"><span>TRAILER</span></a></li>
+					</ul><!--
 					
 					
 					
-					<ul class="menu menu--horizontal menu--share btns btns--box mob-active">
+					--><ul id="loc-share_menu" class="menu menu--horizontal menu--share btns btns--box mob-active">
 						<li class="share-menu">
 							<a class="share-menu__toggle show-mob" id="socialToggle" href="#"><i class="icon-share2"></i></a>
-							<ul id="shareMenuShelf" class="share-menu__shelf">
-								<li class="share-menu__link">
-									<a id="loc-socFacebook" href="#" target="_blank">
-										<i class="icon-facebook"></i></a></li>
-								<li class="share-menu__link">
-									<a id="loc-socTwitter" href="#" target="_blank">
-										<i class="icon-twitter"></i></a></li>
-								<li class="share-menu__link">
-									<a id="loc-socInsta" href="#" target="_blank">
-										<i class="icon-instagram"></i></a></li>
-								<li class="share-menu__link">
-									<a id="loc-socGoogle" href="#" target="_blank">
-										<i class="icon-google-plus"></i></a></li>
-								<li class="share-menu__link">
-									<a id="loc-socYoutube" href="#" target="_blank">
-										<i class="icon-youtube"></i></a></li>
-							</ul>
+							<ul id="shareMenuShelf" class="share-menu__shelf btns--box">
+							
+							</ul><!--
 						
-						</li>
+						--></li><!--
 						
-						<li><a id="mute-button" href="#"><i class="icon-facebook"></i></a></li>
+						--><li class="share-menu"><a id="mute-button" href="#" class="eq--off">
+								<div class="eq" >
+									<div class="eq__bar eq__1"></div>
+									<div class="eq__bar eq__2"></div>
+									<div class="eq__bar eq__3"></div>
+									<div class="eq__bar eq__4"></div>
+									<div class="eq__bar eq__5"></div>
+								</div>
+							</a></li>
 					</ul>
 					
 				</nav>
 				
-				<div id="loc-youtubeTrailer">
-					<div id="loc-yt-holder"></div>
-					<div id="ytClose" style="width: 30px;height: 30px;background-color: white;"> close</div>
+
+				<div id="loc-youtubeTrailer" class="overlay overlay--trailer">
+					<div class="overlay__inner">
+						<div class="overlay__trailer">
+							<div id="loc-yt-vid"></div>
+						</div>
+					</div>
+					<a href="#" id="loc-trailer-close-button" class="overlay__close btn btn--diamond">
+						<span></span><i class="icon-cross"></i>
+					</a>
+
 				</div>
 				
 				
@@ -225,7 +227,7 @@
 					
 					
 					<a href="#" id="loc-close-button" class="overlay__close btn btn--diamond">
-						<span></span><i>X</i>
+						<span></span><i class="icon-cross"></i>
 					</a>
 					
 					
@@ -236,17 +238,17 @@
 						<ul class="menu menu--horizontal menu--links btns btns--box">
 							<li>
 								<a id="loc-release_dates" href="" target="_blank">
-									<img class="footer__regions" src="img/intl/intl_flags.png" alt="intl_flags">
+									<span><img class="footer__regions" src="img/intl/intl_flags.png" alt="intl_flags"></span>
 								</a>
-							</li>
-							<li>
-								<a id="loc-legal" href="#">legals</a>
+							</li><!--
+							--><li>
+								<a id="loc-legal" href="#"><span>legals</span></a>
 							</li>
 						</ul>
 					</nav>
 				
 				<footer id="legalsSlider" class="legals no-select">
-					<div id="legalsClose" class="legals__close btn btn--diamond"><span>X</span></div>
+					<div id="legalsClose" class="legals__close btn btn--diamond"><span></span><i class="icon-cross"></i></div>
 					<img id="loc-legal-credits" src="img/logos/credits.png" class="legals__credits" alt="" />
 					<ul id="loc-legal-menu" class="menu menu--legals">
 					</ul>
@@ -295,7 +297,7 @@
         <script src="js/vendor/jquery-1.12.2.min.js"></script>
         <!-- REMOVES DELAY FROM IOS -->
         <script src="js/vendor/fastclick.js"></script>
-         <!-- REMOVES DELAY FROM IOS -->
+        <!-- REMOVES DELAY FROM IOS -->
         <script src="js/vendor/three.min.js"></script>
         <script src="js/vendor/DeviceOrientationControls.js"></script>
         

@@ -6,10 +6,10 @@ var app ={
 	state : 0,
 
 	/*---------------------------------------------------
-	  INITIALIZER
-	  --------------------------------------------------*/
+		INITIALIZER
+	--------------------------------------------------*/
 	init:function(){
-		app.trailerBtn  = document.getElementById("loc-trailer");
+		app.trailerBtn = document.getElementById("loc-trailer");
 		FastClick.attach(document.body);
 		app.initPreload();
 		app.initLocalisation();
@@ -19,29 +19,42 @@ var app ={
 	initLocalisation: function(){
 		// tap to start
 		document.getElementById('tabToStart').innerHTML = (data.ui.tap_to_start);
+		document.getElementById('tabToStart').style.fontSize = (data.ui.tap_to_start_fsize);
 
 		//key art
 		document.getElementById('loc-keyart').src = data.nav.keyart;
-		document.getElementById('loc-release').innerHTML = data.nav.release_date;
+		document.getElementById('loc-release').innerHTML = data.nav.release_date.text;
+		document.getElementById('loc-release').style.fontSize = data.nav.release_date.fsize;
 
 		// trailer button
-		if(data.nav.show_trailer_button){
-			document.getElementById('loc-trailer').innerHTML = (data.nav.trailer);
+		if(data.nav.trailer.show){
+			document.getElementById('loc-trailer').innerHTML = ('<span>'+data.nav.trailer.text+'</span>');
+			document.getElementById('loc-trailer').style.fontsize = data.nav.trailer.fsize;
 		} else {
 			document.getElementById('loc-trailer').style.display = 'none';
 		}
 		
 		// book tickets 
-		if(data.nav.show_book_ticket_button){
-			document.getElementById('loc-book_tickets').innerHTML = (data.nav.book_tickets);
-			document.getElementById('loc-book_tickets').href = (data.nav.book_tickets_url);
+		if(data.nav.book_tickets.show){
+			document.getElementById('loc-book_tickets').innerHTML = ('<span>'+data.nav.book_tickets.text+'</span>');
+			document.getElementById('loc-book_tickets').href = (data.nav.book_tickets.url);
+			document.getElementById('loc-book_tickets').style.fontSize = data.nav.book_tickets.fsize;
 		} else {
 			document.getElementById('loc-book_tickets').style.display = 'none';
 		}
-
+		
+		//Social Menu 
+			
+			for ( i=0; i < data.nav.social_links.length; i++) {
+				if (data.nav.social_links[i].link_show) {
+					document.getElementById('shareMenuShelf').innerHTML += '<li class="share-menu__link"><a href="'+data.nav.social_links[i].link_url+'" target="_blank"><i class="'+data.nav.social_links[i].link_icon+'"></i></a></li>';
+				}
+			}
+		
 		// legal button
-		if(data.footer.show_legal_button){
-			document.getElementById('loc-legal').innerHTML = data.footer.legal;
+		if(data.footer.legals.show){
+			document.getElementById('loc-legal').innerHTML = '<span>'+data.footer.legals.text+'</span>';
+			document.getElementById('loc-legal').style.fontSize = data.footer.legals.fsize;
 		} else {
 			document.getElementById('loc-legal').style.display = 'none';
 		}
@@ -54,7 +67,7 @@ var app ={
 			
 			
 			if (data.footer.legal_links[i].link_show) {
-				document.getElementById('loc-legal-menu').innerHTML += '<li><a href="'+data.footer.legal_links[i].link_url+'" target="_blank">'+data.footer.legal_links[i].link_text+'</a></li>';
+				document.getElementById('loc-legal-menu').innerHTML += '<li><a href="'+data.footer.legal_links[i].link_url+'" target="_blank" style="font-size:'+data.footer.legal_links[i].fsize+';" >'+data.footer.legal_links[i].link_text+'</a></li>';
 			}
 		}
 
@@ -163,16 +176,32 @@ var app ={
 		event.preventDefault();
 
 		if(!app.youtubeVideo) app.initTrailer();
-		document.getElementById("loc-youtubeTrailer").style.display = 'block';
+		
+		var tl = new TimelineMax();
+			tl
+				.set('#loc-youtubeTrailer', {display:'block', width:'1px'}, 'setup')
+				.set('#loc-yt-vid', {alpha:0}, 'setup')
+				
+				.to('#loc-youtubeTrailer', 0.75, {width:'100%', ease:Circ.easeInOut})
+				.from('#loc-youtubeTrailer', 0.75, {height:0, ease:Circ.easeInOut})
+				.to('#loc-yt-vid', 0.75, {alpha:1});
 		app.soundManager.muteAll();
 	},
 
 	onHideTrailer:function(event){
 		event.preventDefault();
 		//hide trailer screen
-		document.getElementById("loc-youtubeTrailer").style.display = 'none';
+		var tl = new TimelineMax();
+			tl
+				
+				.to('#loc-yt-vid', 0.75, {alpha:0})
+				
+				.to('#loc-youtubeTrailer', 0.75, {height:1, ease:Circ.easeInOut})
+				.to('#loc-youtubeTrailer', 0.75, {width:'0%', ease:Circ.easeInOut})
+				.set('#loc-youtubeTrailer', {display:'none'});
+				
 		//stop video + mute
-		app.youtubeVideo.restart();
+		app.youtubeVideo.stop();
 		app.soundManager.unMute();
 		
 	},
@@ -270,24 +299,25 @@ var app ={
 	},
 	
 	initTrailer : function(){
-		app.youtubeVideo = new YTVID('loc-yt-holder', data.trailerURL, 640, 360, data.trailerURL, app.onPlayerReady, app.onPlayerStateChange);
+		app.youtubeVideo = new YTVID('loc-yt-vid', data.trailerURL, 640, 360, data.trailerURL, app.onPlayerReady, app.onPlayerStateChange);
 		app.youtubeVideo.add();
-		document.getElementById("ytClose").addEventListener('click', app.onHideTrailer);
+
+		 document.getElementById("loc-trailer-close-button").addEventListener('click', app.onHideTrailer);
 	},
 	
 	getVisisibilityEvent:function(){
 		if (typeof document.hidden !== "undefined") {
-		    app.hidden = "hidden";
-		    app.visibilityChange = "visibilitychange";
+			app.hidden = "hidden";
+			app.visibilityChange = "visibilitychange";
 		} else if (typeof document.mozHidden !== "undefined") {
-		    app.hidden = "mozHidden";
-		    app.visibilityChange = "mozvisibilitychange";
+			app.hidden = "mozHidden";
+			app.visibilityChange = "mozvisibilitychange";
 		} else if (typeof document.msHidden !== "undefined") {
-		    app.hidden = "msHidden";
-		    app.visibilityChange = "msvisibilitychange";
+			app.hidden = "msHidden";
+			app.visibilityChange = "msvisibilitychange";
 		} else if (typeof document.webkitHidden !== "undefined") {
-		    app.hidden = "webkitHidden";
-		    app.visibilityChange = "webkitvisibilitychange";
+			app.hidden = "webkitHidden";
+			app.visibilityChange = "webkitvisibilitychange";
 		}
 	},
 	
@@ -350,10 +380,10 @@ var app ={
 window.onload = app.init;
 
 Function.prototype.bind = function(scope) {
-    var _function = this;
+	var _function = this;
 
-    return function() {
-        return _function.apply(scope, arguments);
-    };
+	return function() {
+		return _function.apply(scope, arguments);
+	};
 
 };

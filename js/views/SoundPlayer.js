@@ -24,6 +24,7 @@ SoundPlayer.prototype = {
 		this.bindEvents();
 		if(settings.music_on){
 			this.play();
+			this.setVolume(settings.music_volume);
 		} else {
 			console.log('SoundPlayer.js:Music is disabled. Enable in settings.js');
 		}
@@ -35,21 +36,21 @@ SoundPlayer.prototype = {
 	--------------------------------------------------*/
 	play:function(event){
 		//TODO replace with icon changes
-		this.button.innerHTML = "sound on";
+		this.button.className = "eq--on";
 		app.soundManager.play("music_mp3");
 		this.playing = true;
 		this.dispatcher.dispatch("MUSIC_PLAYING");
 	},
 
 	pause:function(event){
-		this.button.innerHTML = "sound paused";
+		this.button.className = "eq--off";
 		app.soundManager.pause("music_mp3");
 		this.playing = false;
 		this.dispatcher.dispatch("MUSIC_PAUSED");
 	},
 
 	mute:function(event){
-		this.button.innerHTML = "sound muted";
+		this.button.className = "eq--off";
 		this.player.mute();
 		this.dispatcher.dispatch("MUSIC_MUTED");
 	},

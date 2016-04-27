@@ -25,8 +25,8 @@ YTVID = function(containerID, id, width, height,list, onPlayerReady, onPlayerSta
     if(list){
         this.playerVars.listType = "playlist";
         this.playerVars.list =  this.id;
-    };
-    this.player;
+    }
+    
     this.ready = false;
 };
 
@@ -40,8 +40,10 @@ YTVID.prototype = {
 
         this.player = new YT.Player(this.containerID, {
 
+/*
             height: this.height,
             width: this.width,
+*/
 
             videoId: this.id,
 
