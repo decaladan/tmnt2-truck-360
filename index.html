@@ -164,8 +164,15 @@
 					
 				</nav>
 				
-				<div id="loc-youtubeTrailer">
-					<div id="loc-yt-holder"></div>
+				<div id="loc-youtubeTrailer" class="overlay overlay--trailer">
+					<div class="overlay__inner">
+						<div class="overlay__trailer">
+							<div id="loc-yt-vid"></div>
+						</div>
+					</div>
+					<a href="#" id="loc-trailer-close-button" class="overlay__close btn btn--diamond">
+						<span></span><i class="icon-cross"></i>
+					</a>
 				</div>
 				
 				
@@ -288,7 +295,7 @@
         <script src="js/vendor/jquery-1.12.2.min.js"></script>
         <!-- REMOVES DELAY FROM IOS -->
         <script src="js/vendor/fastclick.js"></script>
-         <!-- REMOVES DELAY FROM IOS -->
+        <!-- REMOVES DELAY FROM IOS -->
         <script src="js/vendor/three.min.js"></script>
         
         <!-- Audio -->

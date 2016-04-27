@@ -19,6 +19,7 @@ var app ={
 	initLocalisation: function(){
 		// tap to start
 		document.getElementById('tabToStart').innerHTML = (data.ui.tap_to_start);
+		document.getElementById('tabToStart').style.fontSize = (data.ui.tap_to_start_fsize);
 
 		//key art
 		document.getElementById('loc-keyart').src = data.nav.keyart;
@@ -161,16 +162,32 @@ var app ={
 		event.preventDefault();
 
 		if(!app.youtubeVideo) app.initTrailer();
-		document.getElementById("loc-youtubeTrailer").style.display = 'block';
+		
+		var tl = new TimelineMax();
+			tl
+				.set('#loc-youtubeTrailer', {display:'block', width:'1px'}, 'setup')
+				.set('#loc-yt-vid', {alpha:0}, 'setup')
+				
+				.to('#loc-youtubeTrailer', 0.75, {width:'100%', ease:Circ.easeInOut})
+				.from('#loc-youtubeTrailer', 0.75, {height:0, ease:Circ.easeInOut})
+				.to('#loc-yt-vid', 0.75, {alpha:1});
 		app.soundManager.muteAll();
 	},
 
 	onHideTrailer:function(event){
 		event.preventDefault();
 		//hide trailer screen
-		document.getElementById("loc-youtubeTrailer").style.display = 'none';
+		var tl = new TimelineMax();
+			tl
+				
+				.to('#loc-yt-vid', 0.75, {alpha:0})
+				
+				.to('#loc-youtubeTrailer', 0.75, {height:1, ease:Circ.easeInOut})
+				.to('#loc-youtubeTrailer', 0.75, {width:'0%', ease:Circ.easeInOut})
+				.set('#loc-youtubeTrailer', {display:'none'});
+				
 		//stop video + mute
-		app.youtubeVideo.restart();
+		app.youtubeVideo.stop();
 		app.soundManager.unMute();
 		
 	},
@@ -226,9 +243,9 @@ var app ={
 	},
 	
 	initTrailer : function(){
-		app.youtubeVideo = new YTVID('loc-yt-holder', data.trailerURL, 640, 360, data.trailerURL, app.onPlayerReady, app.onPlayerStateChange);
+		app.youtubeVideo = new YTVID('loc-yt-vid', data.trailerURL, 640, 360, data.trailerURL, app.onPlayerReady, app.onPlayerStateChange);
 		app.youtubeVideo.add();
-		// document.getElementById("loc-close-btn").addEventListener('click', app.onHideTrailer);
+		 document.getElementById("loc-trailer-close-button").addEventListener('click', app.onHideTrailer);
 	},
 	
 	getVisisibilityEvent:function(){

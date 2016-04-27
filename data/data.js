@@ -21,7 +21,8 @@ var data = {
 		twitter_hashtag : 'TMNT2',
 	},
 	ui:{
-		tap_to_start:'CLICK TO START'
+		tap_to_start:'CLICK TO START',
+		tap_to_start_fsize:'18px',
 	},
 	nav:{
 		trailer: {

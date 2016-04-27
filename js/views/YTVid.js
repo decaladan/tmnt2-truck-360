@@ -40,8 +40,10 @@ YTVID.prototype = {
 
         this.player = new YT.Player(this.containerID, {
 
+/*
             height: this.height,
             width: this.width,
+*/
 
             videoId: this.id,
 
