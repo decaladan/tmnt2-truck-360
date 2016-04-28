@@ -23,6 +23,7 @@ var data = {
 	ui:{
 		tap_to_start:'CLICK TO START',
 		tap_to_start_fsize:'18px',
+		orientation_lock:'TURN YOUR PHONE!',
 	},
 	nav:{
 		trailer: {

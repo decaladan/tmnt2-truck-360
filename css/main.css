@@ -376,6 +376,49 @@ html, body {
 .preloader__cta:hover .cta__bracket--right {
 	right:4px
 }
+
+/*==========================================================================*/
+/*!	Orientation Lock	*/
+/*==========================================================================*/
+.orientation-lock {
+	display: none;
+	position: absolute;
+	top:0; right:0; bottom:0; left:0;
+	background: #000;
+	z-index: 999;	
+	color: #fff;
+	font-family: "orbitron",sans-serif;
+	font-size: 18px;
+	text-align: center;
+}
+html.orient-lock .orientation-lock {
+	display: block;
+}
+.orientation-lock:before {
+	content:'';
+	position: absolute;
+	top:20px; right:20px; bottom:20px; left:20px;
+	border: 1px solid;
+	
+	border-color: rgba(25, 38, 19,0.75);
+	background-color: rgba(25, 38, 19, 0.30);
+	background-image:url('../img/keyart/pattern.png');
+	background-position: center center;
+	background-size: 6px;
+	background-repeat: repeat;
+	
+}
+.orientation-lock p {
+	position: absolute;
+	top:50%; left:50%;
+	transform: translate(-50%, -50%);
+}
+.orientation-lock p img {
+	display: inline-block;
+	width: 150px;
+	height: auto;
+}
+
 /*==========================================================================*/
 /*!	Menus	*/
 /*==========================================================================*/
