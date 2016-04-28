@@ -159,14 +159,14 @@ Truck.prototype = {
 	},
 	orientationchange : function(){
 		if(this.ready) this.resize();
-	},	
+	},
 	
 	onVideoReady:function(){
 		this.ready = true;
 		this.video = this.videoTexture.video;
-		this.initGL()
+		this.initGL();
 		this.bindEvents();
-		this.dispatcher.dispatch("VIDEO_READY")
+		this.dispatcher.dispatch("VIDEO_READY");
 	},
 
 	/*---------------------------------------------------

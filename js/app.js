@@ -251,26 +251,24 @@ var app ={
 			size = settings.resolutionMobile;
 		}
 
-		if (Detectizr.browser.name  == "chrome"){
+		if (Detectizr.browser.name === "chrome"){
 			settings.videoType = settings.videoTypeChrome;
 			type = ".webm";
-		} 
+		}
 		else{
 			settings.videoType = settings.videoTypeOthers;
 			type = ".mp4";
-		} 
+		}
 
 		settings.manifest.manifest[0].src += size + type;
-		settings.manifest.manifest[1].src += size + ".mp4"
-		console.log(settings.manifest.manifest[1].src)
-
+		settings.manifest.manifest[1].src += size + ".mp4";
 	},
 
 	initTruck : function(){
 		app.truck = new Truck(settings.videoData,app.container);
 		app.truck.src = app.preloader.getAsset("video360").src;
 		app.truck.type = settings.manifest.manifest[0].type;
-	    app.truck.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
+		app.truck.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
 		app.truck.init();
 	},
 	
@@ -354,8 +352,8 @@ var app ={
 	},
 
 	/*---------------------------------------------------
-	  RENDER
-	  --------------------------------------------------*/
+	RENDER
+	--------------------------------------------------*/
 	
 	animate:function (){
 		settings.fps.now = Date.now();
@@ -374,9 +372,6 @@ var app ={
 		}
 		requestAnimationFrame(app.animate);
 	},
-
-	/*--------------------------------------------*/ 
-
 };
 
 window.onload = app.init;
