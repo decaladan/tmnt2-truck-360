@@ -1216,8 +1216,7 @@ transform: rotate(-90deg);
   fill: none;
   stroke: rgba(231, 186, 18, 0.2);
   stroke-dasharray: 1181.23884;
-  -webkit-transition: stroke-dashoffset 0.2s linear;
-  transition: stroke-dashoffset 0.2s linear;
+
 }
 .loader__guage circle {
   fill: none;

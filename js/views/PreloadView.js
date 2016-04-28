@@ -61,10 +61,8 @@ PreloadView.prototype = {
 	intro:function(){
 		$(this.view).find("#loadBar").attr('data-percent', Math.floor(0));
 		var tl = new TimelineMax({onComplete:this.onIntroComplete.bind(this)});
-		tl	
-			.set('.preloader__bkg', {width:1, height:1})
+		tl.set('.preloader__bkg', {width:1, height:1})
 			.to('.preloader__frame', 0.1, {alpha:1})
-			
 			.to('.preloader__bkg', 1.0, {width:'100%', ease:Circ.easeInOut})
 			.to('.preloader__bkg', 1.0, {height:'100%', ease:Circ.easeInOut})
 			.from('.preloader__loader', 0.75, {scale:0, ease:Circ.easeInOut}, 'grp-1')

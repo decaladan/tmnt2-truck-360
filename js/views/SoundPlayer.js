@@ -64,7 +64,8 @@ SoundPlayer.prototype = {
 	setVolume:function(val){
 		app.soundManager.volume("music_mp3",val);
 	},
-	
+	/////////////////////////////////////
+	//*used when trailer is displayed
 	forceMute : function(){
 		if(this.playing){
 			this.button.className = "eq--off";
