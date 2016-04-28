@@ -169,14 +169,15 @@ Truck.prototype = {
 
 	orientationchange : function(){
 		if(this.ready) this.resize();
-	},	
+	},
 	
 	onVideoReady:function(){
 		this.ready = true;
 		this.video = this.videoTexture.video;
-		this.initGL()
+		this.initGL();
 		this.bindEvents();
 		this.dispatcher.dispatch("VIDEO_READY");
+
 	},
 
 	onAnimationVideoReady : function(event){
@@ -185,7 +186,7 @@ Truck.prototype = {
 		this.calculateVisibleRegion();
 		this.videoAnimation = true;
 		app.soundManager.play(this.currentHotspotData.sound);
-		this.animationPlane.material.map.image.play()
+		this.animationPlane.material.map.image.play();
 	},
 
 	onAnimationVideoEnded : function(){

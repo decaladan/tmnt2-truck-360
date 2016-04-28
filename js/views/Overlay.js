@@ -74,9 +74,7 @@ Overlay.prototype = {
 				.to('#loc-close-button', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:0.75}, 'grp1')
 				.to('#loc-share-facebook', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1}, 'grp1')
 				.to('#loc-share-twitter', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.25}, 'grp1')
-				.to('#loc-share-tumblr', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.55}, 'grp1')
-
-				
+				.to('#loc-share-tumblr', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.55}, 'grp1');
 	},
 
 	insertCopy:function(index){
@@ -94,10 +92,16 @@ Overlay.prototype = {
 		
 		// the subtitle from data.js
 		this.subtitle.innerHTML = data.hotspots[index].subtitle;
-		this.subtitle.style.fontSize = data.hotspots[index].subtitle_fsize
+		this.subtitle.style.fontSize = data.hotspots[index].subtitle_fsize;
 		// the copy of the current hotspot
 		this.copy.innerHTML = data.hotspots[index].copy;
-		this.copy.style.fontSize = data.hotspots[index].copy_fsize;
+		if (	Detectizr.device.type == "mobile" ) {
+			this.copy.style.fontSize = data.hotspots[index].copy_fsize_mob;
+		} else {
+			this.copy.style.fontSize = data.hotspots[index].copy_fsize_desk;
+		}
+		
+		
 		// check type of content
 		if(data.hotspots[index].type === 'photo'){
 			// the image/gif/video to be shared

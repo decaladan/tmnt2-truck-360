@@ -20,7 +20,10 @@ var app ={
 		// tap to start
 		document.getElementById('tabToStart').innerHTML = (data.ui.tap_to_start);
 		document.getElementById('tabToStart').style.fontSize = (data.ui.tap_to_start_fsize);
-
+		
+		//Orientation Lock
+		document.getElementById('loc-orientation-lock').innerHTML = (data.ui.orientation_lock);
+		
 		//key art
 		document.getElementById('loc-keyart').src = data.nav.keyart;
 		document.getElementById('loc-release').innerHTML = data.nav.release_date.text;
@@ -111,6 +114,9 @@ var app ={
 	EVENT HANDLERS
 	--------------------------------------------------*/
 	onAssetsReady:function(event){
+		if (Detectizr.device.type === "mobile") {
+			app.orientationLock();
+		}
 		app.initSoundManager();
 		app.initSound();
 		app.initInterior();
@@ -143,6 +149,9 @@ var app ={
 	onOrientationChange : function(event){
 		app.truck.orientationchange();
 		app.interior.orientationchange();
+		if (Detectizr.device.type === "mobile") {
+			app.orientationLock();
+		}
 	},
 
 	onHotSpotClicked:function(event,data){
@@ -254,24 +263,24 @@ var app ={
 		if( (Detectizr.browser.name  === "chrome") && ( Detectizr.os != "ios") ){
 			settings.videoType = settings.videoTypeOthers;
 			type = ".webm";
-		} 
+		}
 		else{
 			settings.videoType = settings.videoTypeOthers;
 			type = ".mp4";
-		} 
+		}
 
 		settings.manifest.manifest[0].src += size + type;
-		settings.manifest.manifest[1].src += size + ".mp4"
-		console.log(settings.manifest.manifest[1].src)
-
+		settings.manifest.manifest[1].src += size + ".mp4";
 	},
-
+	
 	initTruck : function(){
 		app.truck = new Truck(settings.videoData,app.container);
 		app.truck.src = app.preloader.getAsset("video360").src;
 		app.truck.type = settings.manifest.manifest[0].type;
+
 	    app.truck.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
 	    app.truck.dispatcher.addEventlistener("ANIMATION_COMPLETE",app.onExteriorAnimationDone);
+
 		app.truck.init();
 	},
 	
@@ -332,6 +341,17 @@ var app ={
 		$('#legalsSlider').toggleClass('show');
 	},
 	
+	orientationLock:function() {
+		
+		if (window.orientation === 0) {
+			$('html').removeClass('orient-lock');
+		} else {
+			$('html').addClass('orient-lock');
+		}
+		
+		
+	},
+	
 	bindEvents:function(){
 		app.getVisisibilityEvent();
 		
@@ -355,8 +375,8 @@ var app ={
 	},
 
 	/*---------------------------------------------------
-	  RENDER
-	  --------------------------------------------------*/
+	RENDER
+	--------------------------------------------------*/
 	
 	animate:function (){
 		settings.fps.now = Date.now();
@@ -375,9 +395,6 @@ var app ={
 		}
 		requestAnimationFrame(app.animate);
 	},
-
-	/*--------------------------------------------*/ 
-
 };
 
 window.onload = app.init;

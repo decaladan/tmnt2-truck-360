@@ -19,16 +19,19 @@ gulp.task('test', function(){
 });
 
 gulp.task('lint', function() {
-  return gulp.src(['js/views/Dispatcher.js',
-					'js/views/AssetManager.js',
-					'js/views/SoundManager.js',
-					'js/views/PreloadView.js',
-					'js/views/YTVid.js',
-					'js/views/Video.js',
-					'js/views/Hotspots.js',
-					'js/views/Overlay.js',
-					'js/views/SoundPlayer.js',
-					'js/app.js'])
+  return gulp.src([
+				"js/views/Dispatcher.js",
+				"js/views/AssetManager.js",
+				"js/views/SoundManager.js",
+				"js/views/PreloadView.js",
+				"js/views/YTVid.js",
+				"js/views/Video5.js",
+				"js/views/Truck.js",
+				"js/views/Interior.js",
+				"js/views/Hotspots.js",
+				"js/views/Overlay.js",
+				"js/views/SoundPlayer.js",
+				"js/app.js"])
     .pipe(jshint())
     .pipe(jshint.reporter(stylish));
 });
@@ -40,21 +43,22 @@ gulp.task('concatScripts', function() {
 					'js/vendor/fastclick.js',
 					'js/vendor/three.min.js',
 					'js/vendor/howler.js',
-					'js/vendor/slick.js',
 					'js/vendor/stats.min.js',
 					'js/vendor/TweenMax.min.js',
 					'js/vendor/detectizr.min.js',
 					'js/vendor/preloadjs-0.6.2.min.js',
-					'js/views/Dispatcher.js',
-					'js/views/AssetManager.js',
-					'js/views/SoundManager.js',
-					'js/views/PreloadView.js',
-					'js/views/YTVid.js',
-					'js/views/Video.js',
-					'js/views/Hotspots.js',
-					'js/views/Overlay.js',
-					'js/views/SoundPlayer.js',
-					'js/app.js', ])
+					"js/views/Dispatcher.js",
+					"js/views/AssetManager.js",
+					"js/views/SoundManager.js",
+					"js/views/PreloadView.js",
+					"js/views/YTVid.js",
+					"js/views/Video5.js",
+					"js/views/Truck.js",
+					"js/views/Interior.js",
+					"js/views/Hotspots.js",
+					"js/views/Overlay.js",
+					"js/views/SoundPlayer.js",
+					"js/app.js", ])
     .pipe(maps.init())
     .pipe(concat('all.js'))
     .pipe(maps.write('./'))
@@ -77,6 +81,7 @@ gulp.task("build", ['minifyScripts'], function() {
   return gulp.src([
     'index.html',
     'favicon.ico',
+    'fonts/**',
     'css/**',
     'data/**',
     'img/**',
