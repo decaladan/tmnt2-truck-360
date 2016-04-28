@@ -79,13 +79,17 @@
 
 			<div class="viewport">
 				
+<!--=======================================================================-->
+<!--! Preloader 	-->
+<!--=======================================================================-->
+
 				<div id="preloader" class="preloader">
 					
-					<div class="preloader__frame"><!--##-->
+					<div class="preloader__frame">
 						
 						<div class="preloader__bkg"></div>
 					
-						<figure class="preloader__group"><!--##-->
+						<figure class="preloader__group">
 							
 							<div class="preloader__loader ">
 								<svg id="loadBar" class="loader" data-percent="0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="402" height="402">
@@ -120,38 +124,43 @@
 						</figure>
 					</div>
 					
-					
-					
-					
-					
-				</div>
-				
+				<!--//#preloader--></div>
+
+<!--=======================================================================-->
+<!--! Keyart + Release date 	-->
+<!--=======================================================================-->
+
 				<div class="logo no-select">
 					<img id="loc-keyart" src="img/keyart/logo.png" alt=""/>
 					<p id="loc-release" class="logo__release"></p>
 				</div>
-				
+
+<!--=======================================================================-->
+<!--! Top Navigation 	-->
+<!--=======================================================================-->
+
 				<nav class="nav nav--top no-select">
-					
-					
-					
+
 					<ul id="loc-menu_main" class="menu menu--horizontal menu--links btns btns--box">
 						<li><a id="loc-trailer" href="" target="_blank"><span>BOOK TICKETS</span></a></li><!--
 						--><li><a id="loc-book_tickets" href="" target="_blank"><span>TRAILER</span></a></li>
 					</ul><!--
 					
 					
-					
-					--><ul id="loc-share_menu" class="menu menu--horizontal menu--share btns btns--box mob-active">
+
+				--><ul id="loc-share_menu" class="menu menu--horizontal menu--share btns btns--box mob-active">
 						<li class="share-menu">
 							<a class="share-menu__toggle show-mob" id="socialToggle" href="#"><i class="icon-share2"></i></a>
 							<ul id="shareMenuShelf" class="share-menu__shelf btns--box">
-							
+								
+								<!-- LINKS INJECTED BY JS -->
+								
 							</ul><!--
 						
 						--></li><!--
 						
-						--><li class="share-menu"><a id="mute-button" href="#" class="eq--off">
+					--><li class="share-menu">
+							<a id="mute-button" href="#" class="eq--off">
 								<div class="eq" >
 									<div class="eq__bar eq__1"></div>
 									<div class="eq__bar eq__2"></div>
@@ -159,11 +168,15 @@
 									<div class="eq__bar eq__4"></div>
 									<div class="eq__bar eq__5"></div>
 								</div>
-							</a></li>
+							</a>
+						</li>
 					</ul>
 					
-				</nav>
-				
+				<!--//.nav-top--></nav>
+
+<!--=======================================================================-->
+<!--! loc-youtubeTrailer 	-->
+<!--=======================================================================-->
 
 				<div id="loc-youtubeTrailer" class="overlay overlay--trailer">
 					<div class="overlay__inner">
@@ -176,13 +189,13 @@
 					</a>
 
 				</div>
-				
-				
-				
-				<section id="overlay" class="overlay">
-					
 
-					
+<!--=======================================================================-->
+<!--! Overlay 	-->
+<!--=======================================================================-->
+
+				<section id="overlay" class="overlay overlay--hotspot">
+				<div class="overlay__scroll">
 					
 					<div class="overlay__inner">
 						<figure class="overlay__share-content">
@@ -209,8 +222,6 @@
 						
 					</div>
 					
-					
-					
 					<div class="overlay__inner">
 						<article class="overlay__text">
 							<h4 id="loc-subtitle"></h4>
@@ -222,18 +233,18 @@
 						</article>
 					</div>
 					
-					
-					
-					
+				<!--//overlay__scroll--></div>
 					
 					<a href="#" id="loc-close-button" class="overlay__close btn btn--diamond">
 						<span></span><i class="icon-cross"></i>
 					</a>
 					
-					
-					
-				</section>
-				
+				<!--//#Overlay--></section>
+
+<!--=======================================================================-->
+<!--! Nav-bottom 	-->
+<!--=======================================================================-->
+
 				<nav class="nav nav--bottom no-select">
 						<ul class="menu menu--horizontal menu--links btns btns--box">
 							<li>
@@ -245,25 +256,33 @@
 								<a id="loc-legal" href="#"><span>legals</span></a>
 							</li>
 						</ul>
-					</nav>
-				
+				</nav>
+
+<!--=======================================================================-->
+<!--! Legals Slider 	-->
+<!--=======================================================================-->
+
 				<footer id="legalsSlider" class="legals no-select">
 					<div id="legalsClose" class="legals__close btn btn--diamond"><span></span><i class="icon-cross"></i></div>
 					<img id="loc-legal-credits" src="img/logos/credits.png" class="legals__credits" alt="" />
 					<ul id="loc-legal-menu" class="menu menu--legals">
+					
+						<!-- LINKS INJECTED BY JS -->
+					
 					</ul>
 				</footer>
-				
+
+<!--=======================================================================-->
+<!--! Full Scrren Video Background + Hotspots 	-->
+<!--=======================================================================-->
 				<div id="container" class="fullscreen-bg">
-
-                    <div id= "hotspotHolder" class="hotspots"> </div>
-                    <ul id="hotspotNav" class="no-select"> </ul>
-
-                </div>
+					<div id= "hotspotHolder" class="hotspots"> </div>
+					<ul id="hotspotNav" class="no-select"> </ul>
+				</div>
 				
 				
 				
-			</div>
+	<!--//.viewport--></div>
 
         <!-- Google Analytics: change UA-XXXXX-X to be your site's ID. -->
 		<script>

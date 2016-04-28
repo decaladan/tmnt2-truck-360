@@ -97,7 +97,13 @@ Overlay.prototype = {
 		this.subtitle.style.fontSize = data.hotspots[index].subtitle_fsize
 		// the copy of the current hotspot
 		this.copy.innerHTML = data.hotspots[index].copy;
-		this.copy.style.fontSize = data.hotspots[index].copy_fsize;
+		if (	Detectizr.device.type == "mobile" ) {
+			this.copy.style.fontSize = data.hotspots[index].copy_fsize_mob;
+		} else {
+			this.copy.style.fontSize = data.hotspots[index].copy_fsize_desk;
+		}
+		
+		
 		// check type of content
 		if(data.hotspots[index].type === 'photo'){
 			// the image/gif/video to be shared
