@@ -28,6 +28,7 @@ var app ={
 		
 		//Orientation Lock
 		document.getElementById('loc-orientation-lock').innerHTML = (data.ui.orientation_lock);
+		document.getElementById('loc-orientation-art').src = data.nav.keyart;
 		
 		//key art
 		document.getElementById('loc-keyart').src = data.nav.keyart;
@@ -59,6 +60,9 @@ var app ={
 		}
 		
 		// legal button
+		document.getElementById('loc-legal-flags').src = data.footer.legal_flags_src;
+		document.getElementById('loc-legal-credits').src = data.footer.legal_credits_src;
+		
 		if(data.footer.legals.show){
 			document.getElementById('loc-legal').innerHTML = '<span>'+data.footer.legals.text+'</span>';
 			document.getElementById('loc-legal').style.fontSize = data.footer.legals.fsize;

@@ -77,7 +77,8 @@ var data = {
 			fsize: "12px",
 			show: true
 		},
-		legal_artwork_src:'',
+		legal_flags_src: 'img/intl/intl_flags.png',
+		legal_credits_src:'img/logos/credits.png',
 		legal_links:
 			[
 				{
