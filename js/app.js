@@ -147,7 +147,6 @@ var app ={
 	},
 
 	onOrientationChange : function(event){
-		
 		app.truck.orientationchange();
 		app.interior.orientationchange();
 		if (Detectizr.device.type === "mobile") {
@@ -155,14 +154,11 @@ var app ={
 		}
 	},
 
-	onHotSpotClicked:function(event,index){
-	
-		if((index==7)||(index ==8)){
-			app.onShowInterior();
-		}
-		else{
-			app.truck.unBindEvents();
-			app.overlay.show(index);
+	onHotSpotClicked:function(event,data){
+		switch(data.action){
+			case "showInterior" : app.onShowInterior(); break;
+			case "showOverlay" : app.truck.unBindEvents(); app.overlay.show(data.index); break;
+			case "showAnimation" :app.hotspots.hide(); app.truck.playTo(data,"showAnimation"); break;
 		}
 	}, 
 
@@ -177,7 +173,7 @@ var app ={
 
 	onHotSpotNavClicked:function(event,time){
 		if(!app.truck.animatingTo){
-			app.truck.playTo(time);
+		//	app.truck.playTo(time);
 		}
 	},
 	
@@ -242,6 +238,10 @@ var app ={
 		app.onResize();
 		app.state = 0;
 	},
+	
+	onExteriorAnimationDone : function(){
+		app.hotspots.show();
+	},
 
 	/*--------------------------------------------*/  
 
@@ -260,8 +260,8 @@ var app ={
 			size = settings.resolutionMobile;
 		}
 
-		if (Detectizr.browser.name === "chrome"){
-			settings.videoType = settings.videoTypeChrome;
+		if( (Detectizr.browser.name  === "chrome") && ( Detectizr.os != "ios") ){
+			settings.videoType = settings.videoTypeOthers;
 			type = ".webm";
 		}
 		else{
@@ -277,7 +277,10 @@ var app ={
 		app.truck = new Truck(settings.videoData,app.container);
 		app.truck.src = app.preloader.getAsset("video360").src;
 		app.truck.type = settings.manifest.manifest[0].type;
-		app.truck.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
+
+	    app.truck.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
+	    app.truck.dispatcher.addEventlistener("ANIMATION_COMPLETE",app.onExteriorAnimationDone);
+
 		app.truck.init();
 	},
 	

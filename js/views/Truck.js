@@ -11,7 +11,9 @@ Truck = function(info,container) {
 	this.canPlay = true;
 	this.mouseDown = false;
 	this.animatingTo = false;
+	this.videoAnimation = false;
 	this.dispatcher = new Dispatcher();
+	this.currentHotspotData = "" //USE TO STORE HOTSPOT DATA WHEN AN ANIMATION IS TRIGGERED
 };
 
 Truck.prototype = {
@@ -68,7 +70,13 @@ Truck.prototype = {
 		this.container.removeEventListener((Detectizr.device.type == "desktop" ? "mouseup" : "touchend"), this.eventUp, false);
 	},
 
-	playTo:function(time){
+	playTo:function(data,action){
+		this.currentHotspotData = data;
+		var time = data.timeStart / settings.videoData.fps;
+
+		// action is a function name
+		// showAnimation -> play animation with new texture =)
+		// bindEvents -> No animations just tween to the position (maybe for nav)
 		if(time != this.video.currentTime){
 			this.animatingTo = true;
 			this.unBindEvents();
@@ -92,7 +100,7 @@ Truck.prototype = {
 	
 				}.bind(this),
 				onUpdateParams:["{self}"],
-				onComplete:this.bindEvents.bind(this)});
+				onComplete:this[action].bind(this)});
 			}
 			else {
 				tweenTime = Math.abs((value2 * this.info.animateToTime) / this.info.duration );
@@ -108,7 +116,7 @@ Truck.prototype = {
 						}
 					}.bind(this),
 					onUpdateParams:["{self}"],
-					onComplete:this.bindEvents.bind(this)});
+					onComplete:this[action].bind(this)});
 			}
 		}
 		else{
@@ -142,6 +150,7 @@ Truck.prototype = {
 
 
 	onMouseMove:function(event){
+		event.preventDefault();
 		if(this.mouseDown){
 			this.mouse.x = ((Detectizr.device.type == "desktop" ? event.clientX :event.targetTouches[0].pageX) / window.innerWidth );
 			this.setVideoDirection();
@@ -157,6 +166,7 @@ Truck.prototype = {
 			this.renderer.render(this.scene, this.camera);
 		}
 	},
+
 	orientationchange : function(){
 		if(this.ready) this.resize();
 	},
@@ -167,8 +177,28 @@ Truck.prototype = {
 		this.initGL();
 		this.bindEvents();
 		this.dispatcher.dispatch("VIDEO_READY");
+
 	},
 
+	onAnimationVideoReady : function(event){
+		this.scene.add(this.animationPlane);
+		this.scene.remove(this.planeMesh);
+		this.calculateVisibleRegion();
+		this.videoAnimation = true;
+		app.soundManager.play(this.currentHotspotData.sound);
+		this.animationPlane.material.map.image.play();
+	},
+
+	onAnimationVideoEnded : function(){
+		this.scene.add(this.planeMesh);
+		this.removeAnimationPlane();
+		this.renderer.render(this.scene, this.camera);
+
+		this.videoAnimation = false;
+		this.bindEvents();
+		this.dispatcher.dispatch("ANIMATION_COMPLETE");
+
+	},
 	/*---------------------------------------------------
 		FUNCTIONS
 	--------------------------------------------------*/
@@ -185,13 +215,34 @@ Truck.prototype = {
 		this.container.appendChild( this.renderer.domElement );
 		this.view = this.renderer.domElement;
 
-		this.addVideoPlane();
+		this.mainTexture = this.createVidTexture(this.video);
+		this.planeMesh = this.createVideoPlane(this.mainTexture);
+		this.scene.add(this.planeMesh);
+
 
 		this.calculateVisibleRegion();
 
 		this.resize();
 	},
 	
+	createVidTexture : function(video){
+		var texture = new THREE.VideoTexture( video );
+		texture.minFilter = THREE.LinearFilter;
+		texture.magFilter = THREE.LinearFilter;
+		texture.format = THREE.RGBFormat;
+		texture.needsUpdate = true;
+		return texture;
+	},
+	
+	createVideoPlane : function(texture){
+		var planeGeo = new THREE.PlaneBufferGeometry( this.info.meshSize,this.info.meshSize );
+		var vidMat = new THREE.MeshBasicMaterial( { color: 0xffffff,map: texture } );
+		vidMat.needsUpdate = true;
+	
+		var planeMesh = new THREE.Mesh( planeGeo, vidMat );
+		return planeMesh;
+	},
+
 	addVideoPlane:function(){
 		this.texture = new THREE.VideoTexture( this.video );
 		this.texture.minFilter = THREE.LinearFilter;
@@ -238,6 +289,10 @@ Truck.prototype = {
 
 		this.planeMesh.scale.y = (ratio / this.info.meshSize);
 		this.planeMesh.scale.x = (ratio / this.info.meshSize);
+		if(this.animationPlane){
+			this.animationPlane.scale.y = (ratio / this.info.meshSize);
+			this.animationPlane.scale.x = (ratio / this.info.meshSize);
+		}
 	},
 
 	setVideoDirection:function(){
@@ -258,8 +313,47 @@ Truck.prototype = {
 		this.timeTween = TweenMax.to(this.info,this.info.vidEaseTime,{ time:"+=" + num, ease: Power2.easeOut, overwrite:true });
 		this.mouse.oldPos = this.mouse.x;
 	},
+	
+
+	
+	showAnimation : function(){
+		if(this.animationPlane) this.removeAnimationPlane();
+		//timeStart
+		//timeEnd
+
+		var vid = new Video5(this.currentHotspotData.video,"video/mp4");
+		vid.dispatcher.addEventlistener("VIDEO_READY",this.onAnimationVideoReady.bind(this));
+		vid.dispatcher.addEventlistener("VIDEO_END",this.onAnimationVideoEnded.bind(this));
+		this.video.currentTime = this.currentHotspotData.timeEnd / settings.videoData.fps ;
+		this.info.time  = this.currentHotspotData.timeEnd / settings.videoData.fps  ;
+	//	vid.autoPlay = true;
+		vid.init();
+		var texture = this.createVidTexture(vid.video);
+		this.animationPlane = this.createVideoPlane(texture);
+
+		
+	},
+
+	removeAnimationPlane : function(){
+		this.animationPlane.material.map.dispose();
+		this.animationPlane.material.dispose();
+		this.scene.remove(this.animationPlane);
+	},
 
 	render:function(){
+		//////////////////////////////////////////
+		//ONLY WHEN PLAYING TRUCK ANIMATION
+		if(this.videoAnimation){
+			if(Detectizr.os.name === "ios"){
+				this.animationPlane.material.map.image.currentTime += 1/60;
+				if(this.animationPlane.material.map.image.currentTime >= this.currentHotspotData.animationEndTime) this.onAnimationVideoEnded();
+			}
+			this.renderer.render(this.scene, this.camera);
+			return
+		}
+
+		//////////////////////////////////////////
+		//TRUCK ROTATION NO ANIMS
 		if(this.info.time < 0){
 			this.info.time = this.info.duration;
 		}
@@ -273,7 +367,6 @@ Truck.prototype = {
 				return;
 			}
 			this.video.currentTime = this.info.time;
-			//app.soundManager.checkVideoSound(this.info.time,this.info.direction);
 			this.renderer.render(this.scene, this.camera);
 		}
 

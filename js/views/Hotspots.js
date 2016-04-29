@@ -20,12 +20,16 @@ Hotspots.prototype = {
         SUPPOSED PUBLIC METHODS
     --------------------------------------------------*/
     show : function() {
+        this.view.style.opacity = 1;
         this.view.style.display = "block";
     },
 
     hide : function(){
-        this.view.style.display = "none";
-         this.navView.style.display = "none";
+        TweenMax.to(this.view,0.2,{opacity:0,onComplete:function(){
+             this.view.style.display = "none";
+        }.bind(this)})
+       
+        this.navView.style.display = "none";
     },
     
     /*---------------------------------------------------
@@ -33,8 +37,8 @@ Hotspots.prototype = {
     --------------------------------------------------*/
     
     onHotspotClick:function(event){
-        var index = event.target.getAttribute("data-index");
-        this.dispatcher.dispatch("HOTSPOT_CLICK",index);
+        this.data.hotspots[event.target.getAttribute("data-index")].index = event.target.getAttribute("data-index");
+        this.dispatcher.dispatch("HOTSPOT_CLICK",this.data.hotspots[ event.target.getAttribute("data-index")]);
     },
     
     onNavClick : function (event){
