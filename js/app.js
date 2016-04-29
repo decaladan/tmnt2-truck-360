@@ -9,10 +9,15 @@ var app ={
 		INITIALIZER
 	--------------------------------------------------*/
 	init:function(){
+		// for trailer playback on main screens
 		app.trailerBtn = document.getElementById("loc-trailer");
+		// delay fix for mobile devices
 		FastClick.attach(document.body);
+		// init preload of the site
 		app.initPreload();
+		// add all localisation copy to DOM elements
 		app.initLocalisation();
+		// add stats if debug is true in settings.js
 		app.intiStats();
 	},
 
@@ -23,6 +28,7 @@ var app ={
 		
 		//Orientation Lock
 		document.getElementById('loc-orientation-lock').innerHTML = (data.ui.orientation_lock);
+		document.getElementById('loc-orientation-art').src = data.nav.keyart;
 		
 		//key art
 		document.getElementById('loc-keyart').src = data.nav.keyart;
@@ -46,15 +52,17 @@ var app ={
 			document.getElementById('loc-book_tickets').style.display = 'none';
 		}
 		
-		//Social Menu 
-			
-			for ( i=0; i < data.nav.social_links.length; i++) {
-				if (data.nav.social_links[i].link_show) {
-					document.getElementById('shareMenuShelf').innerHTML += '<li class="share-menu__link"><a href="'+data.nav.social_links[i].link_url+'" target="_blank"><i class="'+data.nav.social_links[i].link_icon+'"></i></a></li>';
-				}
+		//Social Menu
+		for ( i=0; i < data.nav.social_links.length; i++) {
+			if (data.nav.social_links[i].link_show) {
+				document.getElementById('shareMenuShelf').innerHTML += '<li class="share-menu__link"><a href="'+data.nav.social_links[i].link_url+'" target="_blank"><i class="'+data.nav.social_links[i].link_icon+'"></i></a></li>';
 			}
+		}
 		
 		// legal button
+		document.getElementById('loc-legal-flags').src = data.footer.legal_flags_src;
+		document.getElementById('loc-legal-credits').src = data.footer.legal_credits_src;
+		
 		if(data.footer.legals.show){
 			document.getElementById('loc-legal').innerHTML = '<span>'+data.footer.legals.text+'</span>';
 			document.getElementById('loc-legal').style.fontSize = data.footer.legals.fsize;
@@ -66,9 +74,6 @@ var app ={
 		document.getElementById('loc-release_dates').href = data.footer.loc_intl_release_dates_url;
 		
 		for (i = 0; i < data.footer.legal_links.length; i++) {
-			
-			
-			
 			if (data.footer.legal_links[i].link_show) {
 				document.getElementById('loc-legal-menu').innerHTML += '<li><a href="'+data.footer.legal_links[i].link_url+'" target="_blank" style="font-size:'+data.footer.legal_links[i].fsize+';" >'+data.footer.legal_links[i].link_text+'</a></li>';
 			}
@@ -90,10 +95,15 @@ var app ={
 	},
 
 	initPreload:function(){
+		// edit the manifest depending on devices
 		app.editManifest();
+		// start Assetmanager
 		app.preloader = new AssetManager( settings.manifest);
+		// wait for preloader to finish loading all assets
 		app.preloader.dispatcher.addEventlistener("COMPLETE_EVENT",app.onAssetsReady);
+		// show the preloader
 		app.preloader.view = true;
+		// init the preloader
 		app.preloader.init();
 	},
 
@@ -117,12 +127,19 @@ var app ={
 		if (Detectizr.device.type === "mobile") {
 			app.orientationLock();
 		}
+		// start sound manager
 		app.initSoundManager();
+		// start sounds
 		app.initSound();
+		// start interior
 		app.initInterior();
+		// start truck
 		app.initTruck();
+		// start hotposts
 		app.initHotSpots();
+		// start overlay
 		app.initOverlay();
+		// bind events
 		app.bindEvents();
 	},
 	
@@ -160,7 +177,7 @@ var app ={
 			case "showOverlay" : app.truck.unBindEvents(); app.overlay.show(data.index); break;
 			case "showAnimation" :app.hotspots.hide(); app.truck.playTo(data,"showAnimation"); break;
 		}
-	}, 
+	},
 
 	onOverlayClosed:function(event){
 		app.truck.bindEvents();
@@ -208,8 +225,8 @@ var app ={
 				.set('#loc-youtubeTrailer', {clearProps:'all'})
 				.set('#loc-trailer-close-button', {clearProps:'all'})
 				.set('#loc-yt-vid', {clearProps:'all'});
-				
-		app.sound.unForceMute();		
+
+		app.sound.unForceMute();
 		app.soundManager.unMute();
 		
 	},
@@ -247,14 +264,28 @@ var app ={
 		app.hotspots.show();
 	},
 
-	/*--------------------------------------------*/  
-
+	mobileShareToggle:function() {
+		$('#shareMenuShelf').toggleClass('show');
+	},
+	
+	legalsToggle:function() {
+		$('#legalsSlider').toggleClass('show');
+	},
+	
+	orientationLock:function() {
+		if (window.orientation === 0) {
+			$('html').removeClass('orient-lock');
+		} else {
+			$('html').addClass('orient-lock');
+		}
+	},
+	/*--------------------------------------------*/
 	
 	/*---------------------------------------------------
-	  FUNCTIONS
-	  --------------------------------------------------*/    
+	FUNCTIONS
+	--------------------------------------------------*/
 
-	/*--------------------------------------------------*/ 
+	/*--------------------------------------------------*/
 	editManifest : function() {
 		var size = "";
 		var type = "";
@@ -282,8 +313,8 @@ var app ={
 		app.truck.src = app.preloader.getAsset("video360").src;
 		app.truck.type = settings.manifest.manifest[0].type;
 
-	    app.truck.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
-	    app.truck.dispatcher.addEventlistener("ANIMATION_COMPLETE",app.onExteriorAnimationDone);
+		app.truck.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
+		app.truck.dispatcher.addEventlistener("ANIMATION_COMPLETE",app.onExteriorAnimationDone);
 
 		app.truck.init();
 	},
@@ -337,6 +368,7 @@ var app ={
 		}
 	},
 	
+
 	mobileShareToggle:function() {
 		$('#shareMenuShelf').toggleClass('show');
 	},
@@ -356,6 +388,53 @@ var app ={
 		
 	},
 	
+	mobileMenu:function() {
+		//alert(settings.menuMobileOpen);
+		
+		//Prevent animation retriggering until complete
+		aniFin = function() {
+			$('#menuToggle a').toggleClass('active');
+			$('#menuToggle i').toggleClass('icon-cross','icon-menu' );
+			settings.menuMobileAnimating = false;
+		}
+		
+		if( !settings.menuMobileOpen && !settings.menuMobileAnimating) {
+			settings.menuMobileAnimating = true;
+			var tl = new TimelineMax({onComplete:aniFin});
+			tl
+				.set('#menuOverlay', {display:'block'})
+				.from('#menuOverlay', 0.5, {alpha:0, ease:Circ.easeInOut})
+				.from('#overlaybkg', 0.3, {width: 1, ease:Circ.easeInOut})
+				.from('#overlaybkg', 0.3, {height: 1 ,ease:Circ.easeInOut})
+				.from('#mobileMenu', 0.5, {alpha: 0, ease:Circ.easeInOut});
+				
+			settings.menuMobileOpen = true;
+			
+			//alert(settings.menuMobileOpen);
+			
+		} else if (settings.menuMobileOpen && !settings.menuMobileAnimating){
+			settings.menuMobileAnimating = true;
+			var tl = new TimelineMax({onComplete:aniFin});
+			tl
+				.to('#mobileMenu', 0.5, {alpha: 0, ease:Circ.easeInOut})
+				.to('#overlaybkg', 0.3, {height: 1 ,ease:Circ.easeInOut})
+				.to('#overlaybkg', 0.3, {width: 1, ease:Circ.easeInOut})
+				.to('#menuOverlay', 0.5, {alpha:0, ease:Circ.easeInOut})
+				.set('#menuOverlay', {clearProps:'all'})
+				.set('#mobileMenu', {clearProps:'all'})
+				.set('#overlaybkg', {clearProps:'all'});
+				
+
+			settings.menuMobileOpen = false;
+			//alert(settings.menuMobileOpen);
+		}
+		
+	},
+	
+	mobHoverRemove:function(thisEl) {
+		$(thisEl).css({'pointer-events': 'none'}).css({'pointer-events': 'all'})
+	},
+	
 	bindEvents:function(){
 		app.getVisisibilityEvent();
 		
@@ -370,6 +449,7 @@ var app ={
 		$('#socialToggle').click(app.mobileShareToggle);
 		$('#loc-legal').click(app.legalsToggle);
 		$('#legalsClose').click(app.legalsToggle);
+		$('#menuToggle a').click(app.mobileMenu);
 	},
 
 	showInterior : function(){

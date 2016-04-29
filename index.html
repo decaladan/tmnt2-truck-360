@@ -44,7 +44,7 @@
 
         <!-- Font -->
         <script src="https://use.typekit.net/zmp7jvz.js"></script>
-		  <script>try{Typekit.load({ async: true });}catch(e){}</script>
+		<script>try{Typekit.load({ async: true });}catch(e){}</script>
 
         <!-- Stylesheets -->
         <link rel="stylesheet" href="css/normalize.min.css">
@@ -128,7 +128,7 @@
 				
 				<div class="orientation-lock">
 					<p>
-						<img src="img/keyart/logo.png" alt="preload-title" /><br/>
+						<img id="loc-orientation-art" src="img/keyart/logo.png" alt="preload-title" /><br/>
 						<span id="loc-orientation-lock">Turn Your Device</span></p>
 				</div>
 
@@ -146,26 +146,27 @@
 <!--=======================================================================-->
 
 				<nav class="nav nav--top no-select">
-
-					<ul id="loc-menu_main" class="menu menu--horizontal menu--links btns btns--box">
-						<li><a id="loc-trailer" href="" target="_blank"><span>BOOK TICKETS</span></a></li><!--
-						--><li><a id="loc-book_tickets" href="" target="_blank"><span>TRAILER</span></a></li>
-					</ul><!--
 					
-					
-
-				--><ul id="loc-share_menu" class="menu menu--horizontal menu--share btns btns--box mob-active">
-						<li class="share-menu">
-							<a class="share-menu__toggle show-mob" id="socialToggle" href="#"><i class="icon-share2"></i></a>
-							<ul id="shareMenuShelf" class="share-menu__shelf btns--box">
+					<ul class="menu menu--horizontal menu--links btns btns--box">
+						<li id="menuToggle" class="show-mob share-menu__link"><a class="" href="#" ><i class="icon-menu"></i></a></li><!--
+					--><li id="menuOverlay" class="menu__overlay"><div id="overlaybkg" class="menu__overlay__bkg"></div>
+							<ul id="mobileMenu">
+								<li>
+									<ul id="loc-menu_main" class="menu menu--horizontal">
+										<li><a id="loc-trailer" href="" target="_blank"><span>BOOK TICKETS</span></a></li><!--
+									--><li><a id="loc-book_tickets" href="" target="_blank"><span>TRAILER</span></a></li>
+									</ul>
+								</li><!--
+								--><li>
+									<ul id="shareMenuShelf" class="menu menu--share">
 								
-								<!-- LINKS INJECTED BY JS -->
+										<!-- LINKS INJECTED BY JS -->
 								
-							</ul><!--
-						
-						--></li><!--
-						
-					--><li class="share-menu">
+									</ul>
+								</li>
+							</ul>
+						</li><!--
+					--><li>
 							<a id="mute-button" href="#" class="eq--off">
 								<div class="eq" >
 									<div class="eq__bar eq__1"></div>
@@ -176,7 +177,14 @@
 								</div>
 							</a>
 						</li>
-					</ul>
+					</ul>		
+					
+					
+					
+					
+					
+
+				
 					
 				<!--//.nav-top--></nav>
 
@@ -255,7 +263,7 @@
 						<ul class="menu menu--horizontal menu--links btns btns--box">
 							<li>
 								<a id="loc-release_dates" href="" target="_blank">
-									<span><img class="footer__regions" src="img/intl/intl_flags.png" alt="intl_flags"></span>
+									<span><img id="loc-legal-flags" class="footer__regions" src="img/intl/intl_flags.png" alt="intl_flags"></span>
 								</a>
 							</li><!--
 							--><li>

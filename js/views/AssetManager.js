@@ -4,7 +4,7 @@ AssetManager = function(manifest) {
 	--------------------------------------------------*/
 	this.manifest = manifest;
 	this.preload = new createjs.LoadQueue(true);
-	this.maxConections = 1;
+	this.maxConections = 6;
 	this.view = false;
 	this.dispatcher = new Dispatcher();
 };
@@ -41,7 +41,11 @@ AssetManager.prototype = {
 		EVENT HANDLERS
 	--------------------------------------------------*/
 	onOutroDone:function(){
-		this.dispatcher.dispatch("COMPLETE_EVENT");
+		if( this.error === true){
+			return;
+		} else {
+			this.dispatcher.dispatch("COMPLETE_EVENT");
+		}
 	},
 	
 	onProgress:function(){
@@ -51,19 +55,19 @@ AssetManager.prototype = {
 	},
 
 	onComplete:function(){
-		if(this.view){
+		if(this.view && !this.error){
 			this.view.outro();
 		}
 	},
 
-	handleFileError:function(){
-
+	handleFileError:function(e){
+		this.error = true;
+		alert(e.type + "! | " + e.title + " = " + e.data.src);
 	},
 
 	/*---------------------------------------------------*/
 
 	startLoad:function(){
-		
 		this.preload.loadManifest(this.manifest);
 		this.bindEvents();
 		this.preload.setMaxConnections(this.maxConections);

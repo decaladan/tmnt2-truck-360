@@ -48,10 +48,9 @@ Video5.prototype = {
 		this.video.loop = this.loop;
 		this.video.onloadeddata = this.onVideoReady.bind(this);
 		this.video.onended  = this.onVideoEnd.bind(this);
+		this.videoHack();
 		this.video.load();
 		this.video.appendChild(this.addSource(this.src,this.type));
-		
-		this.videoHack();
 	},
 
 	addSource:function(src,type){
