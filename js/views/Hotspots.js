@@ -53,17 +53,18 @@ Hotspots.prototype = {
     --------------------------------------------------*/
 
     addHotspot:function(element, index){
-        this.addHotspotMenuButton(element, index);
+        // bottom nav bar is now disabled barring conversation with PPI
+        // this.addHotspotMenuButton(element, index);
         this.addHotspotButton(element, index);
     },
     
-    addHotspotMenuButton:function(element, index){
-        var btn = document.createElement("li");
-        btn.className = this.data.navBtnClass;
-        btn.setAttribute('data-index', index);
-        btn.addEventListener("click",this.onNavClick.bind(this));
-        this.navView.appendChild(btn);
-    },
+    // addHotspotMenuButton:function(element, index){
+    //     var btn = document.createElement("li");
+    //     btn.className = this.data.navBtnClass;
+    //     btn.setAttribute('data-index', index);
+    //     btn.addEventListener("click",this.onNavClick.bind(this));
+    //     this.navView.appendChild(btn);
+    // },
 
     addHotspotButton:function(element, index){
         element.img.id = element.img.title = "hotspot" + index;
@@ -76,7 +77,7 @@ Hotspots.prototype = {
     },
 
     render:function(time){
-        this.frame =  Math.floor(time * this.videoData.fps) * 3;
+        this.frame = Math.floor(time * this.videoData.fps) * 3;
         this.data.hotspots.forEach(this.moveHotSpot.bind(this));
     },
 
