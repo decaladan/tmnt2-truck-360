@@ -9,10 +9,15 @@ var app ={
 		INITIALIZER
 	--------------------------------------------------*/
 	init:function(){
+		// for trailer playback on main screens
 		app.trailerBtn = document.getElementById("loc-trailer");
+		// delay fix for mobile devices
 		FastClick.attach(document.body);
+		// init preload of the site
 		app.initPreload();
+		// add all localisation copy to DOM elements
 		app.initLocalisation();
+		// add stats if debug is true in settings.js
 		app.intiStats();
 	},
 
@@ -46,13 +51,12 @@ var app ={
 			document.getElementById('loc-book_tickets').style.display = 'none';
 		}
 		
-		//Social Menu 
-			
-			for ( i=0; i < data.nav.social_links.length; i++) {
-				if (data.nav.social_links[i].link_show) {
-					document.getElementById('shareMenuShelf').innerHTML += '<li class="share-menu__link"><a href="'+data.nav.social_links[i].link_url+'" target="_blank"><i class="'+data.nav.social_links[i].link_icon+'"></i></a></li>';
-				}
+		//Social Menu
+		for ( i=0; i < data.nav.social_links.length; i++) {
+			if (data.nav.social_links[i].link_show) {
+				document.getElementById('shareMenuShelf').innerHTML += '<li class="share-menu__link"><a href="'+data.nav.social_links[i].link_url+'" target="_blank"><i class="'+data.nav.social_links[i].link_icon+'"></i></a></li>';
 			}
+		}
 		
 		// legal button
 		if(data.footer.legals.show){
@@ -66,9 +70,6 @@ var app ={
 		document.getElementById('loc-release_dates').href = data.footer.loc_intl_release_dates_url;
 		
 		for (i = 0; i < data.footer.legal_links.length; i++) {
-			
-			
-			
 			if (data.footer.legal_links[i].link_show) {
 				document.getElementById('loc-legal-menu').innerHTML += '<li><a href="'+data.footer.legal_links[i].link_url+'" target="_blank" style="font-size:'+data.footer.legal_links[i].fsize+';" >'+data.footer.legal_links[i].link_text+'</a></li>';
 			}
@@ -90,8 +91,11 @@ var app ={
 	},
 
 	initPreload:function(){
+		// edit the manifest depending on devices
 		app.editManifest();
+		// start Assetmanager
 		app.preloader = new AssetManager( settings.manifest);
+		// 
 		app.preloader.dispatcher.addEventlistener("COMPLETE_EVENT",app.onAssetsReady);
 		app.preloader.view = true;
 		app.preloader.init();
@@ -243,14 +247,13 @@ var app ={
 		app.hotspots.show();
 	},
 
-	/*--------------------------------------------*/  
-
+	/*--------------------------------------------*/
 	
 	/*---------------------------------------------------
-	  FUNCTIONS
-	  --------------------------------------------------*/    
+	FUNCTIONS
+	--------------------------------------------------*/
 
-	/*--------------------------------------------------*/ 
+	/*--------------------------------------------------*/
 	editManifest : function() {
 		var size = "";
 		var type = "";
