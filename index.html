@@ -146,26 +146,27 @@
 <!--=======================================================================-->
 
 				<nav class="nav nav--top no-select">
-
-					<ul id="loc-menu_main" class="menu menu--horizontal menu--links btns btns--box">
-						<li><a id="loc-trailer" href="" target="_blank"><span>BOOK TICKETS</span></a></li><!--
-						--><li><a id="loc-book_tickets" href="" target="_blank"><span>TRAILER</span></a></li>
-					</ul><!--
 					
-					
-
-				--><ul id="loc-share_menu" class="menu menu--horizontal menu--share btns btns--box mob-active">
-						<li class="share-menu">
-							<a class="share-menu__toggle show-mob" id="socialToggle" href="#"><i class="icon-share2"></i></a>
-							<ul id="shareMenuShelf" class="share-menu__shelf btns--box">
+					<ul class="menu menu--horizontal menu--links btns btns--box">
+						<li id="menuToggle" class="show-mob share-menu__link"><a class="" href="#" ><i class="icon-menu"></i></a></li><!--
+					--><li id="menuOverlay" class="menu__overlay"><div id="overlaybkg" class="menu__overlay__bkg"></div>
+							<ul id="mobileMenu">
+								<li>
+									<ul id="loc-menu_main" class="menu menu--horizontal">
+										<li><a id="loc-trailer" href="" target="_blank"><span>BOOK TICKETS</span></a></li><!--
+									--><li><a id="loc-book_tickets" href="" target="_blank"><span>TRAILER</span></a></li>
+									</ul>
+								</li><!--
+								--><li>
+									<ul id="shareMenuShelf" class="menu menu--share">
 								
-								<!-- LINKS INJECTED BY JS -->
+										<!-- LINKS INJECTED BY JS -->
 								
-							</ul><!--
-						
-						--></li><!--
-						
-					--><li class="share-menu">
+									</ul>
+								</li>
+							</ul>
+						</li><!--
+					--><li>
 							<a id="mute-button" href="#" class="eq--off">
 								<div class="eq" >
 									<div class="eq__bar eq__1"></div>
@@ -176,7 +177,14 @@
 								</div>
 							</a>
 						</li>
-					</ul>
+					</ul>		
+					
+					
+					
+					
+					
+
+				
 					
 				<!--//.nav-top--></nav>
 

@@ -360,6 +360,73 @@ var app ={
 		}
 	},
 	
+
+	mobileShareToggle:function() {
+		$('#shareMenuShelf').toggleClass('show');
+	},
+	
+	legalsToggle:function() {
+		$('#legalsSlider').toggleClass('show');
+	},
+	
+	orientationLock:function() {
+		
+		if (window.orientation === 0) {
+			$('html').removeClass('orient-lock');
+		} else {
+			$('html').addClass('orient-lock');
+		}
+		
+		
+	},
+	
+	mobileMenu:function() {
+		//alert(settings.menuMobileOpen);
+		
+		//Prevent animation retriggering until complete
+		aniFin = function() {
+			$('#menuToggle a').toggleClass('active');
+			$('#menuToggle i').toggleClass('icon-cross','icon-menu' );
+			settings.menuMobileAnimating = false;
+		}
+		
+		if( !settings.menuMobileOpen && !settings.menuMobileAnimating) {
+			settings.menuMobileAnimating = true;
+			var tl = new TimelineMax({onComplete:aniFin});
+			tl
+				.set('#menuOverlay', {display:'block'})
+				.from('#menuOverlay', 0.5, {alpha:0, ease:Circ.easeInOut})
+				.from('#overlaybkg', 0.3, {width: 1, ease:Circ.easeInOut})
+				.from('#overlaybkg', 0.3, {height: 1 ,ease:Circ.easeInOut})
+				.from('#mobileMenu', 0.5, {alpha: 0, ease:Circ.easeInOut});
+				
+			settings.menuMobileOpen = true;
+			
+			//alert(settings.menuMobileOpen);
+			
+		} else if (settings.menuMobileOpen && !settings.menuMobileAnimating){
+			settings.menuMobileAnimating = true;
+			var tl = new TimelineMax({onComplete:aniFin});
+			tl
+				.to('#mobileMenu', 0.5, {alpha: 0, ease:Circ.easeInOut})
+				.to('#overlaybkg', 0.3, {height: 1 ,ease:Circ.easeInOut})
+				.to('#overlaybkg', 0.3, {width: 1, ease:Circ.easeInOut})
+				.to('#menuOverlay', 0.5, {alpha:0, ease:Circ.easeInOut})
+				.set('#menuOverlay', {clearProps:'all'})
+				.set('#mobileMenu', {clearProps:'all'})
+				.set('#overlaybkg', {clearProps:'all'});
+				
+
+			settings.menuMobileOpen = false;
+			//alert(settings.menuMobileOpen);
+		}
+		
+	},
+	
+	mobHoverRemove:function(thisEl) {
+		$(thisEl).css({'pointer-events': 'none'}).css({'pointer-events': 'all'})
+	},
+	
 	bindEvents:function(){
 		app.getVisisibilityEvent();
 		
@@ -374,6 +441,7 @@ var app ={
 		$('#socialToggle').click(app.mobileShareToggle);
 		$('#loc-legal').click(app.legalsToggle);
 		$('#legalsClose').click(app.legalsToggle);
+		$('#menuToggle a').click(app.mobileMenu);
 	},
 
 	showInterior : function(){
