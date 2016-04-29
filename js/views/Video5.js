@@ -5,7 +5,7 @@ Video5 = function(src,type) {
 	this.video ="";
 	this.src = src;
 	this.type = type;
-
+	this.autoPlay = false;
 	this.dispatcher = new Dispatcher();
 };
 
@@ -30,7 +30,12 @@ Video5.prototype = {
 	--------------------------------------------------*/
 
 	onVideoReady:function(){
+		if(this.autoPlay) this.video.play();
 		this.dispatcher.dispatch("VIDEO_READY");
+	},
+	
+	onVideoEnd : function(){
+		this.dispatcher.dispatch("VIDEO_END");
 	},
 
 	/*---------------------------------------------------
@@ -40,6 +45,7 @@ Video5.prototype = {
 		this.video = document.createElement("video");
 		this.video.preload = true;
 		this.video.onloadeddata = this.onVideoReady.bind(this);
+		this.video.onended  = this.onVideoEnd.bind(this);
 		this.video.load();
 		this.video.appendChild(this.addSource(this.src,this.type));
 		

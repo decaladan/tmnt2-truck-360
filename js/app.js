@@ -9,10 +9,15 @@ var app ={
 		INITIALIZER
 	--------------------------------------------------*/
 	init:function(){
+		// for trailer playback on main screens
 		app.trailerBtn = document.getElementById("loc-trailer");
+		// delay fix for mobile devices
 		FastClick.attach(document.body);
+		// init preload of the site
 		app.initPreload();
+		// add all localisation copy to DOM elements
 		app.initLocalisation();
+		// add stats if debug is true in settings.js
 		app.intiStats();
 	},
 
@@ -46,13 +51,12 @@ var app ={
 			document.getElementById('loc-book_tickets').style.display = 'none';
 		}
 		
-		//Social Menu 
-			
-			for ( i=0; i < data.nav.social_links.length; i++) {
-				if (data.nav.social_links[i].link_show) {
-					document.getElementById('shareMenuShelf').innerHTML += '<li class="share-menu__link"><a href="'+data.nav.social_links[i].link_url+'" target="_blank"><i class="'+data.nav.social_links[i].link_icon+'"></i></a></li>';
-				}
+		//Social Menu
+		for ( i=0; i < data.nav.social_links.length; i++) {
+			if (data.nav.social_links[i].link_show) {
+				document.getElementById('shareMenuShelf').innerHTML += '<li class="share-menu__link"><a href="'+data.nav.social_links[i].link_url+'" target="_blank"><i class="'+data.nav.social_links[i].link_icon+'"></i></a></li>';
 			}
+		}
 		
 		// legal button
 		if(data.footer.legals.show){
@@ -66,9 +70,6 @@ var app ={
 		document.getElementById('loc-release_dates').href = data.footer.loc_intl_release_dates_url;
 		
 		for (i = 0; i < data.footer.legal_links.length; i++) {
-			
-			
-			
 			if (data.footer.legal_links[i].link_show) {
 				document.getElementById('loc-legal-menu').innerHTML += '<li><a href="'+data.footer.legal_links[i].link_url+'" target="_blank" style="font-size:'+data.footer.legal_links[i].fsize+';" >'+data.footer.legal_links[i].link_text+'</a></li>';
 			}
@@ -90,10 +91,15 @@ var app ={
 	},
 
 	initPreload:function(){
+		// edit the manifest depending on devices
 		app.editManifest();
+		// start Assetmanager
 		app.preloader = new AssetManager( settings.manifest);
+		// wait for preloader to finish loading all assets
 		app.preloader.dispatcher.addEventlistener("COMPLETE_EVENT",app.onAssetsReady);
+		// show the preloader
 		app.preloader.view = true;
+		// init the preloader
 		app.preloader.init();
 	},
 
@@ -117,12 +123,19 @@ var app ={
 		if (Detectizr.device.type === "mobile") {
 			app.orientationLock();
 		}
+		// start sound manager
 		app.initSoundManager();
+		// start sounds
 		app.initSound();
+		// start interior
 		app.initInterior();
+		// start truck
 		app.initTruck();
+		// start hotposts
 		app.initHotSpots();
+		// start overlay
 		app.initOverlay();
+		// bind events
 		app.bindEvents();
 	},
 	
@@ -147,7 +160,6 @@ var app ={
 	},
 
 	onOrientationChange : function(event){
-		
 		app.truck.orientationchange();
 		app.interior.orientationchange();
 		if (Detectizr.device.type === "mobile") {
@@ -155,16 +167,13 @@ var app ={
 		}
 	},
 
-	onHotSpotClicked:function(event,index){
-	
-		if((index==7)||(index ==8)){
-			app.onShowInterior();
+	onHotSpotClicked:function(event,data){
+		switch(data.action){
+			case "showInterior" : app.onShowInterior(); break;
+			case "showOverlay" : app.truck.unBindEvents(); app.overlay.show(data.index); break;
+			case "showAnimation" :app.hotspots.hide(); app.truck.playTo(data,"showAnimation"); break;
 		}
-		else{
-			app.truck.unBindEvents();
-			app.overlay.show(index);
-		}
-	}, 
+	},
 
 	onOverlayClosed:function(event){
 		app.truck.bindEvents();
@@ -177,7 +186,7 @@ var app ={
 
 	onHotSpotNavClicked:function(event,time){
 		if(!app.truck.animatingTo){
-			app.truck.playTo(time);
+		//	app.truck.playTo(time);
 		}
 	},
 	
@@ -212,8 +221,8 @@ var app ={
 				.set('#loc-youtubeTrailer', {clearProps:'all'})
 				.set('#loc-trailer-close-button', {clearProps:'all'})
 				.set('#loc-yt-vid', {clearProps:'all'});
-				
-		app.sound.unForceMute();		
+
+		app.sound.unForceMute();
 		app.soundManager.unMute();
 		
 	},
@@ -242,15 +251,33 @@ var app ={
 		app.onResize();
 		app.state = 0;
 	},
+	
+	onExteriorAnimationDone : function(){
+		app.hotspots.show();
+	},
 
-	/*--------------------------------------------*/  
-
+	mobileShareToggle:function() {
+		$('#shareMenuShelf').toggleClass('show');
+	},
+	
+	legalsToggle:function() {
+		$('#legalsSlider').toggleClass('show');
+	},
+	
+	orientationLock:function() {
+		if (window.orientation === 0) {
+			$('html').removeClass('orient-lock');
+		} else {
+			$('html').addClass('orient-lock');
+		}
+	},
+	/*--------------------------------------------*/
 	
 	/*---------------------------------------------------
-	  FUNCTIONS
-	  --------------------------------------------------*/    
+	FUNCTIONS
+	--------------------------------------------------*/
 
-	/*--------------------------------------------------*/ 
+	/*--------------------------------------------------*/
 	editManifest : function() {
 		var size = "";
 		var type = "";
@@ -260,26 +287,27 @@ var app ={
 			size = settings.resolutionMobile;
 		}
 
-		if (Detectizr.browser.name  == "chrome"){
-			settings.videoType = settings.videoTypeChrome;
+		if( (Detectizr.browser.name  === "chrome") && ( Detectizr.os != "ios") ){
+			settings.videoType = settings.videoTypeOthers;
 			type = ".webm";
-		} 
+		}
 		else{
 			settings.videoType = settings.videoTypeOthers;
 			type = ".mp4";
-		} 
+		}
 
 		settings.manifest.manifest[0].src += size + type;
-		settings.manifest.manifest[1].src += size + ".mp4"
-		console.log(settings.manifest.manifest[1].src)
-
+		settings.manifest.manifest[1].src += size + ".mp4";
 	},
 	
 	initTruck : function(){
 		app.truck = new Truck(settings.videoData,app.container);
 		app.truck.src = app.preloader.getAsset("video360").src;
 		app.truck.type = settings.manifest.manifest[0].type;
-	    app.truck.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
+
+		app.truck.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
+		app.truck.dispatcher.addEventlistener("ANIMATION_COMPLETE",app.onExteriorAnimationDone);
+
 		app.truck.init();
 	},
 	
@@ -332,6 +360,7 @@ var app ={
 		}
 	},
 	
+
 	mobileShareToggle:function() {
 		$('#shareMenuShelf').toggleClass('show');
 	},
@@ -422,8 +451,8 @@ var app ={
 	},
 
 	/*---------------------------------------------------
-	  RENDER
-	  --------------------------------------------------*/
+	RENDER
+	--------------------------------------------------*/
 	
 	animate:function (){
 		settings.fps.now = Date.now();
@@ -436,15 +465,10 @@ var app ={
 				}else{
 					app.interior.render();
 				}
-				
-			
 			settings.fps.then = settings.fps.now - (settings.fps.delta % settings.fps.interval);
 		}
 		requestAnimationFrame(app.animate);
 	},
-
-	/*--------------------------------------------*/ 
-
 };
 
 window.onload = app.init;
