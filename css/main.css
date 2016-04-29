@@ -50,7 +50,6 @@ figure {
   -webkit-user-select: none; /* Chrome, Safari, and Opera */
   -webkit-touch-callout: none; /* Disable Android and iOS callouts*/
 }
-
 .browserupgrade {
     margin: 0.2em 0;
     background: #ccc;
@@ -90,14 +89,15 @@ Fonts:
 		medium: 	500
 		black: 	900
 
-zindex:
-	preloader: 	500
-	logo: 			200
-	legals: 		300
-	menus: 		400
-	overlay: 		100
-	viewport: 	0
-	video: 	  -100
+zindex:        Mob      Desk
+	orientlock 	600 		N/A
+	preloader: 	500 		500
+	overlay: 		400 		200
+	legals: 		300 		300
+	menus: 		200 		100
+	logo: 			100 		400
+	viewport: 	0 			0
+	video: 	  -100 		-100
 
 ==========================================================================*/
 
@@ -133,6 +133,12 @@ i {
     -moz-osx-font-smoothing: grayscale;
 }
 
+.icon-menu:before {
+    content: "\e908";
+}
+.icon-link:before {
+    content: "\e909";
+}
 .icon-cross:before {
     content: "\e907";
 }
@@ -190,7 +196,8 @@ html, body {
 	top:0;
 }
 .nav--bottom {
-	bottom: 0;
+	bottom: 10px;
+	text-align: center;
 }
 
 @media (min-width: 750px) {
@@ -199,12 +206,16 @@ html, body {
 		right:0;
 		padding: 20px 30px;
 	}
+	.nav--bottom {
+		bottom: 0;
+		text-align: right;
+	}
 }
 
 .logo {
 	position: absolute;
-	top:10px; left:0px;
-	z-index: 200;
+	top:20px; left:0px;
+	z-index: 100;
 	width: 100%; height: auto;
 	padding: 0 20px;
 	text-align: center;
@@ -212,10 +223,11 @@ html, body {
 	font-weight: 700;
 }
 .logo img {
-	width: 180px;
+	width: 160px;
 }
 @media (min-width: 750px) {
 	.logo {
+		z-index: 400;
 		top:30px;
 		left:30px;
 		width: 200px;
@@ -385,7 +397,7 @@ html, body {
 	position: absolute;
 	top:0; right:0; bottom:0; left:0;
 	background: #000;
-	z-index: 999;	
+	z-index: 600;	
 	color: #fff;
 	font-family: "orbitron",sans-serif;
 	font-size: 18px;
@@ -428,15 +440,15 @@ html.orient-lock .orientation-lock {
 	font-family: "industry",sans-serif;
 	margin: 0;
 	padding: 0;
-	font-weight: 700;
+	font-weight: 200;
 	letter-spacing: 0.1em;
 	font-size: 12px;
 	line-height: 1.1;
 	vertical-align: baseline;
-	z-index: 400;
+	z-index: 200;
 }
 .menu li {
-	display: inline-table;
+	display: inline-block;
 	vertical-align: middle;
 }
 .menu a {
@@ -449,10 +461,6 @@ html.orient-lock .orientation-lock {
 	font-size: 15px;
 	margin-top: 2px;
 }
-
-.menu--vetical li i {
-	
-}
 .menu--legals {
 	display: block;
 	width: 100%;
@@ -463,47 +471,49 @@ html.orient-lock .orientation-lock {
 	margin: 0 10px 10px 10px
 }
 
+@media (max-width: 749px) {
+	li.menu__overlay {
+		display: none;
+		position: fixed;
+		top:0; right:0; bottom:0; left:-3px;
+		background: #000;
+		border: 20px solid #000;
+	}
+	.menu__overlay__bkg {
+	position: absolute;
+	top:50%; left:50%;
+	width: 100%; height: 100%;
+	transform: translate(-50%, -50%);
+	border: 1px solid;
+	border-color: rgba(25, 38, 19,0.75);
+	background-color: rgba(25, 38, 19, 0.30);
+	background-image:url('../img/keyart/pattern.png');
+	background-position: center center;
+	background-size: 6px;
+	background-repeat: repeat;
+	}
+	
+	.menu__overlay > ul {
+		position: absolute;
+		display: block;
+		width: 100%;
+		top: 50%; left:50%;
+		transform: translate(-50%, -50%);
+		padding: 10px;
+		text-align: center;
+	}
+	.menu__overlay ul ul {
+		margin-bottom: 5px;
+	}
+	.menu__overlay ul ul li {
+		margin: 5px 5px;
+		
+	}
+}
+
 /*--------------------------------------------------------------------------*/
 /*!	Mobile menu--share 	*/
 /*--------------------------------------------------------------------------*/
-.menu--share, .menu--links {
-	color:rgb(231, 186, 18);
-}
-.share-menu__link {
-	width: 30px;
-}
-@media (max-width: 749px) {
-	.share-menu__toggle {
-		margin-bottom: 10px;
-	}
-	.menu--share {
-		float: right;
-	}
-	.share-menu__shelf {
-		display: none;
-		margin-top: 8px;
-		margin-left: -4px;
-	}
-	.share-menu__shelf.show {
-		display: block;
-	}
-	li.share-menu {
-		position: relative;
-		margin-right: 5px;
-	}
-	li.share-menu ul {
-		position: absolute; 
-		top: 40px; left:0;
-	}
-	li.share-menu__link {	
-		display: block!important;
-		margin-bottom: 10px;
-	}
-}
-@media (min-width: 750px) {
-	li.share-menu__link {
-	}
-}
 
 /*==========================================================================*/
 /*!	Btns	*/
@@ -524,6 +534,7 @@ html.orient-lock .orientation-lock {
 	border: 1px solid rgba(231, 186, 18, 0.7);
 	background: rgba(29, 34, 43, 0.7);
 	overflow:hidden;
+	color:rgb(231, 186, 18);
 }
 .btns--box a:before, .btns--box a:after {
 	content: '';
@@ -686,13 +697,52 @@ html.orient-lock .orientation-lock {
 .legals__close.btn--diamond span:before, .legals__close.btn--diamond span:after {
 	background-color: rgb(194, 194, 194);
 }
+#menuToggle {
+	position: fixed;
+	top:20px;left: 18px;
+	width: 39px; height:37px;
+	z-index: 999;
+	
+}
+#menuToggle a {
+	color: rgb(231, 186, 18)!important;
+}
+#menuToggle a.active {
+	color: rgb(29, 34, 43)!important;
+}
+#menuToggle a:hover:before {
+	right: 145%!important;
+	opacity: 1!important;
+}
+#menuToggle a:hover:after {
+	left: 145%!important;
+	opacity: 0!important;
+}
+#menuToggle a.active:hover:before {
+	right: -45%!important;
+	opacity: 0!important;
+}
+#menuToggle a.active:hover:after {
+	left: -45%!important;
+	opacity: 1!important;
+}
+#menuToggle i {
+	margin-top: 15px;
+}
 /*--------------------------------------------------------------------------*/
 /*!	EQ button	*/
 /*--------------------------------------------------------------------------*/
 #mute-button {
 	display: block;
-	position: relative;
+	position: fixed;
+	top:20px;right: 18px;
 	width: 39px; height:37px;
+}
+@media (min-width: 750px) {
+	#mute-button {
+		position: relative;
+		top:0; right:0;
+	}
 }
 .eq {
   position: absolute;
@@ -810,14 +860,14 @@ a:hover .eq__bar {
 /*==========================================================================*/
 .overlay {
 	position: absolute;
-	z-index : 100;
+	z-index : 400;
 	/* Centering allows for animation to remain centered */
-	top:58%;
+	top:50%;
 	left:50%;
 	transform: translate(-50%, -50%);
 	display: none;
 	width : 100%;
-	height: 65vh;
+	height: 100%;
 	border-top: 1px solid;
 	border-bottom: 1px solid;
 	border-color: rgba(37, 206, 0,0.75);
@@ -917,7 +967,7 @@ a:hover .eq__bar {
 .overlay__close {
 	padding-top: 0.45em;
 	position: absolute;
-	top:-15px; right:14px;
+	top:24px; right:20px;
 	border-color: rgba(231, 186, 18, 0.7);
 	color:rgb(231, 186, 18);
 }
@@ -950,6 +1000,7 @@ a:hover .eq__bar {
 		bottom: auto;
 		height: 70vh;
 		overflow: hidden;
+		z-index: 200;
 	}
 	.overlay__scroll {
 		overflow: hidden;

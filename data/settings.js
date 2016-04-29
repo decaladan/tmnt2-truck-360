@@ -5,6 +5,8 @@ var settings = {
 	preloaded : false,
 	plAnimating : true,
 	olayAnimating : false,
+	menuMobileOpen : false,
+	menuMobileAnimating : false,
 	language : 'en',
 	music_on:true,
 	music_playing: false,
