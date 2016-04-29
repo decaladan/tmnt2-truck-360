@@ -13,6 +13,8 @@ var gutil = require('gulp-util');
 var jshint = require('gulp-jshint');
 var stylish = require('jshint-stylish');
 var inject = require('gulp-inject');
+var autoprefixer = require('gulp-autoprefixer');
+var cleanCSS = require('gulp-clean-css');
 
 gulp.task('test', function(){
 	console.log('This is simply a test. HI!');
@@ -97,6 +99,23 @@ gulp.task('index', function () {
   return target.pipe(inject(sources))
     .pipe(gulp.dest('./build'));
 });
+
+gulp.task('cssfix', function () {
+	return gulp.src('css/main.css')
+		.pipe(autoprefixer({
+			browsers: ['last 2 versions'],
+			cascade: false
+		}))
+		.pipe(gulp.dest('./'));
+});
+
+gulp.task('minify-css', function() {
+  return gulp.src('css/*.css')
+    .pipe(cleanCSS({compatibility: 'ie8'}))
+    .pipe(gulp.dest('./'));
+});
+
+
 
 gulp.task("default", ["clean", "build"], function() {
   gulp.start('index');
