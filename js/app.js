@@ -389,8 +389,6 @@ var app ={
 				}else{
 					app.interior.render();
 				}
-				
-			
 			settings.fps.then = settings.fps.now - (settings.fps.delta % settings.fps.interval);
 		}
 		requestAnimationFrame(app.animate);
