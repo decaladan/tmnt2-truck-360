@@ -6,6 +6,7 @@ Video5 = function(src,type) {
 	this.src = src;
 	this.type = type;
 	this.autoPlay = false;
+	this.loop = false;
 	this.dispatcher = new Dispatcher();
 };
 
@@ -31,7 +32,7 @@ Video5.prototype = {
 
 	onVideoReady:function(){
 		if(this.autoPlay) this.video.play();
-		this.dispatcher.dispatch("VIDEO_READY");
+		this.dispatcher.dispatch("VIDEO_READY",this);
 	},
 	
 	onVideoEnd : function(){
@@ -44,6 +45,7 @@ Video5.prototype = {
 	addVideo:function(){
 		this.video = document.createElement("video");
 		this.video.preload = true;
+		this.video.loop = this.loop;
 		this.video.onloadeddata = this.onVideoReady.bind(this);
 		this.video.onended  = this.onVideoEnd.bind(this);
 		this.video.load();

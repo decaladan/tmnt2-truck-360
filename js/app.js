@@ -226,9 +226,13 @@ var app ={
 		app.state = 1;
 		app.truck.hide();
 		app.hotspots.hide();
+		
+		app.interior.comingFromOutside  = true;
 
-		app.interior.show();
-		app.interior.intro();
+		app.interior.showSection(0);
+		
+		//app.interior.show();
+		//app.interior.intro();
 		//app.onResize();
 	},
 
@@ -285,9 +289,9 @@ var app ={
 	},
 	
 	initInterior : function(){
-		app.interior = new Interior(app.container);
-		app.interior.src  =  app.preloader.getAsset("interior").src;
-		app.interior.dispatcher.addEventlistener("VIDEO_READY",app.onInteriorReady);
+		app.interior = new Interior(settings.interior, app.container);
+		//app.interior.src  =  app.preloader.getAsset("interior").src;
+		//app.interior.dispatcher.addEventlistener("VIDEO_READY",app.onInteriorReady);
 		app.interior.dispatcher.addEventlistener("OUTRO_COMPLETE",app.onExitInterior);
 		app.interior.init();
 	},
@@ -384,6 +388,7 @@ var app ={
 		if (settings.fps.delta > settings.fps.interval) {
 			if(settings.debug) app.stats.update();
 				if(app.state === 0){
+					console.log("in")
 					app.truck.render();
 					app.hotspots.render(app.truck.video.currentTime);
 				}else{

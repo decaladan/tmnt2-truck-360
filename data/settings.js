@@ -82,6 +82,41 @@ var settings = {
 		delta : 0,
 	},
 
+
+	interior : [
+		{
+			navBtnClass : "hotspotNav-button", 
+			name : "sectionA",
+			type : "video",
+			urlDesktop : "vid/tmnt_interior_720.mp4",
+			urlMobile : "vid/tmnt_interior_720.mp4"
+		},
+		
+		{
+			navBtnClass : "hotspotNav-button", 
+			name : "sectionB",
+			type : "video",
+			urlDesktop : "vid/tmnt_interior_720b.mp4",
+			urlMobile : "vid/tmnt_interior_720b.mp4"
+		},
+		
+		{
+			navBtnClass : "hotspotNav-button", 
+			name : "sectionC",
+			type : "video",
+			urlDesktop : "vid/tmnt_interior_720.mp4",
+			urlMobile : "vid/tmnt_interior_720.mp4"
+		},
+
+		{
+			navBtnClass : "hotspotNav-button", 
+			name : "sectionD",
+			type : "video",
+			urlDesktop : "vid/tmnt_interior_720.mp4",
+			urlMobile : "vid/tmnt_interior_720.mp4"
+		}
+	],
+
 	/* scale and position are x y z values */
 	hotspotData : {
 			id : "hotspotHolder", 

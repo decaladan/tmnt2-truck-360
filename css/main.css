@@ -1166,7 +1166,7 @@ p {
     transform: translateX(-50%);
 }
 
-#hotspotNav .hotspotNav-button{
+.hotspotNav-button{
     background : #FF0632;
     color : white;
     font-size : 60px;
