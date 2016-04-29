@@ -41,7 +41,11 @@ AssetManager.prototype = {
 		EVENT HANDLERS
 	--------------------------------------------------*/
 	onOutroDone:function(){
-		this.dispatcher.dispatch("COMPLETE_EVENT");
+		if( this.error === true){
+			return;
+		} else {
+			this.dispatcher.dispatch("COMPLETE_EVENT");
+		}
 	},
 	
 	onProgress:function(){
@@ -51,14 +55,14 @@ AssetManager.prototype = {
 	},
 
 	onComplete:function(){
-		if(this.view){
+		if(this.view && !this.error){
 			this.view.outro();
 		}
 	},
 
 	handleFileError:function(e){
+		this.error = true;
 		alert(e.type + "! | " + e.title + " = " + e.data.src);
-		return;
 	},
 
 	/*---------------------------------------------------*/
