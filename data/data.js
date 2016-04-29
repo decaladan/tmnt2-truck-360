@@ -45,27 +45,27 @@ var data = {
 		social_links: [
 			{
 				link_icon: "icon-facebook",
-				link_url: "#",
+				link_url: "https://www.facebook.com/TMNTfilm",
 				link_show: true,
 			},
 			{
 				link_icon: "icon-twitter",
-				link_url: "#",
+				link_url: "https://twitter.com/ParamountUK",
 				link_show: true,
 			},
 			{
 				link_icon: "icon-instagram",
-				link_url: "#",
+				link_url: "https://www.instagram.com/ParamountUK/",
 				link_show: true,
 			},
 			{
 				link_icon: "icon-google-plus",
-				link_url: "#",
+				link_url: "https://plus.google.com/+ParamountPictures/videos",
 				link_show: true,
 			},
 			{
 				link_icon: "icon-youtube",
-				link_url: "#",
+				link_url: "https://www.youtube.com/user/TMNTMovie1",
 				link_show: true,
 			},
 		]
