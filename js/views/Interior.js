@@ -227,7 +227,6 @@ Interior.prototype = {
 	addVideo : function(src){
 		var video = new Video5(src,settings.videoTypeOthers);
 		if(Detectizr.os.name != "ios") {
-			alert("ios")
 			video.autoPlay = true;
 		}
 		video.loop = true;
