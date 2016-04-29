@@ -12,7 +12,7 @@ var settings = {
 	music_loop:true,
 
 
-	resolutionDesktop : "_480",
+	resolutionDesktop : "_720",
 	resolutionMobile : "_720",
 	videoTypeChrome : "video/webm",
 	videoTypeOthers : "video/mp4",

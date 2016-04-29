@@ -243,22 +243,6 @@ Truck.prototype = {
 		return planeMesh;
 	},
 
-	addVideoPlane:function(){
-		this.texture = new THREE.VideoTexture( this.video );
-		this.texture.minFilter = THREE.LinearFilter;
-		this.texture.magFilter = THREE.LinearFilter;
-		this.texture.format = THREE.RGBFormat;
-		this.texture.needsUpdate = true;
-
-		var planeGeo = new THREE.PlaneBufferGeometry( this.info.meshSize,this.info.meshSize );
-		this.vidMat = new THREE.MeshBasicMaterial( { color: 0xffffff,map:this.texture } );
-		this.vidMat.needsUpdate = true;
-	
-		this.planeMesh = new THREE.Mesh( planeGeo, this.vidMat );
-		this.scene.add(this.planeMesh);
-	},
-
-
 	calculateDistances:function(time){
 		var  vals = {};
 		if( time > this.video.currentTime){

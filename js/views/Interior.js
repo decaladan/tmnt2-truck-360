@@ -9,8 +9,8 @@ Interior = function(container) {
 	this.velocity = {};
 	this.dispatcher = new Dispatcher();
 	this.orientation = 0;
-
-	this.counter =0;
+	this.canHover = false;
+	this.cameraHoverCounter = 0;
 };
 
 Interior.prototype = {
@@ -33,10 +33,16 @@ Interior.prototype = {
 		if(Detectizr.os.name != "ios") this.videoTexture.video.play();
 		app.soundManager.play("interior_panel_on");
 		TweenMax.to(this.ambientLight,0.5,{delay:0.8,intensity:1});
-		TweenMax.fromTo(this.camera.position,1,{delay:0.8,z:1000,y:20},{y:0,z:60,onComplete:this.bindEvents.bind(this)});
+		TweenMax.fromTo(this.camera.position,1,{delay:0.8,z:1000,y:20},{ y:0, z:60 ,onComplete : this.onIntroCompleted.bind(this) });
+	},
+	
+	onIntroCompleted : function(){
+		this.bindEvents();
+		this.canHover = true;
 	},
 
 	outro : function(){
+		this.canHover = false;
 		app.soundManager.play("interior_panel_off");
 		TweenMax.to(this.ambientLight,0.4,{delay:0.2,intensity:0});
 		TweenMax.to(this.camera.position,1,{delay:0.4,z:200,y:20,onComplete:this.hide.bind(this)});
@@ -93,41 +99,9 @@ Interior.prototype = {
 		this.outro();
 	},
 	
-	onGyro : function(event){
-		//TweenMax.to(this.camera.rotation,0.2,{y:-this.rotationLeft,overwrite:true})
-		if(this.orientation === 0){
-			this.velocity.x =  Math.round(event.gamma) / 2000;
-			this.velocity.y =  Math.round(event.beta) / 2000;
-
-		}else{
-			this.velocity.x =  Math.round(event.beta) / 2000;
-			this.velocity.y =  Math.round(event.gamma) / 2000;
-		}
-
-
-		
-		if( this.camera.rotation.y > 0.05  && ( this.velocity.x > 0 ) ){
-			return
-		}
-		if( this.camera.rotation.y < -0.05  && ( this.velocity.x < 0) ){
-			return
-		}
-		if( this.camera.rotation.x > 0.05  && ( this.velocity.y > 0 ) ){
-			return
-		}
-
-		if( this.camera.rotation.x < -0.05  && ( this.velocity.y < 0) ){
-			return
-		}
-
-		//this.camera.rotation.y += this.velocity.x;
-		//this.camera.rotation.x += this.velocity.y;
-	},
-
 	orientationchange : function(event){
 		if(this.ready){
 			this.orientation = window.orientation || 0 ;
-			this.checkRotationLimits();
 			this.resize();
 		}
 	},
@@ -193,22 +167,10 @@ Interior.prototype = {
 
 		this.eventMove = this.onMouseMove.bind(this);
 		this.container.addEventListener((Detectizr.device.type == "desktop" ? "mousemove" : "touchmove"), this.eventMove, false);
-
-
-		if(Detectizr.device.type != "desktop") {
-			this.orientation = window.orientation || 0;
-			this.checkRotationLimits();
-			this.eventGyro = this.onGyro.bind(this);
-			TweenMax.to(this.camera.position)
-			//window.addEventListener("deviceorientation", this.eventGyro);
-		}
 	},
 	
 	unbindEvents : function(){
 		this.container.removeEventListener((Detectizr.device.type == "desktop" ? "mousemove" : "touchmove"), this.eventMove, false);
-		if(Detectizr.device.type != "desktop"){
-			window.removeEventListener("deviceorientation", this.eventGyro);
-		}
 		this.container.removeEventListener("click", this.eventClick, false);
 	},
 
@@ -235,19 +197,9 @@ Interior.prototype = {
 		this.mesh.scale.z = 1 * (ratio / tm);
 	},
 
-	checkRotationLimits : function(){
-		if(this.orientation === 0){
-			this.rotationRight = 0.55;
-			this.rotationLeft = 0.5;
-		}else{
-			this.rotationRight = 0.4;
-			this.rotationLeft = 0.35;
-		}
-	},
-	
 	render : function(){
 		if(this.ready){
-			this.counter += 0.01;
+			
 			
 			if(Detectizr.os.name === "ios"){
 				this.videoTexture.video.currentTime += 1/60;
@@ -255,12 +207,16 @@ Interior.prototype = {
 					this.videoTexture.video.currentTime = 0;
 				}
 			}
-			
-			this.camera.position.x = 10 * Math.sin(this.counter)
-			this.camera.position.z =60 + (10 * Math.cos(this.counter))
-			
+			if(this.canHover) this.cameraHover();
 			this.renderer.render(this.scene, this.camera);
 		}
+	},
+
+	cameraHover : function (){
+		this.cameraHoverCounter += 0.01;
+		this.camera.position.x = 10 * Math.sin(this.cameraHoverCounter)
+		this.camera.position.z = 60 + (10 * Math.cos(this.cameraHoverCounter))
+			
 	}
 
 
