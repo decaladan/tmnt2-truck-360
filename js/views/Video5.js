@@ -5,8 +5,7 @@ Video5 = function(src,type) {
 	this.video ="";
 	this.src = src;
 	this.type = type;
-	this.autoPlay = false;
-	this.loop = false;
+	this.autoPlay  = false;
 	this.dispatcher = new Dispatcher();
 };
 
@@ -31,12 +30,9 @@ Video5.prototype = {
 	--------------------------------------------------*/
 
 	onVideoReady:function(){
-		if(this.autoPlay) this.video.play();
-		this.dispatcher.dispatch("VIDEO_READY",this);
-	},
-	
-	onVideoEnd : function(){
-		this.dispatcher.dispatch("VIDEO_END");
+		this.dispatcher.dispatch("VIDEO_READY");
+		
+
 	},
 
 	/*---------------------------------------------------
@@ -45,12 +41,11 @@ Video5.prototype = {
 	addVideo:function(){
 		this.video = document.createElement("video");
 		this.video.preload = true;
-		this.video.loop = this.loop;
 		this.video.onloadeddata = this.onVideoReady.bind(this);
-		this.video.onended  = this.onVideoEnd.bind(this);
-		this.videoHack();
-		this.video.load();
 		this.video.appendChild(this.addSource(this.src,this.type));
+		this.videoHack();
+		this.video.autoplay = this.autoPlay;
+		this.video.loop = true;
 	},
 
 	addSource:function(src,type){
@@ -61,12 +56,11 @@ Video5.prototype = {
 	},
 	
 	videoHack:function(){
+		this.video.load();
 		if(Detectizr.device.type != "desktop"){
-			this.video.load();
 			this.video.play();
 			this.video.pause();
 			if(Detectizr.device.model == "iphone"){
-				this.video.pause();
 				this.video.currentTime = 0;
 			}else{
 				TweenMax.delayedCall(0.3,function(){
@@ -79,4 +73,5 @@ Video5.prototype = {
 
 	
 };
+
 

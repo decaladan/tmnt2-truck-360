@@ -4,6 +4,7 @@ var app ={
 	container : document.getElementById("container"),
 	wrapper : document.getElementById('wrapper'),
 	state : 0,
+	initialized : false,
 
 	/*---------------------------------------------------
 		INITIALIZER
@@ -124,23 +125,26 @@ var app ={
 	EVENT HANDLERS
 	--------------------------------------------------*/
 	onAssetsReady:function(event){
-		if (Detectizr.device.type === "mobile") {
-			app.orientationLock();
+		if(!app.initialized){
+			if (Detectizr.device.type === "mobile") {
+				app.orientationLock();
+			}
+			// start sound manager
+			app.initSoundManager();
+			// start sounds
+			app.initSound();
+			// start interior
+			app.initInterior();
+			// start truck
+			app.initTruck();
+			// start hotposts
+			app.initHotSpots();
+			// start overlay
+			app.initOverlay();
+			// bind events
+			app.bindEvents();
+			app.initialized = true;
 		}
-		// start sound manager
-		app.initSoundManager();
-		// start sounds
-		app.initSound();
-		// start interior
-		app.initInterior();
-		// start truck
-		app.initTruck();
-		// start hotposts
-		app.initHotSpots();
-		// start overlay
-		app.initOverlay();
-		// bind events
-		app.bindEvents();
 	},
 	
 
@@ -309,6 +313,7 @@ var app ={
 	},
 	
 	initTruck : function(){
+		console.log("init truck")
 		app.truck = new Truck(settings.videoData,app.container);
 		app.truck.src = app.preloader.getAsset("video360").src;
 		app.truck.type = settings.manifest.manifest[0].type;
@@ -468,7 +473,6 @@ var app ={
 		if (settings.fps.delta > settings.fps.interval) {
 			if(settings.debug) app.stats.update();
 				if(app.state === 0){
-					console.log("in")
 					app.truck.render();
 					app.hotspots.render(app.truck.video.currentTime);
 				}else{

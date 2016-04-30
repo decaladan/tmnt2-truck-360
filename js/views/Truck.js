@@ -172,6 +172,7 @@ Truck.prototype = {
 	},
 	
 	onVideoReady:function(){
+		console.log("video truck is ready")
 		this.ready = true;
 		this.video = this.videoTexture.video;
 		this.initGL();
