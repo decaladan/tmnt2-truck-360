@@ -6,6 +6,7 @@ Video5 = function(src,type) {
 	this.src = src;
 	this.type = type;
 	this.autoPlay  = false;
+	this.loop = false;
 	this.dispatcher = new Dispatcher();
 };
 
@@ -31,10 +32,11 @@ Video5.prototype = {
 
 	onVideoReady:function(){
 		this.dispatcher.dispatch("VIDEO_READY");
-		
-
 	},
 
+	onVideoEnded : function(){
+		this.dispatcher.dispatch("VIDEO_END");
+	},
 	/*---------------------------------------------------
 		FUNCTIONS
 	--------------------------------------------------*/
@@ -42,10 +44,11 @@ Video5.prototype = {
 		this.video = document.createElement("video");
 		this.video.preload = true;
 		this.video.onloadeddata = this.onVideoReady.bind(this);
+		this.video.onended = this.onVideoEnded.bind(this);
 		this.video.appendChild(this.addSource(this.src,this.type));
 		this.videoHack();
 		this.video.autoplay = this.autoPlay;
-		this.video.loop = true;
+		this.video.loop = this.loop;
 	},
 
 	addSource:function(src,type){

@@ -232,7 +232,6 @@ Interior.prototype = {
 		video.loop = true;
 		video.dispatcher.addEventlistener("VIDEO_READY",this.onVideoReady.bind(this));
 		video.init();
-		video.video.loop = true;
 		return video;
 	},
 	
