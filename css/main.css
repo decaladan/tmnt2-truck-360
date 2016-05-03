@@ -720,17 +720,18 @@ html.orient-lock .orientation-lock {
 	left: 145%!important;
 	opacity: 0!important;
 }
-#menuToggle a.active:hover:before {
+#menuToggle a.active {
+	
+}
+#menuToggle a.active:before, #menuToggle a.active:hover:before {
 	right: -45%!important;
 	opacity: 0!important;
 }
-#menuToggle a.active:hover:after {
+#menuToggle a.active:after, #menuToggle a.active:hover:after {
 	left: -45%!important;
 	opacity: 1!important;
 }
-#menuToggle i {
-	margin-top: 15px;
-}
+
 /*--------------------------------------------------------------------------*/
 /*!	EQ button	*/
 /*--------------------------------------------------------------------------*/

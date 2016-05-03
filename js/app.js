@@ -267,22 +267,8 @@ var app ={
 	onExteriorAnimationDone : function(){
 		app.hotspots.show();
 	},
-
-	mobileShareToggle:function() {
-		$('#shareMenuShelf').toggleClass('show');
-	},
 	
-	legalsToggle:function() {
-		$('#legalsSlider').toggleClass('show');
-	},
 	
-	orientationLock:function() {
-		if (window.orientation === 0) {
-			$('html').removeClass('orient-lock');
-		} else {
-			$('html').addClass('orient-lock');
-		}
-	},
 	/*--------------------------------------------*/
 	
 	/*---------------------------------------------------
@@ -373,11 +359,6 @@ var app ={
 		}
 	},
 	
-
-	mobileShareToggle:function() {
-		$('#shareMenuShelf').toggleClass('show');
-	},
-	
 	legalsToggle:function() {
 		$('#legalsSlider').toggleClass('show');
 	},
@@ -392,7 +373,7 @@ var app ={
 		
 		
 	},
-	
+
 	mobileMenu:function() {
 		//alert(settings.menuMobileOpen);
 		
