@@ -91,8 +91,8 @@ Fonts:
 		black: 	900
 
 zindex:        Mob      Desk
-	orientlock 	600 		N/A
-	preloader: 	500 		500
+	orientlock 	500 		N/A
+	preloader: 	600 		600
 	overlay: 		400 		200
 	legals: 		300 		300
 	menus: 		200 		100
@@ -253,7 +253,7 @@ html, body {
 /*==========================================================================*/
 .preloader {
 	position: absolute;
- 	z-index: 500; 
+ 	z-index: 600; 
 	top: 0px; right:0px; bottom:0px; left:0px;
 	background-color:rgba(0,0,0,1);
 	color:#fff;
@@ -398,19 +398,22 @@ html, body {
 /*==========================================================================*/
 /*!	Orientation Lock	*/
 /*==========================================================================*/
+
 .orientation-lock {
 	display: none;
 	position: absolute;
 	top:0; right:0; bottom:0; left:0;
 	background: #000;
-	z-index: 600;	
+	z-index: 500;	
 	color: #fff;
 	font-family: "orbitron",sans-serif;
 	font-size: 18px;
 	text-align: center;
 }
-html.orient-lock .orientation-lock {
+@media (max-device-width: 749px) and (orientation: landscape) {
+.orientation-lock {
 	display: block;
+}
 }
 .orientation-lock:before {
 	content:'';

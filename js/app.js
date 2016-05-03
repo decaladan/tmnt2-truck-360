@@ -1,3 +1,29 @@
+// Avoid `console` errors in browsers that lack a console.
+(function() {
+    var method;
+    var noop = function () {};
+    var methods = [
+        'assert', 'clear', 'count', 'debug', 'dir', 'dirxml', 'error',
+        'exception', 'group', 'groupCollapsed', 'groupEnd', 'info', 'log',
+        'markTimeline', 'profile', 'profileEnd', 'table', 'time', 'timeEnd',
+        'timeline', 'timelineEnd', 'timeStamp', 'trace', 'warn'
+    ];
+    var length = methods.length;
+    var console = (window.console = window.console || {});
+
+    while (length--) {
+        method = methods[length];
+
+        // Only stub undefined methods.
+        if (!console[method]) {
+            console[method] = noop;
+        }
+    }
+}());
+
+// Place any jQuery/helper plugins in here.
+
+
 var app ={
 
 	/*DOM ELEMENTS */
@@ -126,9 +152,6 @@ var app ={
 	--------------------------------------------------*/
 	onAssetsReady:function(event){
 		if(!app.initialized){
-			if (Detectizr.device.type === "mobile") {
-				app.orientationLock();
-			}
 			// start sound manager
 			app.initSoundManager();
 			// start sounds
@@ -170,9 +193,6 @@ var app ={
 	onOrientationChange : function(event){
 		app.truck.orientationchange();
 		app.interior.orientationchange();
-		if (Detectizr.device.type === "mobile") {
-			app.orientationLock();
-		}
 	},
 
 	onHotSpotClicked:function(event,data){
@@ -363,17 +383,6 @@ var app ={
 		$('#legalsSlider').toggleClass('show');
 	},
 	
-	orientationLock:function() {
-		
-		if (window.orientation === 0) {
-			$('html').removeClass('orient-lock');
-		} else {
-			$('html').addClass('orient-lock');
-		}
-		
-		
-	},
-
 	mobileMenu:function() {
 		//alert(settings.menuMobileOpen);
 		
@@ -427,7 +436,7 @@ var app ={
 		document.addEventListener(app.visibilityChange, app.onVisibilityChange, false);
 		window.addEventListener('resize', app.onResize, false);
 
-		if(Detectizr.device.type != "desktop"){
+		if(Detectizr.device.type == "desktop"){
 			window.addEventListener("orientationchange", app.onOrientationChange);
 		}
 		
