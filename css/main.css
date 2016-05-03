@@ -132,8 +132,13 @@ i {
     /* Better Font Rendering =========== */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+              filter: blur(0);
+  -webkit-filter: blur(0);
 }
-
+[class^="icon-"]:before {
+	          filter: blur(0);
+  -webkit-filter: blur(0);
+}
 .icon-menu:before {
     content: "\e908";
 }
@@ -460,6 +465,7 @@ html.orient-lock .orientation-lock {
 .menu li i {
 	overflow: hidden;
 	font-size: 15px;
+	
 }
 .menu--legals {
 	display: block;
@@ -547,6 +553,8 @@ html.orient-lock .orientation-lock {
   background: rgb(231, 186, 18);
   -webkit-transform: skewX(-45deg);
           transform: skewX(-45deg);
+          filter: blur(0);
+  -webkit-filter: blur(0);
 }
 .btns--box a:before {
 	right: 145%;
@@ -560,11 +568,15 @@ html.orient-lock .orientation-lock {
   -webkit-transition: left 0.4s ease 0.0s, opacity 0.0s ease 0.4s;
   transition: left 0.4s ease 0.0s, opacity 0.0s ease 0.4s;
 }
-.menu--share.btns--box a:before {
+.btns--box .menu--share a:before {
+	width: 200%;
+	right:150%;
 	-webkit-transition: right 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
   transition: right 0.2s ease 0.0s, opacity 0.0s ease 0.42s;
 }
-.menu--share.btns--box a:after{
+.btns--box .menu--share a:after{
+	width: 200%;
+	left:150%;
 	  -webkit-transition: left 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
   transition: left 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
 }
@@ -579,14 +591,19 @@ html.orient-lock .orientation-lock {
 	left: -45%;
   opacity: 1;
 }
+.btns--box .menu--share a:hover:before {
+	right: -50%;
+}
+.btns--box .menu--share a:hover:after {
+	left: -50%;
+}
 .btns--box a {
 	overflow: hidden;
 }
 .btns--box a i {
 	overflow: hidden;
-	position: absolute;
-	top:50%; left:50%;
-	transform: translate(-50%, -50%);
+	position: relative;
+	top:7px; left:0;
 	z-index: 10;
 	transition:color 0.2s ease;
 }
@@ -605,7 +622,6 @@ html.orient-lock .orientation-lock {
   display: block!important;
   width: 30px;
   height: 30px;
-  padding-top: 0.55em;
   text-align: center;
   transition:color 0.4s ease;
   font-size: 12px;
@@ -614,9 +630,8 @@ html.orient-lock .orientation-lock {
 	color: rgb(29, 34, 43);
 }
 .btn--diamond i {
-  position: absolute;
-  top:50%; left:50%;
-  transform: translate(-50%, -50%);
+  position: relative;
+  top: 7px;
   text-align: center;
   pointer-events: none;
 }
@@ -630,7 +645,8 @@ html.orient-lock .orientation-lock {
   display: block;
   width: 100%;
   height: 100%;
-  transform: rotate(45deg);
+  transform: rotate(45deg) translateZ(0) scale(1.0, 1.0);
+  backface-visibility: hidden;
   border: 1px solid;
   border-color: inherit;
   border-radius: 5px;
@@ -677,9 +693,10 @@ html.orient-lock .orientation-lock {
 	.btn--diamond {
 		width: 45px; height: 45px;
 		font-size: 15px;
-		padding-top: 0.95em;
 	}
-	
+	.btn--diamond i {
+		top: 15px;
+	}
 }
 .overlay__close.btn--diamond span {
 	border-color: rgb(231, 186, 18);
@@ -969,7 +986,6 @@ a:hover .eq__bar {
 }
 
 .overlay__close {
-	padding-top: 0.45em;
 	position: absolute;
 	top:24px; right:20px;
 	border-color: rgba(231, 186, 18, 0.7);
@@ -1031,7 +1047,9 @@ a:hover .eq__bar {
 	}
 	.overlay__close {
 		top:35px; right:35px;
-		padding-top: 0.7em;
+	}
+	.overlay__close i {
+		top:11px;
 	}
 	.overlay__share {
 		top: 50%;
@@ -1122,7 +1140,7 @@ p {
 }
 .legals__close {
 	position: absolute;
-	padding-top: 0.45em;
+	
 	top: 20px; right:20px;
 	border-color: rgba(194, 194, 194, 0.45);
 	color: rgba(194, 194, 194, 0.45);
@@ -1133,10 +1151,12 @@ p {
 	margin: 10px 20px 10px 0px;
 	height: auto;
 }
-
+.legals__close i {
+	top:6px;
+}
 @media (min-width: 750px) {
-	.legals__close {
-		padding-top: 0.65em;
+	.legals__close i {
+		top:11px;
 	}
 }
 
