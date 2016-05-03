@@ -12,11 +12,13 @@ var data = {
 		fb_url:'',
 		fb_description:'',
 		fb_image:'',
+		// default sharing image
 		social_image: 'http://www.ninjaturtlesmovie.co.uk/images/shareimage.jpg',
 		social_sharingpath:"http://127.0.0.1:8080/",
 		social_name: 'Teenage Mutant Ninja Turtles: Out of the Shadows',
 		social_caption: 'Teenage Mutant Ninja Turtles: Out of the Shadows',
 		social_description : 'Teenage Mutant Ninja Turtles: Out of the Shadows',
+		// twitter specific
 		twitter_at : 'TMNT2',
 		twitter_hashtag : 'TMNT2',
 	},
@@ -99,7 +101,7 @@ var data = {
 		[
 			{
 				id:1,
-				type:"video",
+				type:"photo",
 				subtitle: "TARTARUGA TRUCK",
 				subtitle_fsize:'14px',
 				title:"SEWER COVER",
@@ -109,11 +111,11 @@ var data = {
 				copy: "Measuring 550mm in diameter and weighing up to 120KG (300lbs), NYC sewer covers arm the Turtles’ Tartaruga Brothers truck with a formidable projectile weapon.",
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
-				content:"HeaugHGd1Kw",
+				content:"img/hotspot_gifs/tmnt2_ext_id1.gif",
 			},
 			{
 				id:2,
-				type:"video",
+				type:"photo",
 				subtitle: "Tartaruga Truck",
 				subtitle_fsize:'14px',
 				title:"LIGHT CLUSTER",
@@ -123,7 +125,7 @@ var data = {
 				copy: "This powerful light cluster enables the Turtles to temporarily blind their enemies.",
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
-				content:"5VpUTb3Ex_8",
+				content:"img/hotspot_gifs/tmnt2_ext_id2.gif",
 			},
 			{
 				id:3,
@@ -137,7 +139,7 @@ var data = {
 				copy: "Built specifically for Michelangelo, the Nunchuck Giganticus are controlled by robot arms inside the truck and allow the Turtles to defend themselves against hostile vehicles.",
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
-				content:"http://madebytommy.com/tmnt/preview_15_04_16/img/social/shareimage.jpg",
+				content:"img/hotspot_gifs/tmnt2_ext_id.gif",
 			},
 			{
 				id:4,
@@ -151,7 +153,7 @@ var data = {
 				copy: "While it may appear to be a garbage truck at first glance, everything about the Tartaruga Brothers truck has been upgraded. With a supercharged engine, the Turtles can chase their enemies with a surprising turn of speed.",
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
-				content:"http://madebytommy.com/tmnt/preview_15_04_16/img/social/shareimage.jpg",
+				content:"img/hotspot_gifs/tmnt2_ext_id4.gif",
 			},
 			{
 				id:5,
@@ -224,7 +226,7 @@ var data = {
 				copy: "Michelangelo’s weapon of choice are nunchucks, especially when they are giant mechanical ones (a.k.a ‘The Nunchuck Giganticus’) attached to a speeding truck.",
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
-				content:"http://madebytommy.com/tmnt/preview_15_04_16/img/social/shareimage.jpg",
+				content:"img/hotspot_gifs/tmnt2_int_id1.gif",
 			},
 			{
 				id:2,
