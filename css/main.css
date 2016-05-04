@@ -254,6 +254,7 @@ html, body {
 .browserupgrade {
 	display: none;
 	margin: 0;
+	width: 100%;
 	position: absolute;
 	top:0; right:0; bottom:0; left:0;
 	background: #000;
@@ -277,7 +278,7 @@ html, body {
 	background-repeat: repeat;
 	
 }
-.browserupgrade p {
+.browserupgrade > div {
 	position: absolute;
 	top:50%; left:50%;
 	transform: translate(-50%, -50%);
@@ -286,6 +287,18 @@ html, body {
 	display: inline-block;
 	width: 150px;
 	height: auto;
+}
+.browserupgrade table {
+	position: relative;
+	z-index: 999;
+	display: inline-table;
+}
+.browserupgrade table td {
+	padding: 20px;
+	
+}
+.browserupgrade table td img {
+	width: 75px; height: auto;
 }
 /*==========================================================================*/
 /*!	Preloader	*/
