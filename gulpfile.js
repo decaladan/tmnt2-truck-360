@@ -95,9 +95,9 @@ gulp.task("build", ['minifyScripts'], function() {
 
 gulp.task('index', function () {
   var target = gulp.src('./build/index.html');
-  var sources = gulp.src(['./build/js/all.min.js'], {read: false});
+  var sources = gulp.src(['./build/js/all.min.js'], {read: true});
   return target.pipe(inject(sources))
-    .pipe(gulp.dest('./build'));
+    .pipe(gulp.dest('./build/'));
 });
 
 gulp.task('cssfix', function () {
@@ -114,7 +114,6 @@ gulp.task('minify-css', function() {
     .pipe(cleanCSS({compatibility: 'ie8'}))
     .pipe(gulp.dest('./'));
 });
-
 
 
 gulp.task("default", ["clean", "build"], function() {

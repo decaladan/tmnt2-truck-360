@@ -5,9 +5,6 @@ Interior = function(sections,container) {
 	--------------------------------------------------*/
 	this.container = container;
 	this.sections = sections;
-	
-
-
 	this.ready = false;
 	this.mouse = {};
 	this.velocity = {};
@@ -17,6 +14,7 @@ Interior = function(sections,container) {
 	this.cameraHoverCounter = 0;
 
 	this.currentMesh = ""; //REFERENCE FOR UPDATING MESH IT COULD BE MESHA OR MESHB.
+	this.interiorNav = document.getElementById("interiorNav");
 };
 
 Interior.prototype = {
@@ -28,10 +26,6 @@ Interior.prototype = {
 	--------------------------------------------------*/
 
 	init:function(){
-		//CODED THIS TO ADD MENU AND EXIT BUTTON BY CODE WE CAN DO THIS ON THE HTML
-		this.sections.forEach(this.addHotspotMenuButton.bind(this));
-		////////////////////////////
-		
 		this.initGL();
 		this.initCurvedMeshes();
 	},
@@ -64,11 +58,30 @@ Interior.prototype = {
 		if(this.comingFromOutside){
 			this.bindEvents();
 			this.comingFromOutside = false;
+
+			//CODED THIS TO ADD MENU AND EXIT BUTTON BY CODE WE CAN DO THIS ON THE HTML
+			// INTRO FINISHED HERE SO SHOW MENU
+			this.sections.forEach(this.addHotspotMenuButton.bind(this));
+			// console.log("my element am removing ",this.interiorNav);
+
+			//todo: add hotspots rendering in here.
+			this.addHotspots();
+			
+			////////////////////////////
+		
 		}
 		this.canHover = true;
 	},
 
 	outro : function(){
+		// hide interior nav
+		// clear html : REMOVE WHEN THEY ARE ACTUAL ELEMENTS
+		interiorNav.innerHTML = '';
+		// check
+		console.log("my element am removing ",this.interiorNav);
+		// animate it out
+		TweenMax.to(this.interiorNav,0.4, {autoAlpha: 1, opacity:0} );
+
 		this.canHover = false;
 		app.soundManager.play("interior_panel_off");
 		TweenMax.to(this.ambientLight,0.4,{delay:0.2,intensity:0});
@@ -84,6 +97,7 @@ Interior.prototype = {
 	show : function(){
 		this.view.style.display = "block";
 		this.intro();
+
 	},
 
 	/*---------------------------------------------------
@@ -93,6 +107,7 @@ Interior.prototype = {
 	onNavClick : function(event){
 		console.log(event.target.getAttribute("data-index"));
 		if (event.target.getAttribute("data-index") == 3){
+			console.log('exiting interior');
 			this.outro();
 		}else{
 			this.showSection( event.target.getAttribute("data-index") );
@@ -146,13 +161,34 @@ Interior.prototype = {
 	/*---------------------------------------------------
 		FUNCTIONS
 	--------------------------------------------------*/
+	addHotspots:function(){
+		console.log('add interior hotspots');
+
+		console.log(data.interior_hotspots);
+		console.log(this.container);
+		app.hotspots = new Hotspots(settings.interiorHotspotData,this.container, 'interior');
+
+		app.hotspots.dispatcher.addEventlistener("HOTSPOT_CLICK",app.onHotSpotClicked);
+		app.hotspots.dispatcher.addEventlistener("HOTSPOT_NAV_CLICK",app.onHotSpotNavClicked);
+
+		// app.hotspots.videoData = app.truck.getVideoData();
+		// app.hotspots.data.hotspots.forEach( function(element){
+		// 	element.img = app.preloader.getAsset(element.manifestId);
+		// });
+		// app.hotspots.init();
+	},
+
 	addHotspotMenuButton:function(element, index){
-        var btn = document.createElement("li");
-        btn.className = element.navBtnClass;
-        btn.setAttribute('data-index', index);
-        btn.addEventListener("click",this.onNavClick.bind(this));
-        document.getElementById("interiorNav").appendChild(btn);
-    },
+		// console.log("element =>", element, "    index =>", index);
+		var btn = document.createElement("li");
+		btn.className = element.navBtnClass;
+		btn.setAttribute('data-index', index);
+		btn.addEventListener("click",this.onNavClick.bind(this));
+		
+		this.interiorNav.appendChild(btn);
+
+		TweenMax.to(this.interiorNav,0.4, {autoAlpha: 1, display:'block'});
+	},
 
 	initGL : function(){
 		this.camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 4000 );
