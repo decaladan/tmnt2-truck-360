@@ -274,7 +274,7 @@ var app ={
 		
 		//app.interior.show();
 		//app.interior.intro();
-		//app.onResize();
+		app.onResize();
 	},
 
 	onExitInterior : function(){

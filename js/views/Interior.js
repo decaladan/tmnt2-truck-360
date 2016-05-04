@@ -40,7 +40,6 @@ Interior.prototype = {
 		switch( this.sections[sectionIndex].type ){
 			case "video" : this.setVideoOnMesh(this.sections[sectionIndex]); break;
 			case "image" : alert("image"); break;
-		
 		}
 	},
 
@@ -65,7 +64,7 @@ Interior.prototype = {
 			// console.log("my element am removing ",this.interiorNav);
 
 			//todo: add hotspots rendering in here.
-			this.addHotspots();
+			// this.addHotspots();
 			
 			////////////////////////////
 		
@@ -97,7 +96,6 @@ Interior.prototype = {
 	show : function(){
 		this.view.style.display = "block";
 		this.intro();
-
 	},
 
 	/*---------------------------------------------------
@@ -137,7 +135,6 @@ Interior.prototype = {
 	},
 
 	onVideoReady : function(){
-
 		this.currentMesh.material.map = this.addTexture(this.video.video);
 		this.currentMesh.material.map.needsUpdate = true;
 		this.currentMesh.material.needsUpdate = true;
@@ -163,19 +160,7 @@ Interior.prototype = {
 	--------------------------------------------------*/
 	addHotspots:function(){
 		console.log('add interior hotspots');
-
-		console.log(data.interior_hotspots);
-		console.log(this.container);
-		app.hotspots = new Hotspots(settings.interiorHotspotData,this.container, 'interior');
-
-		app.hotspots.dispatcher.addEventlistener("HOTSPOT_CLICK",app.onHotSpotClicked);
-		app.hotspots.dispatcher.addEventlistener("HOTSPOT_NAV_CLICK",app.onHotSpotNavClicked);
-
-		// app.hotspots.videoData = app.truck.getVideoData();
-		// app.hotspots.data.hotspots.forEach( function(element){
-		// 	element.img = app.preloader.getAsset(element.manifestId);
-		// });
-		// app.hotspots.init();
+		// to do
 	},
 
 	addHotspotMenuButton:function(element, index){
@@ -191,12 +176,12 @@ Interior.prototype = {
 	},
 
 	initGL : function(){
-		this.camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 4000 );
+		this.camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 1000 );
 		this.camera.position.z = 60;
 		
 		this.scene = new THREE.Scene();
 		
-		this.renderer = new THREE.WebGLRenderer( { antialias : true } );
+		this.renderer = new THREE.WebGLRenderer( { antialias : false } );
 		//this.renderer.setPixelRatio( window.devicePixelRatio );
 		this.renderer.setSize( window.innerWidth, window.innerHeight );
 		
@@ -296,7 +281,7 @@ Interior.prototype = {
 	addCurvedMesh : function(){
 		this.geometry = new THREE.SphereGeometry(300, 32, 16, 0, 2, 1, 1.2);
 
-		this.material = new THREE.MeshLambertMaterial({
+		this.material = new THREE.MeshBasicMaterial({
 			color: 0xffffff,
 			wireframe: false,
 			side:2
