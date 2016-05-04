@@ -64,7 +64,7 @@ Interior.prototype = {
 			// console.log("my element am removing ",this.interiorNav);
 
 			//todo: add hotspots rendering in here.
-			// this.addHotspots();
+			this.addHotspots();
 			
 			////////////////////////////
 		
@@ -75,7 +75,7 @@ Interior.prototype = {
 	outro : function(){
 		// hide interior nav
 		// clear html : REMOVE WHEN THEY ARE ACTUAL ELEMENTS
-		interiorNav.innerHTML = '';
+		this.interiorNav.innerHTML = '';
 		// check
 		console.log("my element am removing ",this.interiorNav);
 		// animate it out
@@ -176,7 +176,7 @@ Interior.prototype = {
 	},
 
 	initGL : function(){
-		this.camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 1000 );
+		this.camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 4000 );
 		this.camera.position.z = 60;
 		
 		this.scene = new THREE.Scene();
