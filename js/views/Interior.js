@@ -16,7 +16,7 @@ Interior = function(sections,container) {
 	this.canHover = false;
 	this.cameraHoverCounter = 0;
 
-	this.currentMesh = "" //REFERENCE FOR UPDATING MESH IT COULD BE MESHA OR MESHB.
+	this.currentMesh = ""; //REFERENCE FOR UPDATING MESH IT COULD BE MESHA OR MESHB.
 };
 
 Interior.prototype = {
@@ -91,7 +91,7 @@ Interior.prototype = {
 	--------------------------------------------------*/
 	
 	onNavClick : function(event){
-		console.log(event.target.getAttribute("data-index"))
+		console.log(event.target.getAttribute("data-index"));
 		if (event.target.getAttribute("data-index") == 3){
 			this.outro();
 		}else{
@@ -240,7 +240,7 @@ Interior.prototype = {
 		var myTexture = new THREE.Texture();
 		textureLoader.load( url, function ( image ) {
 			this.intro();
-		    this.currentMesh.material.map.image = image;
+			this.currentMesh.material.map.image = image;
 		}.bind(this));
 	},
 
@@ -340,11 +340,8 @@ Interior.prototype = {
 
 	cameraHover : function (){
 		this.cameraHoverCounter += 0.01;
-		this.camera.position.x = 10 * Math.sin(this.cameraHoverCounter)
-		this.camera.position.z = 60 + (10 * Math.cos(this.cameraHoverCounter))
-			
+		this.camera.position.x = 10 * Math.sin(this.cameraHoverCounter);
+		this.camera.position.z = 60 + (10 * Math.cos(this.cameraHoverCounter));
 	}
-
-
 };
 

@@ -1,24 +1,24 @@
 // Avoid `console` errors in browsers that lack a console.
 (function() {
-    var method;
-    var noop = function () {};
-    var methods = [
-        'assert', 'clear', 'count', 'debug', 'dir', 'dirxml', 'error',
-        'exception', 'group', 'groupCollapsed', 'groupEnd', 'info', 'log',
-        'markTimeline', 'profile', 'profileEnd', 'table', 'time', 'timeEnd',
-        'timeline', 'timelineEnd', 'timeStamp', 'trace', 'warn'
-    ];
-    var length = methods.length;
-    var console = (window.console = window.console || {});
+	var method;
+	var noop = function () {};
+	var methods = [
+		'assert', 'clear', 'count', 'debug', 'dir', 'dirxml', 'error',
+		'exception', 'group', 'groupCollapsed', 'groupEnd', 'info', 'log',
+		'markTimeline', 'profile', 'profileEnd', 'table', 'time', 'timeEnd',
+		'timeline', 'timelineEnd', 'timeStamp', 'trace', 'warn'
+	];
+	var length = methods.length;
+	var console = (window.console = window.console || {});
 
-    while (length--) {
-        method = methods[length];
+	while (length--) {
+		method = methods[length];
 
-        // Only stub undefined methods.
-        if (!console[method]) {
-            console[method] = noop;
-        }
-    }
+		// Only stub undefined methods.
+		if (!console[method]) {
+			console[method] = noop;
+		}
+	}
 }());
 
 // Place any jQuery/helper plugins in here.
@@ -319,7 +319,7 @@ var app ={
 	},
 	
 	initTruck : function(){
-		console.log("init truck")
+		console.log("init truck");
 		app.truck = new Truck(settings.videoData,app.container);
 		app.truck.src = app.preloader.getAsset("video360").src;
 		app.truck.type = settings.manifest.manifest[0].type;
@@ -391,11 +391,13 @@ var app ={
 			$('#menuToggle a').toggleClass('active');
 			$('#menuToggle i').toggleClass('icon-cross','icon-menu' );
 			settings.menuMobileAnimating = false;
-		}
+		};
 		
+		var tl;
+
 		if( !settings.menuMobileOpen && !settings.menuMobileAnimating) {
 			settings.menuMobileAnimating = true;
-			var tl = new TimelineMax({onComplete:aniFin});
+			tl = new TimelineMax({onComplete:aniFin});
 			tl
 				.set('#menuOverlay', {display:'block'})
 				.from('#menuOverlay', 0.5, {alpha:0, ease:Circ.easeInOut})
@@ -409,7 +411,7 @@ var app ={
 			
 		} else if (settings.menuMobileOpen && !settings.menuMobileAnimating){
 			settings.menuMobileAnimating = true;
-			var tl = new TimelineMax({onComplete:aniFin});
+			tl = new TimelineMax({onComplete:aniFin});
 			tl
 				.to('#mobileMenu', 0.5, {alpha: 0, ease:Circ.easeInOut})
 				.to('#overlaybkg', 0.3, {height: 1 ,ease:Circ.easeInOut})
@@ -427,7 +429,7 @@ var app ={
 	},
 	
 	mobHoverRemove:function(thisEl) {
-		$(thisEl).css({'pointer-events': 'none'}).css({'pointer-events': 'all'})
+		$(thisEl).css({'pointer-events': 'none'}).css({'pointer-events': 'all'});
 	},
 	
 	bindEvents:function(){

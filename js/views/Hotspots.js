@@ -1,105 +1,105 @@
 Hotspots = function(data,container,fps) {
-    this.data = data;
-    this.view = document.getElementById("hotspotHolder");
-    this.navView = document.getElementById("hotspotNav"); /*Should have its own class,but maybe too much */
-    this.dispatcher = new Dispatcher();
+	this.data = data;
+	this.view = document.getElementById("hotspotHolder");
+	this.navView = document.getElementById("hotspotNav"); /*Should have its own class,but maybe too much */
+	this.dispatcher = new Dispatcher();
 };
 
 Hotspots.prototype = {
-    constructor : Hotspots,
+	constructor : Hotspots,
 
-    /*---------------------------------------------------
-        INITIALIZER
-    --------------------------------------------------*/
-    
-    init:function(){
-        this.data.hotspots.forEach(this.addHotspot.bind(this));
-    },
+	/*---------------------------------------------------
+		INITIALIZER
+	--------------------------------------------------*/
+	
+	init:function(){
+		this.data.hotspots.forEach(this.addHotspot.bind(this));
+	},
 
-    /*---------------------------------------------------
-        SUPPOSED PUBLIC METHODS
-    --------------------------------------------------*/
-    show : function() {
-        this.view.style.opacity = 1;
-        this.view.style.display = "block";
-    },
+	/*---------------------------------------------------
+		SUPPOSED PUBLIC METHODS
+	--------------------------------------------------*/
+	show : function() {
+		this.view.style.opacity = 1;
+		this.view.style.display = "block";
+	},
 
-    hide : function(){
-        TweenMax.to(this.view,0.2,{opacity:0,onComplete:function(){
-             this.view.style.display = "none";
-        }.bind(this)})
-       
-        this.navView.style.display = "none";
-    },
-    
-    /*---------------------------------------------------
-        EVENT HANDLERS
-    --------------------------------------------------*/
-    
-    onHotspotClick:function(event){
-        this.data.hotspots[event.target.getAttribute("data-index")].index = event.target.getAttribute("data-index");
-        this.dispatcher.dispatch("HOTSPOT_CLICK",this.data.hotspots[ event.target.getAttribute("data-index")]);
-    },
-    
-    onNavClick : function (event){
-        var index = event.target.getAttribute("data-index");
-        this.dispatcher.dispatch("HOTSPOT_NAV_CLICK",this.data.hotspots[index].timeStamp);
-    },
+	hide : function(){
+		TweenMax.to(this.view,0.2,{opacity:0,onComplete:function(){
+			this.view.style.display = "none";
+		}.bind(this)});
 
-    /*--------------------------------------------------*/
-    
-    /*---------------------------------------------------
-        FUNCTIONS 
-    --------------------------------------------------*/
+		this.navView.style.display = "none";
+	},
+	
+	/*---------------------------------------------------
+		EVENT HANDLERS
+	--------------------------------------------------*/
+	
+	onHotspotClick:function(event){
+		this.data.hotspots[event.target.getAttribute("data-index")].index = event.target.getAttribute("data-index");
+		this.dispatcher.dispatch("HOTSPOT_CLICK",this.data.hotspots[ event.target.getAttribute("data-index")]);
+	},
+	
+	onNavClick : function (event){
+		var index = event.target.getAttribute("data-index");
+		this.dispatcher.dispatch("HOTSPOT_NAV_CLICK",this.data.hotspots[index].timeStamp);
+	},
 
-    addHotspot:function(element, index){
-        // bottom nav bar is now disabled barring conversation with PPI
-        // this.addHotspotMenuButton(element, index);
-        this.addHotspotButton(element, index);
-    },
-    
-    // addHotspotMenuButton:function(element, index){
-    //     var btn = document.createElement("li");
-    //     btn.className = this.data.navBtnClass;
-    //     btn.setAttribute('data-index', index);
-    //     btn.addEventListener("click",this.onNavClick.bind(this));
-    //     this.navView.appendChild(btn);
-    // },
+	/*--------------------------------------------------*/
+	
+	/*---------------------------------------------------
+		FUNCTIONS 
+	--------------------------------------------------*/
 
-    addHotspotButton:function(element, index){
-        element.img.id = element.img.title = "hotspot" + index;
-        element.img.className = element.class;
-        element.img.setAttribute('data-index', index);
-        element.imageWidth = -element.img.offsetWidth / 2;
-        element.imageHeight = -element.img.offsetHeight / 2;
-        this.view.appendChild(element.img);
-        element.img.addEventListener("click",this.onHotspotClick.bind(this));
-    },
+	addHotspot:function(element, index){
+		// bottom nav bar is now disabled barring conversation with PPI
+		// this.addHotspotMenuButton(element, index);
+		this.addHotspotButton(element, index);
+	},
+	
+	// addHotspotMenuButton:function(element, index){
+	//     var btn = document.createElement("li");
+	//     btn.className = this.data.navBtnClass;
+	//     btn.setAttribute('data-index', index);
+	//     btn.addEventListener("click",this.onNavClick.bind(this));
+	//     this.navView.appendChild(btn);
+	// },
 
-    render:function(time){
-        this.frame = Math.floor(time * this.videoData.fps) * 3;
-        this.data.hotspots.forEach(this.moveHotSpot.bind(this));
-    },
+	addHotspotButton:function(element, index){
+		element.img.id = element.img.title = "hotspot" + index;
+		element.img.className = element.class;
+		element.img.setAttribute('data-index', index);
+		element.imageWidth = -element.img.offsetWidth / 2;
+		element.imageHeight = -element.img.offsetHeight / 2;
+		this.view.appendChild(element.img);
+		element.img.addEventListener("click",this.onHotspotClick.bind(this));
+	},
 
-    moveHotSpot:function (element,index){
-      
-        this.x = element.imageWidth + ((this.data.hotspots[index].position[this.frame])) * this.videoData.width;
-        this.y = element.imageHeight + ((this.data.hotspots[index].position[this.frame + 1])) * this.videoData.width;
+	render:function(time){
+		this.frame = Math.floor(time * this.videoData.fps) * 3;
+		this.data.hotspots.forEach(this.moveHotSpot.bind(this));
+	},
+
+	moveHotSpot:function (element,index){
+	  
+		this.x = element.imageWidth + ((this.data.hotspots[index].position[this.frame])) * this.videoData.width;
+		this.y = element.imageHeight + ((this.data.hotspots[index].position[this.frame + 1])) * this.videoData.width;
  
-        this.x += this.videoData.left;
-        this.y += this.videoData.top;
+		this.x += this.videoData.left;
+		this.y += this.videoData.top;
 
-        this.scale = this.data.hotspots[index].scale[this.frame] / 100;
+		this.scale = this.data.hotspots[index].scale[this.frame] / 100;
 
-        this.transfromString = "translate("+ this.x +"px,"+ this.y +"px)";
-        this.transfromString += "scale("+ this.scale +","+ this.scale +")";
+		this.transfromString = "translate("+ this.x +"px,"+ this.y +"px)";
+		this.transfromString += "scale("+ this.scale +","+ this.scale +")";
 
-        element.img.style.webkitTransform = this.transfromString;
-        element.img.style.MozTransform = this.transfromString;
-        element.img.style.msTransform = this.transfromString;
-        element.img.style.OTransform = this.transfromString;
-        element.img.style.transform = this.transfromString;
-    },
+		element.img.style.webkitTransform = this.transfromString;
+		element.img.style.MozTransform = this.transfromString;
+		element.img.style.msTransform = this.transfromString;
+		element.img.style.OTransform = this.transfromString;
+		element.img.style.transform = this.transfromString;
+	},
 
 
 };
