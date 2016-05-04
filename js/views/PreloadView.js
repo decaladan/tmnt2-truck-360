@@ -15,7 +15,8 @@ PreloadView.prototype = {
 		INITIALIZER
 	--------------------------------------------------*/
 	init:function(){
-		this.intro();
+		this.browserCheck();//Runs the intro() if browser is not IE 5-9
+		
 		// this.test();
 		this.bindEvents();
 	},
@@ -57,8 +58,18 @@ PreloadView.prototype = {
 	bindEvents:function(){
 		if(Detectizr.device.type != "desktop") document.getElementById("peloaderEnter").addEventListener("click",this.onTabTostart.bind(this));
 	},
-
+	
+	browserCheck:function() {
+		
+		if(Detectizr.browser.name === 'ie' && Detectizr.browser.version < 10) {
+			$('#browserupgrade').css('display', 'block');
+		} else {
+			this.intro();
+		}
+	},
+	
 	intro:function(){
+		
 		$(this.view).find("#loadBar").attr('data-percent', Math.floor(0));
 		var tl = new TimelineMax({onComplete:this.onIntroComplete.bind(this)});
 		tl.set('.preloader__bkg', {width:1, height:1})

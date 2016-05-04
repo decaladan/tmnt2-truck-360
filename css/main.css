@@ -249,6 +249,45 @@ html, body {
 	line-height: 1.1;
 }
 /*==========================================================================*/
+/*!	Browser Upgrade 	*/
+/*==========================================================================*/
+.browserupgrade {
+	display: none;
+	margin: 0;
+	position: absolute;
+	top:0; right:0; bottom:0; left:0;
+	background: #000;
+	z-index: 700;	
+	color: #fff;
+	font-family: "orbitron",sans-serif;
+	font-size: 18px;
+	text-align: center;
+}
+.browserupgrade:before {
+	content:'';
+	position: absolute;
+	top:20px; right:20px; bottom:20px; left:20px;
+	border: 1px solid;
+	
+	border-color: rgba(25, 38, 19,0.75);
+	background-color: rgba(25, 38, 19, 0.30);
+	background-image:url('../img/keyart/pattern.png');
+	background-position: center center;
+	background-size: 6px;
+	background-repeat: repeat;
+	
+}
+.browserupgrade p {
+	position: absolute;
+	top:50%; left:50%;
+	transform: translate(-50%, -50%);
+}
+.browserupgrade p img {
+	display: inline-block;
+	width: 150px;
+	height: auto;
+}
+/*==========================================================================*/
 /*!	Preloader	*/
 /*==========================================================================*/
 .preloader {
