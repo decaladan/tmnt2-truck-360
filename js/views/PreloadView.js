@@ -63,7 +63,16 @@ PreloadView.prototype = {
 		
 		if(Detectizr.browser.name === 'ie' && Detectizr.browser.version < 10) {
 			$('#browserupgrade').css('display', 'block');
+		} else if(Detectizr.browser.name === 'firefox' && Detectizr.browser.version < 35) {
+			$('#browserupgrade').css('display', 'block');
+		} else if(Detectizr.browser.name === 'chrome' && Detectizr.browser.version < 40) {
+			$('#browserupgrade').css('display', 'block');
+		} else if(Detectizr.browser.name === 'safari' && Detectizr.browser.version < 8) {
+			$('#browserupgrade').css('display', 'block');
+		} else if(Detectizr.browser.name === 'opera' && Detectizr.browser.version < 34) {
+			$('#browserupgrade').css('display', 'block');
 		} else {
+			$('#browserupgrade').remove();
 			this.intro();
 		}
 	},
