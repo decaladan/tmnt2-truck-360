@@ -13,7 +13,7 @@ Truck = function(info,container) {
 	this.animatingTo = false;
 	this.videoAnimation = false;
 	this.dispatcher = new Dispatcher();
-	this.currentHotspotData = "" //USE TO STORE HOTSPOT DATA WHEN AN ANIMATION IS TRIGGERED
+	this.currentHotspotData = ""; //USE TO STORE HOTSPOT DATA WHEN AN ANIMATION IS TRIGGERED
 };
 
 Truck.prototype = {
@@ -172,7 +172,7 @@ Truck.prototype = {
 	},
 	
 	onVideoReady:function(){
-		console.log("video truck is ready")
+		console.log("video truck is ready");
 		this.ready = true;
 		this.video = this.videoTexture.video;
 		this.initGL();
@@ -334,7 +334,7 @@ Truck.prototype = {
 				if(this.animationPlane.material.map.image.currentTime >= this.currentHotspotData.animationEndTime) this.onAnimationVideoEnded();
 			}
 			this.renderer.render(this.scene, this.camera);
-			return
+			return;
 		}
 
 		//////////////////////////////////////////
