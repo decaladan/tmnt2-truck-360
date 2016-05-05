@@ -212,11 +212,11 @@ var app ={
 		app.onResize();
 	},
 
-	onHotSpotNavClicked:function(event,time){
-		if(!app.truck.animatingTo){
+	// onHotSpotNavClicked:function(event,time){
+		// if(!app.truck.animatingTo){
 		//	app.truck.playTo(time);
-		}
-	},
+		// }
+	// },
 	
 	onShowTrailer : function(event){
 		event.preventDefault();
@@ -344,7 +344,7 @@ var app ={
 		app.hotspots = new Hotspots(settings.hotspotData, app.container, 'exterior');
 
 		app.hotspots.dispatcher.addEventlistener("HOTSPOT_CLICK",app.onHotSpotClicked);
-		app.hotspots.dispatcher.addEventlistener("HOTSPOT_NAV_CLICK",app.onHotSpotNavClicked);
+		// app.hotspots.dispatcher.addEventlistener("HOTSPOT_NAV_CLICK",app.onHotSpotNavClicked);
 
 		app.hotspots.videoData = app.truck.getVideoData();
 

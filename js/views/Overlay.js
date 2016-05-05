@@ -32,7 +32,8 @@ Overlay.prototype = {
 		SUPPOSED PUBLIC METHODS
 	--------------------------------------------------*/
 
-	show:function(index){
+	show:function(index,section){
+		console.log(index, section, "AAAAAAA")
 		
 		var finAni = function() {
 			settings.olayAnimating = false;
@@ -220,7 +221,7 @@ Overlay.prototype = {
 		// close overlay
 		
 
-		//onShare functions
+		//onShare fuddnctions
 		this.facebook_btn.addEventListener("click", this.onShare.bind(this));
 		this.twitter_btn.addEventListener("click", this.onShare.bind(this));
 		this.tumblr_btn.addEventListener("click", this.onShare.bind(this));

@@ -46,8 +46,13 @@ Hotspots.prototype = {
 	--------------------------------------------------*/
 	
 	onHotspotClick:function(event){
+		console.log(this.data.hotspots, event);
 		this.data.hotspots[event.target.getAttribute("data-index")].index = event.target.getAttribute("data-index");
-		this.dispatcher.dispatch("HOTSPOT_CLICK",this.data.hotspots[ event.target.getAttribute("data-index")]);
+		if(this.section === 'exterior'){
+			this.dispatcher.dispatch("HOTSPOT_CLICK",this.data.hotspots[ event.target.getAttribute("data-index")]);
+		} else {
+			this.dispatcher.dispatch("HOTSPOT_CLICK",this.data.hotspots[ event.target.getAttribute("data-index")]);
+		}
 	},
 	
 	onNavClick : function (event){
@@ -62,6 +67,7 @@ Hotspots.prototype = {
 	--------------------------------------------------*/
 
 	addHotspot:function(element, index){
+		console.log("addHotspot", element, index);
 		// bottom nav bar is now disabled barring conversation with PPI
 		// this.addHotspotMenuButton(element, index);
 		this.addHotspotButton(element, index);
@@ -76,12 +82,17 @@ Hotspots.prototype = {
 	// },
 
 	addHotspotButton:function(element, index){
+		// console.log("addHotspotButton",element,index);
 		element.img.id = element.img.title = "hotspot" + index;
 		element.img.className = element.class;
 		element.img.setAttribute('data-index', index);
+		
 		element.imageWidth = -element.img.offsetWidth / 2;
+		
 		element.imageHeight = -element.img.offsetHeight / 2;
+		
 		this.view.appendChild(element.img);
+
 		element.img.addEventListener("click",this.onHotspotClick.bind(this));
 	},
 

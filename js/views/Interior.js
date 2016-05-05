@@ -15,6 +15,7 @@ Interior = function(sections,container) {
 
 	this.currentMesh = ""; //REFERENCE FOR UPDATING MESH IT COULD BE MESHA OR MESHB.
 	this.interiorNav = document.getElementById("interiorNav");
+	this.hotspotHolder = document.getElementById("interiorhotspotHolder");
 };
 
 Interior.prototype = {
@@ -161,6 +162,32 @@ Interior.prototype = {
 	addHotspots:function(){
 		console.log('add interior hotspots');
 		// to do
+		// hotspotHolder.
+		console.log(settings.interiorHotspotData.hotspots);
+
+		this.hotspots = new Hotspots(settings.interiorHotspotData, this.container, 'interior');
+
+		this.hotspots.dispatcher.addEventlistener("HOTSPOT_CLICK",this.onHotSpotClicked);
+
+		// interior.hotspots.videoData = interior.truck.getVideoData();
+		console.log("data sent",this.hotspots.data.hotspots);
+		this.hotspots.data.hotspots.forEach( function(element){
+			element.img = app.preloader.getAsset(element.manifestId);
+		});
+		
+		this.hotspots.init();
+	},
+
+	onHotSpotClicked:function(event,data){
+		console.log("WHAT ARE YOU PASSING ?", event, data);
+		switch(data.action){
+			// case "showInterior" : app.onShowInterior(); console.log('entering interior'); break;
+			case "showOverlay" : 
+				app.truck.unBindEvents();
+				app.overlay.show(data.index, 'interior');
+			break;
+			// case "showAnimation" :app.hotspots.hide(); app.truck.playTo(data,"showAnimation"); break;
+		}
 	},
 
 	addHotspotMenuButton:function(element, index){
