@@ -53,6 +53,7 @@ Interior.prototype = {
 	intro:function() {
 		if(this.comingFromOutside){
 			app.soundManager.play("interior_panel_on");
+			$('#loc-nav-int').fadeIn('fast');
 			TweenMax.fromTo(this.camera.position,1,{delay:0.8,z:1000,y:20},{ y:0, z:60 ,onComplete : this.onIntroCompleted.bind(this) });
 		}
 		//if(Detectizr.os.name != "ios") this.videoTexture.video.play();
@@ -71,6 +72,7 @@ Interior.prototype = {
 	outro : function(){
 		this.canHover = false;
 		app.soundManager.play("interior_panel_off");
+		$('#loc-nav-int').fadeOut('fast');
 		TweenMax.to(this.ambientLight,0.4,{delay:0.2,intensity:0});
 		TweenMax.to(this.camera.position,1,{delay:0.4,z:200,y:20,onComplete:this.hide.bind(this)});
 	},
@@ -147,11 +149,7 @@ Interior.prototype = {
 		FUNCTIONS
 	--------------------------------------------------*/
 	addHotspotMenuButton:function(element, index){
-        var btn = document.createElement("li");
-        btn.className = element.navBtnClass;
-        btn.setAttribute('data-index', index);
-        btn.addEventListener("click",this.onNavClick.bind(this));
-        document.getElementById("interiorNav").appendChild(btn);
+		
     },
 
 	initGL : function(){

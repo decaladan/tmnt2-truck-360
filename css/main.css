@@ -218,6 +218,93 @@ html, body {
 	}
 }
 
+/*==========================================================================*/
+/*!	Interior UI	*/
+/*==========================================================================*/
+.nav--interior {
+  display: block;
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  width: 400px;
+  height: 400px;
+  -webkit-transform: translateX(-50%) perspective(50em) rotateX(50deg) rotateY(0deg);
+          transform: translateX(-50%) perspective(50em) rotateX(50deg) rotateY(0deg);
+  background: url("https://madebytommy.com/TMNT_Truck/nav-interior-bkg.svg") center center no-repeat;
+  background-size: cover;
+}
+.nav--interior li {
+  position: absolute;
+  display: inline-block;
+}
+
+.interior__fwd, .interior__bck {
+  width: 207px;
+}
+.interior__lft, .interior__rht {
+  width: 100px;
+}
+.interior__fwd {
+  top: 30px;
+  left: 96px;
+}
+.interior__bck {
+  bottom: 52px;
+  right: 96px;
+}
+.interior__lft {
+  left: 38px;
+  top: 92px;
+}
+.interior__rht {
+  right: 38px;
+  bottom: 104px;
+}
+.interior__hom {
+  width: 108px;
+  top: 135px;
+  left: 146px;
+}
+.interior__btn {
+  position: relative;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
+}
+.interior__btn .fill {
+  -webkit-transition: all 0.2s ease;
+  transition: all 0.2s ease;
+  fill: rgba(0, 66, 45, 0.55);
+}
+.interior__btn .stroke {
+  fill: rgba(128, 237, 169, 0.75);
+}
+.interior__btn:hover {
+  -webkit-transform: translateY(2px);
+          transform: translateY(2px);
+}
+.interior__btn:hover .fill {
+  fill: rgba(0, 66, 45, 0.85);
+}
+.interior__btn.active {
+  -webkit-transform: translateY(4px);
+          transform: translateY(4px);
+}
+.interior__btn.active .fill {
+  fill: rgba(0, 66, 45, 0.3);
+}
+.interior__btn.active .stroke {
+  fill: rgba(128, 237, 169, 0.25);
+}
+
+/*==========================================================================*/
+/*!	Logo	*/
+/*==========================================================================*/
+
 .logo {
 	position: absolute;
 	top:20px; left:0px;
