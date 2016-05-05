@@ -189,6 +189,7 @@ html, body {
 	width: 100%; height: 100%;
 	z-index: 0;
 	overflow: hidden;
+	-webkit-transform: translate3d(0px, 0px, 0px);
 }
 .nav {
 	position: absolute;
@@ -224,53 +225,62 @@ html, body {
 .nav--interior {
   display: block;
   position: absolute;
-  bottom: 0px;
+  z-index: 999;
+  bottom: 30px;
   left: 50%;
   width: 400px;
-  height: 400px;
-  -webkit-transform: translateX(-50%) perspective(50em) rotateX(50deg) rotateY(0deg);
-          transform: translateX(-50%) perspective(50em) rotateX(50deg) rotateY(0deg);
-  background: url("https://madebytommy.com/TMNT_Truck/nav-interior-bkg.svg") center center no-repeat;
+  height: 211px;
+  -webkit-transform: translateX(-50%);
+          transform: translateX(-50%);
+          transform-style: preserve-3d;
+          
+  background: url("../img/interior/nav-interior-bkg.svg") center center no-repeat;
   background-size: cover;
 }
 @media (max-width: 749px) {
 	.nav--interior {
-		bottom: -45px;
-		-webkit-transform: translateX(-50%) perspective(50em) rotateX(50deg) rotateY(0deg) scale(0.6);
-          transform: translateX(-50%) perspective(50em) rotateX(50deg) rotateY(0deg) scale(0.6);
+		bottom: 30px;
+		-webkit-transform: translateX(-50%) scale(0.6);
+          transform: translateX(-50%) scale(0.6);
 	}
 }
+.nav--interior ul {}
 .nav--interior li {
   position: absolute;
   display: inline-block;
+  transform-style: preserve-3d;
 }
 
 .interior__fwd, .interior__bck {
-  width: 207px;
+  
 }
 .interior__lft, .interior__rht {
-  width: 100px;
+  
 }
 .interior__fwd {
-  top: 30px;
-  left: 96px;
+  width: 160px;
+  top: 8px;
+  left: 120px;
 }
 .interior__bck {
-  bottom: 52px;
-  right: 96px;
+  width: 230px;
+  bottom: 35px;
+  right: 85px;
 }
 .interior__lft {
-  left: 38px;
-  top: 92px;
+  width: 99px;
+  left: 46px;
+  top: 28px;
 }
 .interior__rht {
-  right: 38px;
-  bottom: 104px;
+  width: 99px;
+  right: 46px;
+  top: 28px;
 }
 .interior__hom {
-  width: 108px;
-  top: 135px;
-  left: 146px;
+  width: 105px;
+  top: 43px;
+  left: 148px;
 }
 .interior__btn {
   position: relative;
@@ -293,6 +303,10 @@ html, body {
 .interior__btn:hover {
   -webkit-transform: translateY(2px);
           transform: translateY(2px);
+}
+.interior__bck .interior__btn:hover {
+	  -webkit-transform: translateY(3px);
+          transform: translateY(3px);
 }
 .interior__btn:hover .fill {
   fill: rgba(0, 66, 45, 0.85);
@@ -690,6 +704,7 @@ html, body {
 	background: rgba(29, 34, 43, 0.7);
 	overflow:hidden;
 	color:rgb(231, 186, 18);
+	text-align: center;
 }
 .btns--box a:before, .btns--box a:after {
 	content: '';
@@ -702,8 +717,7 @@ html, body {
   background: rgb(231, 186, 18);
   -webkit-transform: skewX(-45deg);
           transform: skewX(-45deg);
-          filter: blur(0);
-  -webkit-filter: blur(0);
+
 }
 .btns--box a:before {
 	right: 145%;
@@ -901,24 +915,56 @@ html, body {
 /*--------------------------------------------------------------------------*/
 /*!	EQ button	*/
 /*--------------------------------------------------------------------------*/
+.nav--audio {
+	padding: 0;
+	display: inline-block;
+	position: absolute;
+	top:60px;	
+	right: 18px;
+	width: 40px;
+}
+.nav--audio li {
+	display: block;
+	margin-bottom: 8px;
+	
+}
+.nav--audio li a {
+	display: block;
+}
 #mute-button {
 	display: block;
 	position: fixed;
 	top:20px;right: 18px;
-	width: 39px; height:37px;
+	width: 37px; height:37px;
+}
+#loc-help-btn {
+	font-size: 17px;
+	line-height: 16px;
+	width: auto;
 }
 @media (min-width: 750px) {
+	.nav--audio {
+		top:auto;
+		bottom:176px;
+		left: 28px;
+		width: auto;
+	}
+	.nav--audio li {
+		display: inline-block;
+		margin-bottom: 0;
+	}
 	#mute-button {
 		position: relative;
 		top:0; right:0;
 	}
 }
 .eq {
-  position: absolute;
+	position: absolute;
   top: 10px;
+  left:8px;
   z-index: 10;
   display: block;
-  width: 20px;
+  width: 37px;
   height: 15px;
 }
 .eq__bar {
@@ -1023,6 +1069,22 @@ a:hover .eq__bar {
   100% {
     height: 3px;
   }
+}
+
+/*==========================================================================*/
+/*!	Mini Map	*/
+/*==========================================================================*/
+.minimap {
+	position: absolute;
+	bottom: 20px; left:30px;
+	width: 150px; height: 150px;
+	background: rgba(0,0,0,0.55);
+	border: 1px solid rgba(231, 186, 18, 1)
+}
+@media (max-width: 749px) {
+	.minimap {
+		display: none;
+	}
 }
 /*==========================================================================*/
 /*!	Overlay	*/
