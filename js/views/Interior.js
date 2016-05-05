@@ -47,6 +47,7 @@ Interior.prototype = {
 	intro:function() {
 		if(this.comingFromOutside){
 			app.soundManager.play("interior_panel_on");
+			TweenMax.to('#loc-nav-int',0.4, {autoAlpha: 1, display:'block'});
 			TweenMax.fromTo(this.camera.position,1,{delay:0.8,z:1000,y:20},{ y:0, z:60 ,onComplete : this.onIntroCompleted.bind(this) });
 		}
 		//if(Detectizr.os.name != "ios") this.videoTexture.video.play();
@@ -84,6 +85,7 @@ Interior.prototype = {
 
 		this.canHover = false;
 		app.soundManager.play("interior_panel_off");
+		TweenMax.to('#loc-nav-int',0.4, {autoAlpha: 0, display:'block'});
 		TweenMax.to(this.ambientLight,0.4,{delay:0.2,intensity:0});
 		TweenMax.to(this.camera.position,1,{delay:0.4,z:200,y:20,onComplete:this.hide.bind(this)});
 	},
@@ -191,16 +193,10 @@ Interior.prototype = {
 	},
 
 	addHotspotMenuButton:function(element, index){
-		// console.log("element =>", element, "    index =>", index);
-		var btn = document.createElement("li");
-		btn.className = element.navBtnClass;
-		btn.setAttribute('data-index', index);
-		btn.addEventListener("click",this.onNavClick.bind(this));
-		
-		this.interiorNav.appendChild(btn);
 
-		TweenMax.to(this.interiorNav,0.4, {autoAlpha: 1, display:'block'});
-	},
+		
+    },
+
 
 	initGL : function(){
 		this.camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 4000 );
