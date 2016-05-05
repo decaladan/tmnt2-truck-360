@@ -212,13 +212,6 @@
 						</li>
 					</ul>		
 					
-					
-					
-					
-					
-
-				
-					
 				<!--//.nav-top--></nav>
 
 <!--=======================================================================-->
@@ -229,7 +222,7 @@
 					
 					<ul class="menu menu--horizontal menu--links btns btns--box">
 						
-						<li>
+						<li class="sq">
 							<a id="mute-button" href="#" class="eq--off">
 								<div class="eq" >
 									<div class="eq__bar eq__1"></div>
@@ -241,17 +234,10 @@
 							</a>
 						</li>
 							
-						<li><a id="loc-help-btn" href="" target="_blank"><span>?</span></a></li>
+						<li class="sq"><a id="help-btn" href="#"><span>?</span></a></li>
 					</ul>		
 					
-					
-					
-					
-					
-
-				
-					
-				<!--//.nav-top--></nav>
+				<!--//.nav-audio--></nav>
 
 <!--=======================================================================-->
 <!--! loc-youtubeTrailer 	-->
@@ -338,6 +324,24 @@
 				</nav>
 				
 				<div id="loc-minimap" class="minimap"></div>
+
+<!--=======================================================================-->
+<!--! Help Overlay 	-->
+<!--=======================================================================-->
+	<section id="overlayHelp" class="overlay overlay--help">
+		<aside id="helpText" class="overlay__text">
+							<h4 id="loc-help-subtitle"></h4>
+							<h1>
+								<span id="loc-help-title"></span>
+								<span class="overlay__copy-divider"></span>
+							</h1>
+							<img src="http://placehold.it/550x300" alt="" />
+							<p id="loc-help-copy"></p>
+			</aside>
+		<a href="#" id="help-close-button" class="overlay__close btn btn--diamond">
+						<span></span><i class="icon-cross"></i>
+					</a>
+	</section>
 
 <!--=======================================================================-->
 <!--! Legals Slider 	-->

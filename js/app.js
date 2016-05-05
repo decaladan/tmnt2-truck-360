@@ -82,7 +82,7 @@ var app ={
 		//Social Menu
 		for ( i=0; i < data.nav.social_links.length; i++) {
 			if (data.nav.social_links[i].link_show) {
-				document.getElementById('shareMenuShelf').innerHTML += '<li class="share-menu__link"><a href="'+data.nav.social_links[i].link_url+'" target="_blank"><i class="'+data.nav.social_links[i].link_icon+'"></i></a></li>';
+				document.getElementById('shareMenuShelf').innerHTML += '<li class="share-menu__link sq"><a href="'+data.nav.social_links[i].link_url+'" target="_blank"><i class="'+data.nav.social_links[i].link_icon+'"></i></a></li>';
 			}
 		}
 		
@@ -105,7 +105,11 @@ var app ={
 				document.getElementById('loc-legal-menu').innerHTML += '<li><a href="'+data.footer.legal_links[i].link_url+'" target="_blank" style="font-size:'+data.footer.legal_links[i].fsize+';" >'+data.footer.legal_links[i].link_text+'</a></li>';
 			}
 		}
-
+		
+		//Help panel
+		document.getElementById('loc-help-subtitle').innerHTML = data.help.subtitle;
+		document.getElementById('loc-help-title').innerHTML = data.help.title;
+		document.getElementById('loc-help-copy').innerHTML = data.help.copy;
 	},
 	
 	intiStats:function(){
@@ -254,7 +258,7 @@ var app ={
 		app.soundManager.unMute();
 		
 	},
-
+	
 	onPlayerReady:function(){
 		app.youtubeVideo.play();
 	},
@@ -432,6 +436,20 @@ var app ={
 		
 	},
 	
+	showHelp:function(){
+		var tl = new TimelineMax();
+			 tl.set('#overlayHelp', {display:'block'})
+				.from('#overlayHelp', 0.5, {alpha:0})
+				.from('#helpText', 0.2, {alpha:0});
+	},
+	hideHelp:function(){
+		var tl = new TimelineMax();
+			 tl	.to('#helpText', 0.2, {alpha:0})
+				.to('#overlayHelp', 0.5, {alpha:0})
+				.set('#helpText', {clearProps:'all'})
+				.set('#overlayHelp', {clearProps:'all'});
+	},
+	
 	mobHoverRemove:function(thisEl) {
 		$(thisEl).css({'pointer-events': 'none'}).css({'pointer-events': 'all'});
 	},
@@ -451,6 +469,8 @@ var app ={
 		$('#loc-legal').click(app.legalsToggle);
 		$('#legalsClose').click(app.legalsToggle);
 		$('#menuToggle a').click(app.mobileMenu);
+		$('#help-btn').click(app.showHelp);
+		$('#help-close-button').click(app.hideHelp);
 	},
 
 	showInterior : function(){

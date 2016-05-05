@@ -220,109 +220,6 @@ html, body {
 }
 
 /*==========================================================================*/
-/*!	Interior UI	*/
-/*==========================================================================*/
-.nav--interior {
-  display: block;
-  position: absolute;
-  z-index: 999;
-  bottom: 30px;
-  left: 50%;
-  width: 400px;
-  height: 211px;
-  -webkit-transform: translateX(-50%);
-          transform: translateX(-50%);
-          transform-style: preserve-3d;
-          
-  background: url("../img/interior/nav-interior-bkg.svg") center center no-repeat;
-  background-size: cover;
-}
-@media (max-width: 749px) {
-	.nav--interior {
-		bottom: 30px;
-		-webkit-transform: translateX(-50%) scale(0.6);
-          transform: translateX(-50%) scale(0.6);
-	}
-}
-.nav--interior ul {}
-.nav--interior li {
-  position: absolute;
-  display: inline-block;
-  transform-style: preserve-3d;
-}
-
-.interior__fwd, .interior__bck {
-  
-}
-.interior__lft, .interior__rht {
-  
-}
-.interior__fwd {
-  width: 160px;
-  top: 8px;
-  left: 120px;
-}
-.interior__bck {
-  width: 230px;
-  bottom: 35px;
-  right: 85px;
-}
-.interior__lft {
-  width: 99px;
-  left: 46px;
-  top: 28px;
-}
-.interior__rht {
-  width: 99px;
-  right: 46px;
-  top: 28px;
-}
-.interior__hom {
-  width: 105px;
-  top: 43px;
-  left: 148px;
-}
-.interior__btn {
-  position: relative;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  -webkit-transition: all 0.3s ease;
-  transition: all 0.3s ease;
-  -webkit-transform: translateY(0);
-          transform: translateY(0);
-}
-.interior__btn .fill {
-  -webkit-transition: all 0.2s ease;
-  transition: all 0.2s ease;
-  fill: rgba(0, 66, 45, 0.55);
-}
-.interior__btn .stroke {
-  fill: rgba(128, 237, 169, 0.75);
-}
-.interior__btn:hover {
-  -webkit-transform: translateY(2px);
-          transform: translateY(2px);
-}
-.interior__bck .interior__btn:hover {
-	  -webkit-transform: translateY(3px);
-          transform: translateY(3px);
-}
-.interior__btn:hover .fill {
-  fill: rgba(0, 66, 45, 0.85);
-}
-.interior__btn.active {
-  -webkit-transform: translateY(4px);
-          transform: translateY(4px);
-}
-.interior__btn.active .fill {
-  fill: rgba(0, 66, 45, 0.3);
-}
-.interior__btn.active .stroke {
-  fill: rgba(128, 237, 169, 0.25);
-}
-
-/*==========================================================================*/
 /*!	Logo	*/
 /*==========================================================================*/
 
@@ -731,13 +628,13 @@ html, body {
   -webkit-transition: left 0.4s ease 0.0s, opacity 0.0s ease 0.4s;
   transition: left 0.4s ease 0.0s, opacity 0.0s ease 0.4s;
 }
-.btns--box .menu--share a:before {
+.btns--box .sq a:before {
 	width: 200%;
 	right:150%;
 	-webkit-transition: right 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
   transition: right 0.2s ease 0.0s, opacity 0.0s ease 0.42s;
 }
-.btns--box .menu--share a:after{
+.btns--box .sq a:after{
 	width: 200%;
 	left:150%;
 	  -webkit-transition: left 0.2s ease 0.0s, opacity 0.0s ease 0.2s;
@@ -754,10 +651,10 @@ html, body {
 	left: -45%;
   opacity: 1;
 }
-.btns--box .menu--share a:hover:before {
+.btns--box .sq a:hover:before {
 	right: -50%;
 }
-.btns--box .menu--share a:hover:after {
+.btns--box .sq a:hover:after {
 	left: -50%;
 }
 .btns--box a {
@@ -1325,7 +1222,32 @@ p {
 		font-size: 40px
 	}
 }
-
+/*==========================================================================*/
+/*!	Overlay--help	*/
+/*==========================================================================*/
+.overlay--help {
+	display:;
+	width: 100%;
+	height: 100%;
+	border: 1px solid rgb(37, 206, 0);
+	overflow-y: auto;
+	padding: 40px;
+}
+.overlay--help .overlay__text {
+	margin: 0;
+	padding: 0;
+}
+.overlay--help img {
+	width: 100%;
+	border: 1px solid rgb(231, 186, 18);
+}
+@media (min-width: 750px) {
+	.overlay--help {
+		max-width: 640px;
+		max-height: 70vh;
+		
+	}
+}
 /*==========================================================================*/
 /*!	Legals	*/
 /*==========================================================================*/
@@ -1472,6 +1394,109 @@ p {
     cursor : pointer;
     border : 1px solid black;
     float: right; 
+}
+
+/*==========================================================================*/
+/*!	Interior UI	*/
+/*==========================================================================*/
+.nav--interior {
+  display: block;
+  position: absolute;
+  z-index: 999;
+  bottom: 30px;
+  left: 50%;
+  width: 400px;
+  height: 211px;
+  -webkit-transform: translateX(-50%);
+          transform: translateX(-50%);
+          transform-style: preserve-3d;
+          
+  background: url("../img/interior/nav-interior-bkg.svg") center center no-repeat;
+  background-size: cover;
+}
+@media (max-width: 749px) {
+	.nav--interior {
+		bottom: 30px;
+		-webkit-transform: translateX(-50%) scale(0.6);
+          transform: translateX(-50%) scale(0.6);
+	}
+}
+.nav--interior ul {}
+.nav--interior li {
+  position: absolute;
+  display: inline-block;
+  transform-style: preserve-3d;
+}
+
+.interior__fwd, .interior__bck {
+  
+}
+.interior__lft, .interior__rht {
+  
+}
+.interior__fwd {
+  width: 160px;
+  top: 8px;
+  left: 120px;
+}
+.interior__bck {
+  width: 230px;
+  bottom: 35px;
+  right: 85px;
+}
+.interior__lft {
+  width: 99px;
+  left: 46px;
+  top: 28px;
+}
+.interior__rht {
+  width: 99px;
+  right: 46px;
+  top: 28px;
+}
+.interior__hom {
+  width: 105px;
+  top: 43px;
+  left: 148px;
+}
+.interior__btn {
+  position: relative;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
+}
+.interior__btn .fill {
+  -webkit-transition: all 0.2s ease;
+  transition: all 0.2s ease;
+  fill: rgba(0, 66, 45, 0.55);
+}
+.interior__btn .stroke {
+  fill: rgba(128, 237, 169, 0.75);
+}
+.interior__btn:hover {
+  -webkit-transform: translateY(2px);
+          transform: translateY(2px);
+}
+.interior__bck .interior__btn:hover {
+	  -webkit-transform: translateY(3px);
+          transform: translateY(3px);
+}
+.interior__btn:hover .fill {
+  fill: rgba(0, 66, 45, 0.85);
+}
+.interior__btn.active {
+  -webkit-transform: translateY(4px);
+          transform: translateY(4px);
+}
+.interior__btn.active .fill {
+  fill: rgba(0, 66, 45, 0.3);
+}
+.interior__btn.active .stroke {
+  fill: rgba(128, 237, 169, 0.25);
 }
 
 /*==========================================================================*/

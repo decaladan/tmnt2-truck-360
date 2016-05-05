@@ -97,6 +97,11 @@ var data = {
 				},
 			],
 	},
+	help:{
+		subtitle: 'TARTUGA BROTHERS TRUCK',
+		title: 'INSTRUCTIONS',
+		copy: 'Click and drag to rotate the truck and select hotspots to discover extra content!',
+	},
 	hotspots:
 		[
 			{
@@ -271,4 +276,5 @@ var data = {
 				content:"http://madebytommy.com/tmnt/preview_15_04_16/img/social/shareimage.jpg",
 			},
 		],
+	
 };
