@@ -233,6 +233,13 @@ html, body {
   background: url("https://madebytommy.com/TMNT_Truck/nav-interior-bkg.svg") center center no-repeat;
   background-size: cover;
 }
+@media (max-width: 749px) {
+	.nav--interior {
+		bottom: -45px;
+		-webkit-transform: translateX(-50%) perspective(50em) rotateX(50deg) rotateY(0deg) scale(0.6);
+          transform: translateX(-50%) perspective(50em) rotateX(50deg) rotateY(0deg) scale(0.6);
+	}
+}
 .nav--interior li {
   position: absolute;
   display: inline-block;
