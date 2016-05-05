@@ -1383,6 +1383,14 @@ p {
     transform: translateX(-50%);
 }
 
+#interiorNav{
+    position: absolute;
+    z-index: 10;
+    visibility: inherit;
+    bottom: 8rem;
+    left: calc(85%/2);
+}
+
 .hotspotNav-button{
     background : #FF0632;
     color : white;
@@ -1394,7 +1402,7 @@ p {
     list-style : none;
     cursor : pointer;
     border : 1px solid black;
-    /* float: right; */
+    float: right; 
 }
 
 /*==========================================================================*/

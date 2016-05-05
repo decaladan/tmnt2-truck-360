@@ -156,10 +156,10 @@ var app ={
 			app.initSoundManager();
 			// start sounds
 			app.initSound();
-			// start interior
-			app.initInterior();
 			// start truck
 			app.initTruck();
+			// start interior
+			app.initInterior();
 			// start hotposts
 			app.initHotSpots();
 			// start overlay
@@ -197,7 +197,7 @@ var app ={
 
 	onHotSpotClicked:function(event,data){
 		switch(data.action){
-			case "showInterior" : app.onShowInterior(); break;
+			case "showInterior" : app.onShowInterior(); console.log('entering interior'); break;
 			case "showOverlay" : app.truck.unBindEvents(); app.overlay.show(data.index); break;
 			case "showAnimation" :app.hotspots.hide(); app.truck.playTo(data,"showAnimation"); break;
 		}
@@ -274,7 +274,7 @@ var app ={
 		
 		//app.interior.show();
 		//app.interior.intro();
-		//app.onResize();
+		// app.onResize();
 	},
 
 	onExitInterior : function(){
@@ -331,6 +331,7 @@ var app ={
 	},
 	
 	initInterior : function(){
+		console.log('init interior');
 		app.interior = new Interior(settings.interior, app.container);
 		//app.interior.src  =  app.preloader.getAsset("interior").src;
 		//app.interior.dispatcher.addEventlistener("VIDEO_READY",app.onInteriorReady);
@@ -339,15 +340,18 @@ var app ={
 	},
 
 	initHotSpots:function(){
-		app.hotspots = new Hotspots(settings.hotspotData,app.container);
+		console.log('ADDING HOTSPOTS');
+		app.hotspots = new Hotspots(settings.hotspotData, app.container, 'exterior');
+
 		app.hotspots.dispatcher.addEventlistener("HOTSPOT_CLICK",app.onHotSpotClicked);
 		app.hotspots.dispatcher.addEventlistener("HOTSPOT_NAV_CLICK",app.onHotSpotNavClicked);
 
 		app.hotspots.videoData = app.truck.getVideoData();
+
 		app.hotspots.data.hotspots.forEach( function(element){
 			element.img = app.preloader.getAsset(element.manifestId);
-
 		});
+		
 		app.hotspots.init();
 	},
 	

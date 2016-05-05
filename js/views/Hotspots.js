@@ -1,7 +1,14 @@
-Hotspots = function(data,container,fps) {
+Hotspots = function(data,container, section) {
 	this.data = data;
-	this.view = document.getElementById("hotspotHolder");
-	this.navView = document.getElementById("hotspotNav"); /*Should have its own class,but maybe too much */
+	// change between exterior and interior
+	console.log("in hotspot function",section);
+	this.section = section;
+	if(this.section === 'exterior'){
+		this.view = document.getElementById("hotspotHolder");
+	} else {
+		this.view = document.getElementById("interiorhotspotHolder");
+	}
+	// this.navView = document.getElementById("hotspotNav"); /*Should have its own class,but maybe too much */
 	this.dispatcher = new Dispatcher();
 };
 
@@ -14,6 +21,7 @@ Hotspots.prototype = {
 	
 	init:function(){
 		this.data.hotspots.forEach(this.addHotspot.bind(this));
+		console.log("in init",this.section, " view is ", this.view, " data",this.data.hotspots );
 	},
 
 	/*---------------------------------------------------
@@ -29,7 +37,8 @@ Hotspots.prototype = {
 			this.view.style.display = "none";
 		}.bind(this)});
 
-		this.navView.style.display = "none";
+		// hide the hotspot nav
+		// this.navView.style.display = "none";
 	},
 	
 	/*---------------------------------------------------
@@ -82,7 +91,6 @@ Hotspots.prototype = {
 	},
 
 	moveHotSpot:function (element,index){
-	  
 		this.x = element.imageWidth + ((this.data.hotspots[index].position[this.frame])) * this.videoData.width;
 		this.y = element.imageHeight + ((this.data.hotspots[index].position[this.frame + 1])) * this.videoData.width;
  

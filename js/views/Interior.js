@@ -5,9 +5,6 @@ Interior = function(sections,container) {
 	--------------------------------------------------*/
 	this.container = container;
 	this.sections = sections;
-	
-
-
 	this.ready = false;
 	this.mouse = {};
 	this.velocity = {};
@@ -17,6 +14,7 @@ Interior = function(sections,container) {
 	this.cameraHoverCounter = 0;
 
 	this.currentMesh = ""; //REFERENCE FOR UPDATING MESH IT COULD BE MESHA OR MESHB.
+	this.interiorNav = document.getElementById("interiorNav");
 };
 
 Interior.prototype = {
@@ -28,10 +26,6 @@ Interior.prototype = {
 	--------------------------------------------------*/
 
 	init:function(){
-		//CODED THIS TO ADD MENU AND EXIT BUTTON BY CODE WE CAN DO THIS ON THE HTML
-		this.sections.forEach(this.addHotspotMenuButton.bind(this));
-		////////////////////////////
-		
 		this.initGL();
 		this.initCurvedMeshes();
 	},
@@ -46,14 +40,13 @@ Interior.prototype = {
 		switch( this.sections[sectionIndex].type ){
 			case "video" : this.setVideoOnMesh(this.sections[sectionIndex]); break;
 			case "image" : alert("image"); break;
-		
 		}
 	},
 
 	intro:function() {
 		if(this.comingFromOutside){
 			app.soundManager.play("interior_panel_on");
-			$('#loc-nav-int').fadeIn('fast');
+			TweenMax.to('#loc-nav-int',0.4, {autoAlpha: 1, display:'block'});
 			TweenMax.fromTo(this.camera.position,1,{delay:0.8,z:1000,y:20},{ y:0, z:60 ,onComplete : this.onIntroCompleted.bind(this) });
 		}
 		//if(Detectizr.os.name != "ios") this.videoTexture.video.play();
@@ -65,14 +58,33 @@ Interior.prototype = {
 		if(this.comingFromOutside){
 			this.bindEvents();
 			this.comingFromOutside = false;
+
+			//CODED THIS TO ADD MENU AND EXIT BUTTON BY CODE WE CAN DO THIS ON THE HTML
+			// INTRO FINISHED HERE SO SHOW MENU
+			this.sections.forEach(this.addHotspotMenuButton.bind(this));
+			// console.log("my element am removing ",this.interiorNav);
+
+			//todo: add hotspots rendering in here.
+			this.addHotspots();
+			
+			////////////////////////////
+		
 		}
 		this.canHover = true;
 	},
 
 	outro : function(){
+		// hide interior nav
+		// clear html : REMOVE WHEN THEY ARE ACTUAL ELEMENTS
+		this.interiorNav.innerHTML = '';
+		// check
+		console.log("my element am removing ",this.interiorNav);
+		// animate it out
+		TweenMax.to(this.interiorNav,0.4, {autoAlpha: 1, opacity:0} );
+
 		this.canHover = false;
 		app.soundManager.play("interior_panel_off");
-		$('#loc-nav-int').fadeOut('fast');
+		TweenMax.to('#loc-nav-int',0.4, {autoAlpha: 0, display:'block'});
 		TweenMax.to(this.ambientLight,0.4,{delay:0.2,intensity:0});
 		TweenMax.to(this.camera.position,1,{delay:0.4,z:200,y:20,onComplete:this.hide.bind(this)});
 	},
@@ -95,6 +107,7 @@ Interior.prototype = {
 	onNavClick : function(event){
 		console.log(event.target.getAttribute("data-index"));
 		if (event.target.getAttribute("data-index") == 3){
+			console.log('exiting interior');
 			this.outro();
 		}else{
 			this.showSection( event.target.getAttribute("data-index") );
@@ -124,7 +137,6 @@ Interior.prototype = {
 	},
 
 	onVideoReady : function(){
-
 		this.currentMesh.material.map = this.addTexture(this.video.video);
 		this.currentMesh.material.map.needsUpdate = true;
 		this.currentMesh.material.needsUpdate = true;
@@ -148,9 +160,16 @@ Interior.prototype = {
 	/*---------------------------------------------------
 		FUNCTIONS
 	--------------------------------------------------*/
+	addHotspots:function(){
+		console.log('add interior hotspots');
+		// to do
+	},
+
 	addHotspotMenuButton:function(element, index){
+
 		
     },
+
 
 	initGL : function(){
 		this.camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.1, 4000 );
@@ -158,7 +177,7 @@ Interior.prototype = {
 		
 		this.scene = new THREE.Scene();
 		
-		this.renderer = new THREE.WebGLRenderer( { antialias : true } );
+		this.renderer = new THREE.WebGLRenderer( { antialias : false } );
 		//this.renderer.setPixelRatio( window.devicePixelRatio );
 		this.renderer.setSize( window.innerWidth, window.innerHeight );
 		
@@ -258,7 +277,7 @@ Interior.prototype = {
 	addCurvedMesh : function(){
 		this.geometry = new THREE.SphereGeometry(300, 32, 16, 0, 2, 1, 1.2);
 
-		this.material = new THREE.MeshLambertMaterial({
+		this.material = new THREE.MeshBasicMaterial({
 			color: 0xffffff,
 			wireframe: false,
 			side:2
