@@ -3,6 +3,8 @@ PreloadView = function() {
 		VARIABLES
 	--------------------------------------------------*/
 	this.view = document.getElementById("preloader");
+	this.loadCounter = document.getElementById("loadCount");
+	this.loadBar = document.getElementById("loadBar");
 	this.dispatcher = new Dispatcher();
 
 };
@@ -16,8 +18,6 @@ PreloadView.prototype = {
 	--------------------------------------------------*/
 	init:function(){
 		this.browserCheck();//Runs the intro() if browser is not IE 5-9
-		
-		// this.test();
 		this.bindEvents();
 	},
 
@@ -26,8 +26,13 @@ PreloadView.prototype = {
 	--------------------------------------------------*/
 
 	updateProgress:function(prog){
-		$(this.view).find("#loadCount").html(Math.floor(prog)+'%');
-		$(this.view).find("#loadBar").attr('data-percent', Math.floor(prog));
+		// JS only
+		this.loadCounter.innerHTML = (Math.floor(prog)+'%').toString();
+		this.loadBar.setAttribute('data-percent', Math.floor(prog));
+
+		// $(this.view).find("#loadCount").html(Math.floor(prog)+'%');
+		// $(this.view).find("#loadBar").attr('data-percent', Math.floor(prog));
+
 	},
 
 

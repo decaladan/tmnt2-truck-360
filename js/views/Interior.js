@@ -58,7 +58,9 @@ Interior.prototype = {
 	intro:function() {
 		if(this.comingFromOutside){
 			app.soundManager.play("interior_panel_on");
-			TweenMax.to(this.interiorNav,1, {autoAlpha: 1, display:'block'});
+			
+			TweenMax.to(this.interiorNav,1.2, {opacity:1, autoAlpha: 1, display:'block'});
+
 			TweenMax.fromTo(this.camera.position,1,{delay:0.8,z:1000,y:20},{ y:0, z:60 ,onComplete : this.onIntroCompleted.bind(this) });
 		}
 		//if(Detectizr.os.name != "ios") this.videoTexture.video.play();
@@ -71,14 +73,11 @@ Interior.prototype = {
 			this.bindEvents();
 			this.comingFromOutside = false;
 
-			//CODED THIS TO ADD MENU AND EXIT BUTTON BY CODE WE CAN DO THIS ON THE HTML
-			// INTRO FINISHED HERE SO SHOW MENU
+			// adding sections indexes to HTML elements
 			this.sections.forEach(this.addHotspotMenuButton.bind(this));
 
-			//todo: add hotspots rendering in here.
+			// add interior hotspots
 			this.addHotspots();
-			
-			////////////////////////////
 		
 		}
 		this.canHover = true;
@@ -173,6 +172,7 @@ Interior.prototype = {
 		// pass in interior hotspots and define it as interior so hotspots class inserts new data
 		this.hotspots = new Hotspots(settings.interiorHotspotData, this.container, 'interior');
 
+		// all hotspots are added but since no positioning data in settings.js they are overlayed on each other
 		this.hotspots.dispatcher.addEventlistener("HOTSPOT_CLICK",this.onHotSpotClicked);
 
 		// interior.hotspots.videoData = interior.truck.getVideoData();
