@@ -25,6 +25,7 @@ var settings = {
 		manifest: [
 				{id : "video360", src : "vid/tmnt_exterior"},
 				{id : "interior", src : "vid/tmnt_interior"},
+				// need to clean this up and not reload same hotspot a millon times
 				{id : "hotspot1", src : "img/hotspot/hotspot.svg"},
 				{id : "hotspot2", src : "img/hotspot/hotspot.svg"},
 				{id : "hotspot3", src : "img/hotspot/hotspot.svg"},
@@ -35,6 +36,9 @@ var settings = {
 				{id : "hotspot8", src : "img/hotspot/hotspot.svg"},
 				{id : "hotspot9", src : "img/hotspot/hotspot.svg"},
 				{id : "interiorhotspot1", src : "img/hotspot/hotspot.svg"},
+				{id : "interiorhotspot2", src : "img/hotspot/hotspot.svg"},
+				{id : "interiorhotspot3", src : "img/hotspot/hotspot.svg"},
+				{id : "interiorhotspot4", src : "img/hotspot/hotspot.svg"},
 				{id : "music_mp3", src : "sound/TMNT2_theme.mp3"},
 				{id : "numchuck_movement", src : "sound/numchuks_1.mp3"},
 				{id : "flames", src : "sound/exhaust_1.mp3"},
@@ -88,6 +92,7 @@ var settings = {
 
 	interior : [
 		{
+			id : 0,
 			navBtnClass : "hotspotNav-button",
 			name : "forward",
 			type : "video",
@@ -96,6 +101,7 @@ var settings = {
 		},
 		
 		{
+			id : 1,
 			navBtnClass : "hotspotNav-button",
 			name : "back",
 			type : "video",
@@ -104,6 +110,7 @@ var settings = {
 		},
 		
 		{
+			id : 2,
 			navBtnClass : "hotspotNav-button",
 			name : "left",
 			type : "video",
@@ -112,6 +119,7 @@ var settings = {
 		},
 
 		{
+			id : 3,
 			navBtnClass : "hotspotNav-button",
 			name : "right",
 			type : "video",
@@ -119,9 +127,10 @@ var settings = {
 			urlMobile : "vid/tmnt_interior_720.mp4"
 		},
 		{
+			id : 4,
 			navBtnClass : "hotspotNav-button",
 			name : "exit",
-			type : "video",
+			type : "exit",
 			urlDesktop : "vid/tmnt_interior_720.mp4",
 			urlMobile : "vid/tmnt_interior_720.mp4"
 		}
@@ -246,6 +255,33 @@ var settings = {
 					name : "test",
 					class : "hotspot",
 					manifestId : "interiorhotspot1",
+					action : "showOverlay",
+				},
+				{
+					timeStart : 0,
+					timeEnd : 0,
+					animationEndTime :0,
+					name : "test",
+					class : "hotspot",
+					manifestId : "interiorhotspot2",
+					action : "showOverlay",
+				},
+				{
+					timeStart : 0,
+					timeEnd : 0,
+					animationEndTime :0,
+					name : "test",
+					class : "hotspot",
+					manifestId : "interiorhotspot3",
+					action : "showOverlay",
+				},
+				{
+					timeStart : 0,
+					timeEnd : 0,
+					animationEndTime :0,
+					name : "test",
+					class : "hotspot",
+					manifestId : "interiorhotspot4",
 					action : "showOverlay",
 				},
 			]

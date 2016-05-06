@@ -42,20 +42,23 @@ Interior.prototype = {
 		SUPPOSED PUBLIC METHODS
 	--------------------------------------------------*/
 	showSection : function(sectionIndex){
-		console.log(sectionIndex);
 		this.view.style.display = "block";
+		
 		this.currentMesh = this.meshA;
+
 		TweenMax.to(this.ambientLight,0.1,{intensity:0});
+		
 		switch( this.sections[sectionIndex].type ){
 			case "video" : this.setVideoOnMesh(this.sections[sectionIndex]); break;
 			case "image" : alert("image"); break;
+			default : console.log("default case"); break;
 		}
 	},
 
 	intro:function() {
 		if(this.comingFromOutside){
 			app.soundManager.play("interior_panel_on");
-			TweenMax.to('#loc-nav-int',0.4, {autoAlpha: 1, display:'block'});
+			TweenMax.to(this.interiorNav,1, {autoAlpha: 1, display:'block'});
 			TweenMax.fromTo(this.camera.position,1,{delay:0.8,z:1000,y:20},{ y:0, z:60 ,onComplete : this.onIntroCompleted.bind(this) });
 		}
 		//if(Detectizr.os.name != "ios") this.videoTexture.video.play();
@@ -71,7 +74,6 @@ Interior.prototype = {
 			//CODED THIS TO ADD MENU AND EXIT BUTTON BY CODE WE CAN DO THIS ON THE HTML
 			// INTRO FINISHED HERE SO SHOW MENU
 			this.sections.forEach(this.addHotspotMenuButton.bind(this));
-			// console.log("my element am removing ",this.interiorNav);
 
 			//todo: add hotspots rendering in here.
 			this.addHotspots();
@@ -83,17 +85,12 @@ Interior.prototype = {
 	},
 
 	outro : function(){
-		// hide interior nav
-		// clear html : REMOVE WHEN THEY ARE ACTUAL ELEMENTS
-		this.interiorNav.innerHTML = '';
-		// check
-		console.log("my element am removing ",this.interiorNav);
 		// animate it out
-		TweenMax.to(this.interiorNav,0.4, {autoAlpha: 1, opacity:0} );
+		TweenMax.to(this.interiorNav,0.4, {autoAlpha: 0, opacity:0,display:'none'} );
 
 		this.canHover = false;
 		app.soundManager.play("interior_panel_off");
-		TweenMax.to('#loc-nav-int',0.4, {autoAlpha: 0, display:'block'});
+
 		TweenMax.to(this.ambientLight,0.4,{delay:0.2,intensity:0});
 		TweenMax.to(this.camera.position,1,{delay:0.4,z:200,y:20,onComplete:this.hide.bind(this)});
 	},
@@ -116,7 +113,7 @@ Interior.prototype = {
 	onNavClick : function(event){
 		console.log(event);
 		console.log(event.target.getAttribute("data-index"));
-		if (event.target.getAttribute("data-index") == 3){
+		if (event.target.getAttribute("data-index") == 4){
 			console.log('exiting interior');
 			this.outro();
 		}else{
@@ -172,16 +169,14 @@ Interior.prototype = {
 	--------------------------------------------------*/
 	addHotspots:function(){
 		console.log('add interior hotspots');
-		// to do
-		// hotspotHolder.
-		console.log(settings.interiorHotspotData.hotspots);
 
+		// pass in interior hotspots and define it as interior so hotspots class inserts new data
 		this.hotspots = new Hotspots(settings.interiorHotspotData, this.container, 'interior');
 
 		this.hotspots.dispatcher.addEventlistener("HOTSPOT_CLICK",this.onHotSpotClicked);
 
 		// interior.hotspots.videoData = interior.truck.getVideoData();
-		console.log("data sent",this.hotspots.data.hotspots);
+		
 		this.hotspots.data.hotspots.forEach( function(element){
 			element.img = app.preloader.getAsset(element.manifestId);
 		});
@@ -192,17 +187,15 @@ Interior.prototype = {
 	onHotSpotClicked:function(event,data){
 		console.log("WHAT ARE YOU PASSING ?", event, data);
 		switch(data.action){
-			// case "showInterior" : app.onShowInterior(); console.log('entering interior'); break;
 			case "showOverlay":
 				app.truck.unBindEvents();
 				app.overlay.show(data.index, 'interior');
 			break;
-			// case "showAnimation" :app.hotspots.hide(); app.truck.playTo(data,"showAnimation"); break;
 		}
 	},
 
 	addHotspotMenuButton:function(element, index){
-		// console.log("element =>", element, "index =>", index);
+		// needs to be tidied up?
 		switch(index){
 			case 0:
 				console.log(index, element, "FORWARD");
@@ -211,43 +204,31 @@ Interior.prototype = {
 			break;
 			
 			case 1:
-			console.log(index, element, "BACK");
+				console.log(index, element, "BACK");
 				this.back_btn.setAttribute('data-index', index);
 				this.back_btn.addEventListener("click",this.onNavClick.bind(this));
 			break;
 			
 			case 2:
-			console.log(index, element, "LEFT");
+				console.log(index, element, "LEFT");
 				this.left_btn.setAttribute('data-index', index);
 				this.left_btn.addEventListener("click",this.onNavClick.bind(this));
 			break;
 			
 			case 3:
-			console.log(index, element, "RIGHT");
+				console.log(index, element, "RIGHT");
 				this.right_btn.setAttribute('data-index', index);
 				this.right_btn.addEventListener("click",this.onNavClick.bind(this));
 			break;
 			
 			case 4:
-			console.log(index, element, "HOME");
+				console.log(index, element, "HOME");
 				this.home_btn.setAttribute('data-index', index);
 				this.home_btn.addEventListener("click",this.onNavClick.bind(this));
 			break;
 		}
-		
-		
-		
-		 
-		// this.home_btn =
 
-		// var btn = document.createElement("li");
-		// btn.className = element.navBtnClass;
-		// btn.setAttribute('data-index', index);
-		// btn.addEventListener("click",this.onNavClick.bind(this));
-		
-		// this.interiorNav.appendChild(btn);
-
-		TweenMax.to(this.interiorNav,0.4, {autoAlpha: 1, display:'block'});
+		// TweenMax.to(this.interiorNav,0.4, {autoAlpha: 1, display:'block'});
     },
 
 
