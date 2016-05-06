@@ -847,7 +847,7 @@ html, body {
 		top:auto;
 		bottom:176px;
 		left: 28px;
-		width: auto;
+		width: 85px;
 	}
 	.nav--audio li {
 		display: inline-block;
@@ -1430,7 +1430,9 @@ p {
   display: inline-block;
   transform-style: preserve-3d;
 }
-
+.nav--interior li svg {
+	pointer-events: none;
+}
 .interior__fwd, .interior__bck {
   
 }
@@ -1441,28 +1443,33 @@ p {
   width: 160px;
   top: 8px;
   left: 120px;
+  backface-visibility: hidden;
 }
 .interior__bck {
   width: 230px;
   bottom: 35px;
   right: 85px;
+  backface-visibility: hidden;
 }
 .interior__lft {
   width: 99px;
   left: 46px;
   top: 28px;
+  backface-visibility: hidden;
 }
 .interior__rht {
   width: 99px;
   right: 46px;
   top: 28px;
+  backface-visibility: hidden;
 }
 .interior__hom {
   width: 105px;
   top: 43px;
   left: 148px;
+  backface-visibility: hidden;
 }
-.interior__btn {
+li .interior__btn {
   position: relative;
   top: 0;
   width: 100%;
@@ -1472,33 +1479,33 @@ p {
   -webkit-transform: translateY(0);
           transform: translateY(0);
 }
-.interior__btn .fill {
+li .interior__btn .fill {
   -webkit-transition: all 0.2s ease;
   transition: all 0.2s ease;
   fill: rgba(0, 66, 45, 0.55);
 }
-.interior__btn .stroke {
+li .interior__btn .stroke {
   fill: rgba(128, 237, 169, 0.75);
 }
-.interior__btn:hover {
+li:hover .interior__btn {
   -webkit-transform: translateY(2px);
           transform: translateY(2px);
 }
-.interior__bck .interior__btn:hover {
+li:hover .interior__bck .interior__btn {
 	  -webkit-transform: translateY(3px);
           transform: translateY(3px);
 }
-.interior__btn:hover .fill {
+li:hover .interior__btn:hover .fill {
   fill: rgba(0, 66, 45, 0.85);
 }
 .interior__btn.active {
   -webkit-transform: translateY(4px);
           transform: translateY(4px);
 }
-.interior__btn.active .fill {
+li.active .interior__btn .fill {
   fill: rgba(0, 66, 45, 0.3);
 }
-.interior__btn.active .stroke {
+li.active .interior__btn .stroke {
   fill: rgba(128, 237, 169, 0.25);
 }
 
