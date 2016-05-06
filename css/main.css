@@ -391,9 +391,8 @@ html, body {
 .preloader__cta {
 	display: none;
 	position: absolute;
-	bottom: 60px; left:50%;
-	margin-left: -85px;
-	width: 170px;
+	top: 78%; left:50%;
+	transform: translateX(-50%);
 	text-align: center;
 	background: rgb(231, 186, 18);
 	opacity: 0;
@@ -402,6 +401,10 @@ html, body {
 	color: #000;
 	padding-top: 3px;
 	cursor: pointer;
+	white-space: nowrap;
+}
+.preloader__cta #tabToStart {
+	padding: 0 10px;
 }
 .cta__bracket {
 	display: inline-block;

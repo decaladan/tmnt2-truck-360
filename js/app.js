@@ -49,6 +49,10 @@ var app ={
 	},
 
 	initLocalisation: function(){
+		//metatags
+		for (i = 0; i < data.metatags.length; i++) {
+			document.getElementsByTagName('head')[0].innerHTML += '<meta name="'+data.metatags[i].meta_name+'" content="'+data.metatags[i].meta_content+'">';
+		}
 		// tap to start
 		document.getElementById('tabToStart').innerHTML = (data.ui.tap_to_start);
 		document.getElementById('tabToStart').style.fontSize = (data.ui.tap_to_start_fsize);
@@ -108,8 +112,11 @@ var app ={
 		
 		//Help panel
 		document.getElementById('loc-help-subtitle').innerHTML = data.help.subtitle;
+		document.getElementById('loc-help-subtitle').style.fontSize = data.help.subtitle_fsize;
 		document.getElementById('loc-help-title').innerHTML = data.help.title;
+		document.getElementById('loc-help-title').style.fontSize = data.help.title_fsize;
 		document.getElementById('loc-help-copy').innerHTML = data.help.copy;
+		document.getElementById('loc-help-copy').style.fontSize = data.help.copy_fsize;
 	},
 	
 	intiStats:function(){

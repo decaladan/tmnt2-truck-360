@@ -22,6 +22,21 @@ var data = {
 		twitter_at : 'TMNT2',
 		twitter_hashtag : 'TMNT2',
 	},
+	metatags:
+		[
+			{
+				meta_name:'TEST 1',
+				meta_content:'lorem ip 1'
+			},
+			{
+				meta_name:'TEST 2',
+				meta_content:'lorem ip 2'
+			},
+			{
+				meta_name:'TEST 3',
+				meta_content:'lorem ip 3'
+			},
+		],
 	ui:{
 		tap_to_start:'CLICK TO START',
 		tap_to_start_fsize:'18px',
@@ -95,12 +110,21 @@ var data = {
 					fsize: "12px",
 					link_show: true,
 				},
+				{
+					link_text: "TWITTER",
+					link_url: "",
+					fsize: "12px",
+					link_show: true,
+				},
 			],
 	},
 	help:{
 		subtitle: 'TARTUGA BROTHERS TRUCK',
+		subtitle_fsize:'14px',
 		title: 'INSTRUCTIONS',
+		title_fsize:'30px',
 		copy: 'Click and drag to rotate the truck and select hotspots to discover extra content!',
+		copy_fsize:'16px',
 	},
 	hotspots:
 		[
