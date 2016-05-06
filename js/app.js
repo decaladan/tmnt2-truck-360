@@ -51,7 +51,9 @@ var app ={
 	initLocalisation: function(){
 		//metatags
 		for (i = 0; i < data.metatags.length; i++) {
-			document.getElementsByTagName('head')[0].innerHTML += '<meta name="'+data.metatags[i].meta_name+'" content="'+data.metatags[i].meta_content+'">';
+			if (data.metatags[i].meta_show) {
+				document.getElementsByTagName('head')[0].innerHTML += '<meta name="'+data.metatags[i].meta_name+'" content="'+data.metatags[i].meta_content+'">';
+			}
 		}
 		// tap to start
 		document.getElementById('tabToStart').innerHTML = (data.ui.tap_to_start);

@@ -26,15 +26,18 @@ var data = {
 		[
 			{
 				meta_name:'TEST 1',
-				meta_content:'lorem ip 1'
+				meta_content:'lorem ip 1',
+				meta_show: true,
 			},
 			{
 				meta_name:'TEST 2',
-				meta_content:'lorem ip 2'
+				meta_content:'lorem ip 2',
+				meta_show: false,
 			},
 			{
 				meta_name:'TEST 3',
-				meta_content:'lorem ip 3'
+				meta_content:'lorem ip 3',
+				meta_show: true,
 			},
 		],
 	ui:{
