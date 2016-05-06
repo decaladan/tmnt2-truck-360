@@ -40,6 +40,10 @@ var data = {
 				meta_show: true,
 			},
 		],
+	analytics: {
+		local: 'UA-45492519-5',
+		global: 'UA-31835-213',
+	},
 	ui:{
 		tap_to_start:'CLICK TO START',
 		tap_to_start_fsize:'18px',
