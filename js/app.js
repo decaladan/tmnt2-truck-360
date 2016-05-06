@@ -165,12 +165,12 @@ var app ={
 	--------------------------------------------------*/
 	onAssetsReady:function(event){
 		if(!app.initialized){
+			// start truck
+			app.initTruck();
 			// start sound manager
 			app.initSoundManager();
 			// start sounds
 			app.initSound();
-			// start truck
-			app.initTruck();
 			// start interior
 			app.initInterior();
 			// start hotposts
@@ -447,13 +447,13 @@ var app ={
 	
 	showHelp:function(){
 		var tl = new TimelineMax();
-			 tl.set('#overlayHelp', {display:'block'})
+			tl.set('#overlayHelp', {display:'block'})
 				.from('#overlayHelp', 0.5, {alpha:0})
 				.from('#helpText', 0.2, {alpha:0});
 	},
 	hideHelp:function(){
 		var tl = new TimelineMax();
-			 tl	.to('#helpText', 0.2, {alpha:0})
+			tl	.to('#helpText', 0.2, {alpha:0})
 				.to('#overlayHelp', 0.5, {alpha:0})
 				.set('#helpText', {clearProps:'all'})
 				.set('#overlayHelp', {clearProps:'all'});

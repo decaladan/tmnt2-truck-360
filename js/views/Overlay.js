@@ -34,6 +34,8 @@ Overlay.prototype = {
 
 	show:function(index,section){
 		console.log(index, section, "AAAAAAA")
+
+
 		
 		var finAni = function() {
 			settings.olayAnimating = false;
@@ -41,7 +43,7 @@ Overlay.prototype = {
 		
 		settings.olayAnimating = true;
 		// handles copy inseration
-		this.insertCopy(index);
+		this.insertCopy(index, section);
 		// save index for sharing functionality
 		this.index = index;
 		
@@ -78,39 +80,47 @@ Overlay.prototype = {
 				.to('#loc-share-tumblr', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.55}, 'grp1');
 	},
 
-	insertCopy:function(index){
-		console.log(index, this.title.innerHTML,data.hotspots[index].type);
-		// the title from data.js
-		this.title.innerHTML = data.hotspots[index].title;
-		if (	Detectizr.device.type == "mobile" ) {
-			this.title.style.fontSize = data.hotspots[index].title_fsize_mob;
-		} else if (	Detectizr.device.type == "tablet" ) {
-			this.title.style.fontSize = data.hotspots[index].title_fsize_tab;
+	insertCopy:function(index, section){
+		var info;
+		// switch what copy you grab depending on interior or exterior view
+		if(section === 'interior'){
+			info = data.interior_hotspots;
 		} else {
-			this.title.style.fontSize = data.hotspots[index].title_fsize_desk;
+			info = data.hotspots;
+		}
+
+
+		console.log(index, this.title.innerHTML,info[index].type);
+		// the title from data.js
+		this.title.innerHTML = info[index].title;
+		if (	Detectizr.device.type == "mobile" ) {
+			this.title.style.fontSize = info[index].title_fsize_mob;
+		} else if (	Detectizr.device.type == "tablet" ) {
+			this.title.style.fontSize = info[index].title_fsize_tab;
+		} else {
+			this.title.style.fontSize = info[index].title_fsize_desk;
 		}
 		
-		
 		// the subtitle from data.js
-		this.subtitle.innerHTML = data.hotspots[index].subtitle;
-		this.subtitle.style.fontSize = data.hotspots[index].subtitle_fsize;
+		this.subtitle.innerHTML = info[index].subtitle;
+		this.subtitle.style.fontSize = info[index].subtitle_fsize;
 		// the copy of the current hotspot
-		this.copy.innerHTML = data.hotspots[index].copy;
+		this.copy.innerHTML = info[index].copy;
 		if (	Detectizr.device.type == "mobile" ) {
-			this.copy.style.fontSize = data.hotspots[index].copy_fsize_mob;
+			this.copy.style.fontSize = info[index].copy_fsize_mob;
 		} else {
-			this.copy.style.fontSize = data.hotspots[index].copy_fsize_desk;
+			this.copy.style.fontSize = info[index].copy_fsize_desk;
 		}
 		
 		
 		// check type of content
-		if(data.hotspots[index].type === 'photo'){
+		if(info[index].type === 'photo'){
 			// the image/gif/video to be shared
-			this.content.innerHTML = '<img class="share-content__image" src="'+data.hotspots[index].content+'" alt="" />';
+			this.content.innerHTML = '<img class="share-content__image" src="'+info[index].content+'" alt="" />';
 		}
 
-		if (data.hotspots[index].type === 'video'){
-			this.content.innerHTML = '<div class="share-content__video"><iframe src="//www.youtube.com/embed/'+data.hotspots[index].content+'?&amp;autohide=1&amp;fs=1&amp;autoplay=0&amp;iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;showinfo=0&amp;hd=1">';
+		if (info[index].type === 'video'){
+			this.content.innerHTML = '<div class="share-content__video"><iframe src="//www.youtube.com/embed/'+info[index].content+'?&amp;autohide=1&amp;fs=1&amp;autoplay=0&amp;iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;showinfo=0&amp;hd=1">';
 		}
 	},
 
@@ -136,7 +146,6 @@ Overlay.prototype = {
 			
 			//Sharecontent
 			this.content.innerHTML = '';
-			
 			
 			this.hide();
 			
@@ -207,9 +216,9 @@ Overlay.prototype = {
 		var newWindow = window.open(url, title, 'scrollbars=yes, width=' + w + ', height=' + h + ', top=' + top + ', left=' + left);
 
 		// Puts focus on the newWindow
-			if (window.focus) {
-				newWindow.focus();
-			}
+		if (window.focus) {
+			newWindow.focus();
+		}
 	},
 
 	bindEvents:function(){

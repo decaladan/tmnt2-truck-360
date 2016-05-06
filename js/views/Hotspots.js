@@ -70,6 +70,8 @@ Hotspots.prototype = {
 		console.log("addHotspot", element, index);
 		// bottom nav bar is now disabled barring conversation with PPI
 		// this.addHotspotMenuButton(element, index);
+
+		// add the hotspots themselves
 		this.addHotspotButton(element, index);
 	},
 	
@@ -82,7 +84,6 @@ Hotspots.prototype = {
 	// },
 
 	addHotspotButton:function(element, index){
-		// console.log("addHotspotButton",element,index);
 		element.img.id = element.img.title = "hotspot" + index;
 		element.img.className = element.class;
 		element.img.setAttribute('data-index', index);
