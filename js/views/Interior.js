@@ -14,8 +14,15 @@ Interior = function(sections,container) {
 	this.cameraHoverCounter = 0;
 
 	this.currentMesh = ""; //REFERENCE FOR UPDATING MESH IT COULD BE MESHA OR MESHB.
-	this.interiorNav = document.getElementById("interiorNav");
+	this.interiorNav = document.getElementById("loc-nav-int");
 	this.hotspotHolder = document.getElementById("interiorhotspotHolder");
+
+	this.forward_btn = document.getElementById("loc-int-fwd");
+	this.back_btn = document.getElementById("loc-int-bck");
+	this.right_btn = document.getElementById("loc-int-rht");
+	this.left_btn = document.getElementById("loc-int-lft");
+	this.home_btn = document.getElementById("loc-int-hom");
+
 };
 
 Interior.prototype = {
@@ -35,6 +42,7 @@ Interior.prototype = {
 		SUPPOSED PUBLIC METHODS
 	--------------------------------------------------*/
 	showSection : function(sectionIndex){
+		console.log(sectionIndex);
 		this.view.style.display = "block";
 		this.currentMesh = this.meshA;
 		TweenMax.to(this.ambientLight,0.1,{intensity:0});
@@ -106,6 +114,7 @@ Interior.prototype = {
 	--------------------------------------------------*/
 	
 	onNavClick : function(event){
+		console.log(event);
 		console.log(event.target.getAttribute("data-index"));
 		if (event.target.getAttribute("data-index") == 3){
 			console.log('exiting interior');
@@ -184,7 +193,7 @@ Interior.prototype = {
 		console.log("WHAT ARE YOU PASSING ?", event, data);
 		switch(data.action){
 			// case "showInterior" : app.onShowInterior(); console.log('entering interior'); break;
-			case "showOverlay" : 
+			case "showOverlay":
 				app.truck.unBindEvents();
 				app.overlay.show(data.index, 'interior');
 			break;
@@ -193,8 +202,52 @@ Interior.prototype = {
 	},
 
 	addHotspotMenuButton:function(element, index){
-
+		// console.log("element =>", element, "index =>", index);
+		switch(index){
+			case 0:
+				console.log(index, element, "FORWARD");
+				this.forward_btn.setAttribute('data-index', index);
+				this.forward_btn.addEventListener("click",this.onNavClick.bind(this));
+			break;
+			
+			case 1:
+			console.log(index, element, "BACK");
+				this.back_btn.setAttribute('data-index', index);
+				this.back_btn.addEventListener("click",this.onNavClick.bind(this));
+			break;
+			
+			case 2:
+			console.log(index, element, "LEFT");
+				this.left_btn.setAttribute('data-index', index);
+				this.left_btn.addEventListener("click",this.onNavClick.bind(this));
+			break;
+			
+			case 3:
+			console.log(index, element, "RIGHT");
+				this.right_btn.setAttribute('data-index', index);
+				this.right_btn.addEventListener("click",this.onNavClick.bind(this));
+			break;
+			
+			case 4:
+			console.log(index, element, "HOME");
+				this.home_btn.setAttribute('data-index', index);
+				this.home_btn.addEventListener("click",this.onNavClick.bind(this));
+			break;
+		}
 		
+		
+		
+		 
+		// this.home_btn =
+
+		// var btn = document.createElement("li");
+		// btn.className = element.navBtnClass;
+		// btn.setAttribute('data-index', index);
+		// btn.addEventListener("click",this.onNavClick.bind(this));
+		
+		// this.interiorNav.appendChild(btn);
+
+		TweenMax.to(this.interiorNav,0.4, {autoAlpha: 1, display:'block'});
     },
 
 

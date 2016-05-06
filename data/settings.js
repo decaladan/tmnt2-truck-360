@@ -88,32 +88,39 @@ var settings = {
 
 	interior : [
 		{
-			navBtnClass : "hotspotNav-button", 
-			name : "sectionA",
+			navBtnClass : "hotspotNav-button",
+			name : "forward",
 			type : "video",
 			urlDesktop : "vid/tmnt_interior_720.mp4",
 			urlMobile : "vid/tmnt_interior_720.mp4"
 		},
 		
 		{
-			navBtnClass : "hotspotNav-button", 
-			name : "sectionB",
+			navBtnClass : "hotspotNav-button",
+			name : "back",
 			type : "video",
 			urlDesktop : "vid/tmnt_interior_720b.mp4",
 			urlMobile : "vid/tmnt_interior_720b.mp4"
 		},
 		
 		{
-			navBtnClass : "hotspotNav-button", 
-			name : "sectionC",
+			navBtnClass : "hotspotNav-button",
+			name : "left",
 			type : "video",
 			urlDesktop : "vid/tmnt_interior_720.mp4",
 			urlMobile : "vid/tmnt_interior_720.mp4"
 		},
 
 		{
-			navBtnClass : "hotspotNav-button", 
-			name : "sectionD",
+			navBtnClass : "hotspotNav-button",
+			name : "right",
+			type : "video",
+			urlDesktop : "vid/tmnt_interior_720.mp4",
+			urlMobile : "vid/tmnt_interior_720.mp4"
+		},
+		{
+			navBtnClass : "hotspotNav-button",
+			name : "exit",
 			type : "video",
 			urlDesktop : "vid/tmnt_interior_720.mp4",
 			urlMobile : "vid/tmnt_interior_720.mp4"
