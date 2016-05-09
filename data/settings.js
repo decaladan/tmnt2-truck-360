@@ -279,10 +279,10 @@ var settings = {
 				},
 				{
 					positions : [
-								{x:-200,y:100,z:-620,visible:true,sc:30},
-								{x:-200,y:100,z:-620,visible:true,sc:30},
-								{x:-200,y:100,z:-620,visible:true,sc:30},
-								{x:-200,y:100,z:-620,visible:true,sc:30}
+								{x:-310,y:50,z:-580,visible:true,sc:31},
+								{x:-310,y:50,z:-580,visible:true,sc:31},
+								{x:-310,y:50,z:-580,visible:true,sc:31},
+								{x:-310,y:50,z:-580,visible:true,sc:31}
 					],
 					name : "test",
 					manifestId : "interiorhotspot1",
@@ -290,10 +290,10 @@ var settings = {
 				},
 				{
 					positions : [
-								{x:-100,y:10,z:-420,visible:true,sc:18},
-								{x:-100,y:10,z:-420,visible:true,sc:18},
-								{x:-100,y:10,z:-420,visible:true,sc:18},
-								{x:-100,y:10,z:-420,visible:true,sc:18}
+								{x:310,y:50,z:-580,visible:true,sc:31},
+								{x:310,y:50,z:-580,visible:true,sc:31},
+								{x:310,y:50,z:-580,visible:true,sc:31},
+								{x:310,y:50,z:-580,visible:true,sc:31}
 					],
 					name : "test",
 					manifestId : "interiorhotspot1",
@@ -301,10 +301,10 @@ var settings = {
 				},
 				{
 					positions : [
-								{x:-100,y:40,z:-420,visible:true,sc:18},
-								{x:-100,y:40,z:-420,visible:true,sc:18},
-								{x:-100,y:40,z:-420,visible:true,sc:18},
-								{x:-100,y:40,z:-420,visible:true,sc:18}
+								{x:150,y:220,z:-620,visible:true,sc:30},
+								{x:150,y:220,z:-620,visible:true,sc:30},
+								{x:150,y:220,z:-620,visible:true,sc:30},
+								{x:150,y:220,z:-620,visible:true,sc:30}
 					],						
 					name : "test",
 					manifestId : "interiorhotspot1",

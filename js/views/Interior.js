@@ -472,18 +472,26 @@ Interior.prototype = {
 	// calculate objects intersecting the picking ray
 		var intersects = this.rayCaster.intersectObjects( this.hotspots.children );
 		this.sprite.material.map.offset.x = 0;
+		this.hospotsSet();
 		this.sprite.rotation.y = 0;
 		for ( var i = 0; i < intersects.length; i++ ) {
-			intersects[ i ].object.rotation.y = 1;
+			TweenMax.to(intersects[ i ].object.material,0.3, { rotation:(90 * (Math.PI/180))});
 			intersects[ i ].object.material.map.offset.x = -0.5;
 		
 		}
 	},
+	
+	hospotsSet : function() {
+		this.hotspots.children.forEach(function(item){
+			item.material.rotation = 0 ;
+			item.material.map.offset.x = 0;
+		}.bind(this))
+	},
 
 	cameraHover : function (){
 		this.cameraHoverCounter += 0.01;
-		this.curvedMeshHolder.position.x = 10 * Math.sin(this.cameraHoverCounter);
-		this.curvedMeshHolder.position.z = 60 + (10 * Math.cos(this.cameraHoverCounter));
+		this.camera.position.x = 10 * Math.sin(this.cameraHoverCounter);
+		this.camera.position.z = 60 + (10 * Math.cos(this.cameraHoverCounter));
 	}
 };
 
