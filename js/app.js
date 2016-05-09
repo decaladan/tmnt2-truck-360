@@ -50,9 +50,14 @@ var app ={
 
 	initLocalisation: function(){
 		//metatags
+		
+		document.title = data.page_title;
+		$('meta[name=description]').attr('content', data.page_description);
+		$('meta[name=keywords]').attr('content', data.page_keywords);
+		
 		for (i = 0; i < data.metatags.length; i++) {
 			if (data.metatags[i].meta_show) {
-				document.getElementsByTagName('head')[0].innerHTML += '<meta name="'+data.metatags[i].meta_name+'" content="'+data.metatags[i].meta_content+'">';
+				document.getElementsByTagName('head')[0].innerHTML += '<meta '+data.metatags[i].meta_type+'="'+data.metatags[i].meta_name+'" content="'+data.metatags[i].meta_content+'">';
 			}
 		}
 		// tap to start
