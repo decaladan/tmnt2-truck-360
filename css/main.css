@@ -1243,12 +1243,12 @@ p {
 }
 .overlay--help img {
 	width: 100%;
-	border: 1px solid rgb(231, 186, 18);
+	
 }
 @media (min-width: 750px) {
 	.overlay--help {
 		max-width: 640px;
-		max-height: 70vh;
+		max-height: 80vh;
 		
 	}
 }

@@ -22,21 +22,80 @@ var data = {
 		twitter_at : 'TMNT2',
 		twitter_hashtag : 'TMNT2',
 	},
+	page_title: 'Teenage Mutant Ninja Turtles: Out of the Shadows | In Cinemas MAY 30thrd 2016',
+	page_description: 'Official site for Teenage Mutant Ninja Turtles: Out Of The Shadows. IN CINEMAS MAY 30th',
+	page_ketwords: '',
 	metatags:
 		[
 			{
-				meta_name:'TEST 1',
-				meta_content:'lorem ip 1',
+				meta_name:'description',
+				meta_type: 'name',
+				meta_content:'Official site for Teenage Mutant Ninja Turtles: Out Of The Shadows. IN CINEMAS MAY 30th',
 				meta_show: true,
-			},
-			{
-				meta_name:'TEST 2',
-				meta_content:'lorem ip 2',
-				meta_show: false,
-			},
-			{
-				meta_name:'TEST 3',
-				meta_content:'lorem ip 3',
+			},{
+				meta_name:'keywords',
+				meta_type: 'name',
+				meta_content:'Teenage Mutant Ninja Turtles: Out Of The Shadows, Teenage Mutant Ninja Turtles, TMNT, Out Of The Shadows, film',
+				meta_show: true,
+			},{
+				meta_name:'og:title',
+				meta_type: 'property',
+				meta_content:'Teenage Mutant Ninja Turtles: Out of the Shadows',
+				meta_show: true,
+			},{
+				meta_name:'og:type',
+				meta_type: 'property',
+				meta_content:'video.movie',
+				meta_show: true,
+			},{
+				meta_name:'og:site_name',
+				meta_type: 'property',
+				meta_content:'Official site for Teenage Mutant Ninja Turtles: Out Of The Shadows. IN CINEMAS MAY 30th',
+				meta_show: true,
+			},{
+				meta_name:'og:url',
+				meta_type: 'property',
+				meta_content:'',
+				meta_show: true,
+			},{
+				meta_name:'og:description',
+				meta_type: 'property',
+				meta_content:'The Turtles return to save the city from a dangerous threat.',
+				meta_show: true,
+			},{
+				meta_name:'og:image',
+				meta_type: 'property',
+				meta_content:'img/social/shareimage.jpg',
+				meta_show: true,
+			},{
+				meta_name:'twitter:card',
+				meta_type: 'name',
+				meta_content:'summary',
+				meta_show: true,
+			},{
+				meta_name:'twitter:site',
+				meta_type: 'name',
+				meta_content:'Teenage Mutant Ninja Turtles: Out of the Shadows',
+				meta_show: true,
+			},{
+				meta_name:'twitter:url',
+				meta_type: 'name',
+				meta_content:'',
+				meta_show: true,
+			},{
+				meta_name:'twitter:title',
+				meta_type: 'name',
+				meta_content:'Teenage Mutant Ninja Turtles: Out of the Shadows',
+				meta_show: true,
+			},{
+				meta_name:'twitter:description',
+				meta_type: 'name',
+				meta_content:'Official site for Teenage Mutant Ninja Turtles: Out Of The Shadows. IN CINEMAS MAY 30th',
+				meta_show: true,
+			},{
+				meta_name:'twitter:image',
+				meta_type: 'name',
+				meta_content:'img/social/shareimage.jpg',
 				meta_show: true,
 			},
 		],

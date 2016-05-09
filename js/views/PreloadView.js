@@ -77,7 +77,7 @@ PreloadView.prototype = {
 		} else if(Detectizr.browser.name === 'opera' && Detectizr.browser.version < 34) {
 			$('#browserupgrade').css('display', 'block');
 		} else {
-			$('#browserupgrade').remove();
+			//$('#browserupgrade').remove();
 			this.intro();
 		}
 	},
