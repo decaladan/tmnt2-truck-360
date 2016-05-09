@@ -1,7 +1,7 @@
 // all site functionality settings should reside here. But not the LOCALIZATION options. 
 var settings = {
 	
-	debug : false,
+	debug : true,
 	preloaded : false,
 	plAnimating : true,
 	olayAnimating : false,
@@ -35,10 +35,7 @@ var settings = {
 				{id : "hotspot7", src : "img/hotspot/hotspot.svg"},
 				{id : "hotspot8", src : "img/hotspot/hotspot.svg"},
 				{id : "hotspot9", src : "img/hotspot/hotspot.svg"},
-				{id : "interiorhotspot1", src : "img/hotspot/hotspot.svg"},
-				{id : "interiorhotspot2", src : "img/hotspot/hotspot.svg"},
-				{id : "interiorhotspot3", src : "img/hotspot/hotspot.svg"},
-				{id : "interiorhotspot4", src : "img/hotspot/hotspot.svg"},
+				{id : "interiorhotspot1", src : "img/hotspot/hostspotInterior.png"},
 				{id : "music_mp3", src : "sound/TMNT2_theme.mp3"},
 				{id : "numchuck_movement", src : "sound/numchuks_1.mp3"},
 				{id : "flames", src : "sound/exhaust_1.mp3"},
@@ -93,38 +90,58 @@ var settings = {
 	interior : [
 		{
 			id : 0,
+			camPosition :{
+				x : 0,
+				y : 0,
+				z : -100
+			},
 			navBtnClass : "hotspotNav-button",
 			name : "forward",
 			type : "video",
-			urlDesktop : "vid/tmnt_interior_720.mp4",
-			urlMobile : "vid/tmnt_interior_720.mp4"
+			urlDesktop : "vid/TMNT2_Truck_Interior_01-flip.mp4",
+			urlMobile : "vid/TMNT2_Truck_Interior_01-flip.mp4"
 		},
 		
 		{
 			id : 1,
+			camPosition :{
+				x : 0,
+				y : 0,
+				z : 100
+			},
 			navBtnClass : "hotspotNav-button",
 			name : "back",
 			type : "video",
-			urlDesktop : "vid/tmnt_interior_720b.mp4",
-			urlMobile : "vid/tmnt_interior_720b.mp4"
+			urlDesktop : "vid/TMNT2_Truck_Interior_02-flip.mp4",
+			urlMobile : "vid/TMNT2_Truck_Interior_02-flip.mp4"
 		},
 		
 		{
 			id : 2,
+			camPosition :{
+				x : -100,
+				y : 0,
+				z : 0
+			},
 			navBtnClass : "hotspotNav-button",
 			name : "left",
 			type : "video",
-			urlDesktop : "vid/tmnt_interior_720.mp4",
-			urlMobile : "vid/tmnt_interior_720.mp4"
+			urlDesktop : "vid/TMNT2_Truck_Interior_03-flip.mp4",
+			urlMobile : "vid/TMNT2_Truck_Interior_03-flip.mp4"
 		},
 
 		{
 			id : 3,
+			camPosition : {
+				x : 100,
+				y : 0,
+				z : 0
+			},
 			navBtnClass : "hotspotNav-button",
 			name : "right",
 			type : "video",
-			urlDesktop : "vid/tmnt_interior_720.mp4",
-			urlMobile : "vid/tmnt_interior_720.mp4"
+			urlDesktop : "vid/TMNT2_Truck_Interior_04-flip.mp4",
+			urlMobile : "vid/TMNT2_Truck_Interior_04-flip.mp4"
 		},
 		{
 			id : 4,
@@ -242,6 +259,7 @@ var settings = {
 				}
 			]
 		},
+
 	interiorHotspotData : {
 			id : "interiorhotspotHolder",
 			class : "hotspots",
@@ -249,39 +267,47 @@ var settings = {
 			hotspots:
 			[
 				{
-					timeStart : 0,
-					timeEnd : 0,
-					animationEndTime :0,
+					positions : [
+								{x:-150,y:160,z:-620,visible:true,sc:30},
+								{x:-150,y:160,z:-620,visible:true,sc:30},
+								{x:-150,y:160,z:-620,visible:true,sc:30},
+								{x:-150,y:160,z:-620,visible:true,sc:30}
+					],
 					name : "test",
-					class : "hotspot",
 					manifestId : "interiorhotspot1",
 					action : "showOverlay",
 				},
 				{
-					timeStart : 0,
-					timeEnd : 0,
-					animationEndTime :0,
+					positions : [
+								{x:-200,y:100,z:-620,visible:true,sc:30},
+								{x:-200,y:100,z:-620,visible:true,sc:30},
+								{x:-200,y:100,z:-620,visible:true,sc:30},
+								{x:-200,y:100,z:-620,visible:true,sc:30}
+					],
 					name : "test",
-					class : "hotspot",
-					manifestId : "interiorhotspot2",
+					manifestId : "interiorhotspot1",
 					action : "showOverlay",
 				},
 				{
-					timeStart : 0,
-					timeEnd : 0,
-					animationEndTime :0,
+					positions : [
+								{x:-100,y:10,z:-420,visible:true,sc:18},
+								{x:-100,y:10,z:-420,visible:true,sc:18},
+								{x:-100,y:10,z:-420,visible:true,sc:18},
+								{x:-100,y:10,z:-420,visible:true,sc:18}
+					],
 					name : "test",
-					class : "hotspot",
-					manifestId : "interiorhotspot3",
+					manifestId : "interiorhotspot1",
 					action : "showOverlay",
 				},
 				{
-					timeStart : 0,
-					timeEnd : 0,
-					animationEndTime :0,
+					positions : [
+								{x:-100,y:40,z:-420,visible:true,sc:18},
+								{x:-100,y:40,z:-420,visible:true,sc:18},
+								{x:-100,y:40,z:-420,visible:true,sc:18},
+								{x:-100,y:40,z:-420,visible:true,sc:18}
+					],						
 					name : "test",
-					class : "hotspot",
-					manifestId : "interiorhotspot4",
+					manifestId : "interiorhotspot1",
 					action : "showOverlay",
 				},
 			]

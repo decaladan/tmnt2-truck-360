@@ -33,8 +33,18 @@ AssetManager.prototype = {
 		GETTERS
 	--------------------------------------------------*/
 
-	getAsset:function(id){
-		return this.preload._loadedResults["" + id];
+	getAsset:function(id,clone,type){
+		if(!clone) return this.preload._loadedResults["" + id];
+		else{
+			 return this.preload._loadedResults["" + id].cloneNode();
+			//var src =  this.preload._loadedResults["" + id];
+			//var imgType = type;
+			//var blob = new Blob( [ src ], { type: "image/"+imgType } );
+			//var urlCreator = window.URL || window.webkitURL;
+			//var img = new Image();
+			//img.src = urlCreator.createObjectURL( blob )
+			//return img;
+		}
 	},
 
 	/*---------------------------------------------------

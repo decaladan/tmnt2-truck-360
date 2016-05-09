@@ -23,9 +23,14 @@ Video5.prototype = {
 	},
 
 	/*---------------------------------------------------
-		SUPPOSED PUBLIC METHODS
+		SUPPOSED PUBLIC METHODS*/
 
-
+	destroy : function(){
+		this.video.pause();
+		this.video.src =""; // empty source
+		this.video.load();
+		this.video = null;
+	},
 	/*---------------------------------------------------
 		EVENT HANDLERS
 	--------------------------------------------------*/

@@ -346,8 +346,6 @@ var app ={
 	initInterior : function(){
 		console.log('init interior');
 		app.interior = new Interior(settings.interior, app.container);
-		//app.interior.src  =  app.preloader.getAsset("interior").src;
-		//app.interior.dispatcher.addEventlistener("VIDEO_READY",app.onInteriorReady);
 		app.interior.dispatcher.addEventlistener("OUTRO_COMPLETE",app.onExitInterior);
 		app.interior.init();
 	},
