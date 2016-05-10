@@ -366,9 +366,9 @@ html, body {
 }
 .preloader__truck {
 	position: absolute;
-	top:55%; left:50%;
-	width: 214px; height:114px;
-	margin: -57px 0 0 -107px;
+	top:53%; left:50%;
+	width: 272px; height:158px;
+	margin: -79px 0 0 -138px;
 }
 .preloader__count {
 	position: absolute;
@@ -838,11 +838,12 @@ html, body {
 	top:20px;right: 18px;
 	width: 37px; height:37px;
 }
-#loc-help-btn {
+#help-btn {
 	font-size: 17px;
-	line-height: 16px;
+	line-height: 15px;
 	width: auto;
 }
+
 @media (min-width: 750px) {
 	.nav--audio {
 		top:auto;
@@ -1230,13 +1231,14 @@ p {
 /*!	Overlay--help	*/
 /*==========================================================================*/
 .overlay--help {
-	display:;
+	display:none;
 	width: 100%;
 	height: 100%;
 	border: 1px solid rgb(37, 206, 0);
 	overflow-y: auto;
 	padding: 40px;
 }
+
 .overlay--help .overlay__text {
 	margin: 0;
 	padding: 0;
