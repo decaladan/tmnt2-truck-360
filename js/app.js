@@ -216,13 +216,17 @@ var app ={
 	onHotSpotClicked:function(event,data){
 		switch(data.action){
 			case "showInterior" : app.onShowInterior(); console.log('entering interior'); break;
-			case "showOverlay" : app.truck.unBindEvents(); app.overlay.show(data.index); break;
+			case "showOverlay" : app.truck.unBindEvents(); app.overlay.show(data.index,data.section); break;
 			case "showAnimation" :app.hotspots.hide(); app.truck.playTo(data,"showAnimation"); break;
 		}
 	},
 
 	onOverlayClosed:function(event){
-		app.truck.bindEvents();
+		
+		if(app.state === 0) app.truck.bindEvents();
+		
+		else app.interior.onOverlayClosed();
+		
 	},
 
 	onVideoReady:function(event){
@@ -352,6 +356,7 @@ var app ={
 		console.log('init interior');
 		app.interior = new Interior(settings.interior, app.container);
 		app.interior.dispatcher.addEventlistener("OUTRO_COMPLETE",app.onExitInterior);
+		app.interior.dispatcher.addEventlistener("HOTSPOT_CLICKED",app.onHotSpotClicked);
 		app.interior.init();
 	},
 

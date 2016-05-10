@@ -12,6 +12,7 @@ Interior = function(sections,container) {
 	this.orientation = 0;
 	this.canHover = false;
 	this.cameraHoverCounter = 0;
+	this.checkHitTest = false;
 
 	this.currentMesh = ""; //REFERENCE FOR UPDATING MESH IT COULD BE MESHA OR MESHB.
 	this.interiorNav = document.getElementById("loc-nav-int");
@@ -37,6 +38,7 @@ Interior.prototype = {
 		this.initGL();
 		this.initCurvedMeshes();
 		this.addHotspots1();
+		this.dispatcher.dispatch("SHOW_TRUCK")
 	},
 
 	/*---------------------------------------------------
@@ -44,23 +46,22 @@ Interior.prototype = {
 	--------------------------------------------------*/
 	showSection : function(sectionIndex){
 		this.view.style.display = "block";
+		this.hotspots.scale.set(0,0,0);
+		this.updateHotspotsPosition(sectionIndex)
 		
 		this.currentMesh = this.meshA;
 		this.canHover = false;
 		var camAnimData = this.sections[sectionIndex].camPosition
 	
-		TweenMax.to(this.ambientLight,0.1,{intensity:0});
+		TweenMax.to(this.ambientLight,1,{intensity:0});
 
-		TweenMax.to(this.camera.position,0.1,{x:camAnimData.x,y:camAnimData.y,z:camAnimData.z});
-		TweenMax.to(this.camera.position,0.1,{delay:0.1,x:0,z:60,onComplete:function(){
+		TweenMax.to(this.camera.position,1,{x:camAnimData.x,y:camAnimData.y,z:camAnimData.z});
+		TweenMax.to(this.camera.position,0.1,{delay:1,x:0,z:60,onComplete:function(){
+			this.setVideoOnMesh(this.sections[sectionIndex]); 
+			
 			this.canHover = true;
 		}.bind(this)});
 
-		switch( this.sections[sectionIndex].type ){
-			case "video" : this.setVideoOnMesh(this.sections[sectionIndex]); break;
-			case "image" : alert("image"); break;
-			default : console.log("default case"); break;
-		}
 	},
 
 	intro:function() {
@@ -73,6 +74,7 @@ Interior.prototype = {
 		}
 		//if(Detectizr.os.name != "ios") this.videoTexture.video.play();
 		
+		TweenMax.to(this.hotspots.scale,0.3,{delay:0.8,x:1,y:1,z:1});
 		TweenMax.to(this.ambientLight,0.5,{delay:0.8,intensity:1});
 	},
 	
@@ -80,7 +82,9 @@ Interior.prototype = {
 		if(this.comingFromOutside){
 			this.bindEvents();
 			this.comingFromOutside = false;
-
+			this.checkHitTest = true;
+			this.calculateVisibleRegion();
+		
 			// adding sections indexes to HTML elements
 			this.sections.forEach(this.addHotspotMenuButton.bind(this));
 
@@ -92,6 +96,7 @@ Interior.prototype = {
 	},
 
 	outro : function(){
+		TweenMax.to(this.hotspots.scale,0.1,{x:0,y:0,z:0});
 		// animate it out
 		TweenMax.to(this.interiorNav,0.4, {autoAlpha: 0, opacity:0,display:'none'} );
 
@@ -128,6 +133,11 @@ Interior.prototype = {
 		}
 	},
 
+	onMouseDown: function(event){
+		event.preventDefault();
+		this.mouseDown = true;
+	},
+
 	onMouseMove : function(event){
 		event.preventDefault();
 		this.mouse.x = ( (Detectizr.device.type == "desktop" ? event.clientX : event.targetTouches[0].pageX) / window.innerWidth ) * 2 - 1;
@@ -142,11 +152,20 @@ Interior.prototype = {
 		
 	},
 
+	onMouseUp : function(event){
+
+		console.log("iuu")
+		event.preventDefault()
+		this.mouseDown = false;
+	},
+
+	
 	resize : function(){
 		if(this.ready){
-			this.calculateVisibleRegion();
+			
 			this.renderer.setSize( window.innerWidth, window.innerHeight );
 			this.camera.aspect = window.innerWidth / window.innerHeight;
+			this.calculateVisibleRegion();
 			this.camera.updateProjectionMatrix();
 			this.renderer.render(this.scene, this.camera);
 		}
@@ -173,6 +192,18 @@ Interior.prototype = {
 		}
 	},
 
+	onHotSpotClicked : function(data){
+		this.unbindEvents();
+		this.mouseDown = false;
+		this.interiorNav.style.display = "none";
+		this.dispatcher.dispatch("HOTSPOT_CLICKED",data);
+	},
+	
+	onOverlayClosed : function(){
+		this.bindEvents();
+		this.interiorNav.style.display = "block";
+	},
+
 	/*---------------------------------------------------
 		FUNCTIONS
 	--------------------------------------------------*/
@@ -196,40 +227,66 @@ Interior.prototype = {
 
 	addHotspots1 : function(){
 		this.hotspots = new THREE.Group();
-		var img = app.preloader.getAsset("interiorhotspot1");
-	
-		settings.interiorHotspotData.hotspots.forEach(function(data){
-			var texture = new THREE.Texture(img)
-			texture.needsUpdate = true;
-			texture.wrapS = THREE.RepeatWrapping;
-			texture.wrapT = THREE.RepeatWrapping;
-			texture.repeat.set( 0.5,1 );
+		this.hotspots.scale.set(0,0,0)
+		var imgBK = app.preloader.getAsset("interiorhotspotBK");
+		var imgFR = app.preloader.getAsset("interiorhotspotFR");
 
-			var material = new THREE.SpriteMaterial( {map:texture, color: 0xffffff } );
-			material.needsUpdate = true;
-			this.sprite = new THREE.Sprite( material );
-			this.sprite.position.x = data.positions[0].x;
-			this.sprite.position.y =  data.positions[0].y;
-			this.sprite.position.z =  data.positions[0].z;
-			this.sprite.scale.set(data.positions[0].sc,data.positions[0].sc,data.positions[0].sc)
-			this.hotspots.add(this.sprite);
+		settings.interiorHotspotData.hotspots.forEach(function(data,index){
+			this.spriteGroup = new THREE.Group();
+
+			var materialFR = this.createSpriteMaterial(imgFR,0.5,1);
+			var materialBK = this.createSpriteMaterial(imgBK,1,1);
+		
+			this.spriteFR = new THREE.Sprite( materialFR );
+			this.spriteFR
+			this.spriteBK = new THREE.Sprite( materialBK );
+			this.spriteBK.scale.set(data.positions[0].sc,data.positions[0].sc,data.positions[0].sc)
+			this.spriteFR.scale.set(data.positions[0].sc,data.positions[0].sc,data.positions[0].sc)
+			this.spriteGroup.add(this.spriteBK );
+			this.spriteGroup.add(this.spriteFR );
+
+
+			this.spriteGroup.data = data;
+			this.spriteGroup.data.index = index;
+
+			this.spriteGroup.position.x = data.positions[0].x;
+			this.spriteGroup.position.y =  data.positions[0].y;
+			this.spriteGroup.position.z =  data.positions[0].z;
+			this.spriteGroup.currentScale = data.positions[0].sc;
+			
+			this.hotspots.add(this.spriteGroup);
 		}.bind(this));
 		
 		this.hotspots.position.z = 0
 	    this.curvedMeshHolder.add(this.hotspots);
 
 	},
-
-	onHotSpotClicked:function(event,data){
-		console.log("WHAT ARE YOU PASSING ?", event, data);
-		switch(data.action){
-			case "showOverlay":
-				app.truck.unBindEvents();
-				app.overlay.show(data.index, 'interior');
-			break;
+	
+	updateHotspotsPosition : function(index){
+		for(var i =0; i < this.hotspots.children.length;i++){
+			var pos = this.hotspots.children[i].data.positions[index];
+			this.hotspots.children[i].position.set(pos.x,pos.y,pos.z);
+			this.hotspots.children[i].visible = this.hotspots.children[i].data.positions[index].visible;
 		}
 	},
 
+	createSpriteMaterial : function(img,rx,ry) {
+		var texture = new THREE.Texture(img)
+		texture.needsUpdate = true;
+		texture.wrapS = THREE.RepeatWrapping;
+		texture.wrapT = THREE.RepeatWrapping;
+		texture.repeat.set( rx,ry );
+
+		var material = new THREE.SpriteMaterial( {map:texture, color: 0xffffff } );
+		material.needsUpdate = true;
+		material.depthWrite = false;
+		return material;
+	},
+
+	createMaterial : function(){
+
+	},
+	
 	addHotspotMenuButton:function(element, index){
 		// needs to be tidied up?
 		switch(index){
@@ -276,7 +333,7 @@ Interior.prototype = {
 		this.scene = new THREE.Scene();
 		
 		this.renderer = new THREE.WebGLRenderer( { antialias : false } );
-		//this.renderer.setPixelRatio( window.devicePixelRatio );
+		this.renderer.setPixelRatio( window.devicePixelRatio );
 		this.renderer.setSize( window.innerWidth, window.innerHeight );
 		
 		this.container.appendChild( this.renderer.domElement );
@@ -296,27 +353,19 @@ Interior.prototype = {
 		this.materialA = new THREE.MeshLambertMaterial({
 			color: 0xffffff,
 			wireframe: false,
-			side:2
+			side:2,
+			depthTest : false,
 		});
 		
-		this.materialB = new THREE.MeshLambertMaterial({
-			color: 0xffffff,
-			wireframe: false,
-			side:2
-		});
 
 		this.meshA = new THREE.Mesh(this.geometry, this.materialA);
 		this.meshA.rotation.y = 214 * Math.PI/180;
+		this.meshA.renderDepth = 0
 		this.curvedMeshHolder.add(this.meshA);
 		this.scene.add(this.curvedMeshHolder);
 
 		this.meshA.scale.set(1,1,1);
 
-		this.meshB = new THREE.Mesh(this.geometry, this.materialB);
-		this.meshB.rotation.y = 214 * Math.PI/180;
-		this.meshB.scale.set(1,1,1);
-
-		this.calculateVisibleRegion();
 	},
 	
 	initHotspots : function(){
@@ -384,7 +433,8 @@ Interior.prototype = {
 		this.material = new THREE.MeshBasicMaterial({
 			color: 0xffffff,
 			wireframe: false,
-			side:2
+			side:2,
+			depthTest : false
 		});
 
 		this.texture = new THREE.VideoTexture( this.videoTexture.video );
@@ -399,6 +449,7 @@ Interior.prototype = {
 		this.material.wireframe = true
 
 		this.mesh = new THREE.Mesh(this.geometry, this.material);
+
 		this.mesh.rotation.y = 214 * Math.PI/180;
 		this.scene.add(this.mesh);
 
@@ -408,48 +459,52 @@ Interior.prototype = {
 	},
 
 	bindEvents:function(){
-		//this.eventClick = this.onClick.bind(this);
-		//this.container.addEventListener("click", this.eventClick, false);
+		this.eventMouseDown = this.onMouseDown.bind(this);
+		this.container.addEventListener((Detectizr.device.type == "desktop" ? "mousedown" : "touchstart"), this.eventMouseDown, false);
 
 		this.eventMove = this.onMouseMove.bind(this);
 		this.container.addEventListener((Detectizr.device.type == "desktop" ? "mousemove" : "touchmove"), this.eventMove, false);
+
+		this.eventMouseUp = this.onMouseUp.bind(this);
+		this.container.addEventListener((Detectizr.device.type == "desktop" ? "mouseup" : "touchend"), this.eventMouseUp, false);
+
+
 	},
 	
 	unbindEvents : function(){
 		this.container.removeEventListener((Detectizr.device.type == "desktop" ? "mousemove" : "touchmove"), this.eventMove, false);
-	//	this.container.removeEventListener("click", this.eventClick, false);
+		this.container.removeEventListener((Detectizr.device.type == "desktop" ? "mousedown" : "touchstart"), this.eventMouseDown, false);
+		this.container.removeEventListener((Detectizr.device.type == "desktop" ? "mouseup" : "touchend"), this.eventMouseUp, false);
 	},
 
 	calculateVisibleRegion:function(){
 		this.aspect = window.innerWidth / window.innerHeight;
 
 		var vFOV = this.camera.fov * Math.PI / 180;
-		console.log("vFov"+vFOV)
+		//console.log("vFov"+vFOV)
+		
 		var GLheight = 2 * Math.tan( vFOV / 2 ) * this.camera.position.z;
-		console.log("GLheight"+GLheight)
+		//console.log("GLheight"+GLheight)
+		
 		var hFOV = 2 * Math.atan( Math.tan( vFOV / 2 ) * this.aspect );
-		console.log("hFov"+hFOV)
+		//console.log("hFov"+hFOV)
+
 		var GLwidth  = 2 * Math.tan( ( hFOV / 2 ) ) * this.camera.position.z;
-		console.log("GLwidth"+GLwidth)
+		//console.log("GLwidth"+GLwidth)
 
 		var ratio;
 		var tm = 40;
 		if(GLheight < GLwidth){
 			ratio = GLheight * this.aspect;
-			console.log("if")
 
 		}else{
 			tm = 40;
 			ratio = GLwidth / this.aspect;
-			console.log("else")
 		}
+
 		this.meshA.scale.x = 1 * (ratio / tm);
 		this.meshA.scale.y = 1 * (ratio / tm);
 		this.meshA.scale.z = 1 * (ratio / tm);
-
-		this.meshB.scale.x = 1 * (ratio / tm);
-		this.meshB.scale.y = 1 * (ratio / tm);
-		this.meshB.scale.z = 1 * (ratio / tm);
 	},
 
 	render : function(){
@@ -460,32 +515,35 @@ Interior.prototype = {
 					this.currentMesh.material.map.image.currentTime = 0;
 				}
 			}
-			this.hitTest() //for sprite hotspots
-			if(this.canHover) this.cameraHover();
+			if(this.checkHitTest) this.hitTest() //for sprite hotspots
+			if(this.canHover)  this.cameraHover();//for camera hover effect
 			this.renderer.render(this.scene, this.camera);
 		}
 	},
 	
 	hitTest : function(){
 		this.rayCaster.setFromCamera( this.mouse, this.camera );	
-
-	// calculate objects intersecting the picking ray
-		var intersects = this.rayCaster.intersectObjects( this.hotspots.children );
-		this.sprite.material.map.offset.x = 0;
-		this.hospotsSet();
-		this.sprite.rotation.y = 0;
-		for ( var i = 0; i < intersects.length; i++ ) {
-			TweenMax.to(intersects[ i ].object.material,0.3, { rotation:(90 * (Math.PI/180))});
-			intersects[ i ].object.material.map.offset.x = -0.5;
+		// calculate objects intersecting the picking ray
 		
+		var intersects = this.rayCaster.intersectObjects( this.hotspots.children ,true);
+		if(intersects.length<1) this.hospotsReset();
+		else{
+			if(this.mouseDown) this.onHotSpotClicked(intersects[ 0 ].object.parent.data);
+			this.hotspotSet(intersects[ 0 ].object.parent,(90 * (Math.PI/180)),-0.5,1.1)
 		}
+		
 	},
 	
-	hospotsSet : function() {
+	hospotsReset : function() {
 		this.hotspots.children.forEach(function(item){
-			item.material.rotation = 0 ;
-			item.material.map.offset.x = 0;
+			this.hotspotSet(item,0,0,1)
 		}.bind(this))
+	},
+	
+	hotspotSet:function(hotspot,rotation,offset,scale){
+		TweenMax.to(hotspot.children[0].material,0.2, { rotation:rotation,overwrite:true});
+		TweenMax.to(hotspot.scale,0.1, { x:scale,y:scale,z:scale,overwrite:true});
+		hotspot.children[1].material.map.offset.x = offset;
 	},
 
 	cameraHover : function (){

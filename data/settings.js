@@ -35,7 +35,8 @@ var settings = {
 				{id : "hotspot7", src : "img/hotspot/hotspot.svg"},
 				{id : "hotspot8", src : "img/hotspot/hotspot.svg"},
 				{id : "hotspot9", src : "img/hotspot/hotspot.svg"},
-				{id : "interiorhotspot1", src : "img/hotspot/hostspotInterior.png"},
+				{id : "interiorhotspotBK", src : "img/hotspot/hostspotInterior_bg.png"},
+				{id : "interiorhotspotFR", src : "img/hotspot/hostspotInterior_fr.png"},
 				{id : "music_mp3", src : "sound/TMNT2_theme.mp3"},
 				{id : "numchuck_movement", src : "sound/numchuks_1.mp3"},
 				{id : "flames", src : "sound/exhaust_1.mp3"},
@@ -126,8 +127,8 @@ var settings = {
 			navBtnClass : "hotspotNav-button",
 			name : "left",
 			type : "video",
-			urlDesktop : "vid/TMNT2_Truck_Interior_03-flip.mp4",
-			urlMobile : "vid/TMNT2_Truck_Interior_03-flip.mp4"
+			urlDesktop : "vid/TMNT2_Truck_Interior_04-flip.mp4",
+			urlMobile : "vid/TMNT2_Truck_Interior_04-flip.mp4"
 		},
 
 		{
@@ -140,8 +141,8 @@ var settings = {
 			navBtnClass : "hotspotNav-button",
 			name : "right",
 			type : "video",
-			urlDesktop : "vid/TMNT2_Truck_Interior_04-flip.mp4",
-			urlMobile : "vid/TMNT2_Truck_Interior_04-flip.mp4"
+			urlDesktop : "vid/TMNT2_Truck_Interior_03-flip.mp4",
+			urlMobile : "vid/TMNT2_Truck_Interior_03-flip.mp4"
 		},
 		{
 			id : 4,
@@ -267,49 +268,54 @@ var settings = {
 			hotspots:
 			[
 				{
+					section : "interior",
 					positions : [
 								{x:-150,y:160,z:-620,visible:true,sc:30},
-								{x:-150,y:160,z:-620,visible:true,sc:30},
-								{x:-150,y:160,z:-620,visible:true,sc:30},
-								{x:-150,y:160,z:-620,visible:true,sc:30}
+								{x:-100,y:60,z:-620,visible:true,sc:30},
+								{x:360,y:230,z:-620,visible:true,sc:30},
+								{x:-1050,y:160,z:-620,visible:false,sc:30}
 					],
 					name : "test",
-					manifestId : "interiorhotspot1",
+					manifestIds : ["interiorhotspotBK","interiorhotspotFR"],
 					action : "showOverlay",
 				},
 				{
+					section : "interior",
 					positions : [
-								{x:-310,y:50,z:-580,visible:true,sc:31},
-								{x:-310,y:50,z:-580,visible:true,sc:31},
-								{x:-310,y:50,z:-580,visible:true,sc:31},
-								{x:-310,y:50,z:-580,visible:true,sc:31}
+								{x:-310,y:50,z:-620,visible:true,sc:30},
+								{x:-220,y:-30,z:-620,visible:true,sc:30},
+								{x:120,y:50,z:-620,visible:true,sc:30},
+								{x:-3010,y:50,z:-620,visible:false,sc:30}
 					],
 					name : "test",
-					manifestId : "interiorhotspot1",
+					manifestIds : ["interiorhotspotBK","interiorhotspotFR"],
 					action : "showOverlay",
 				},
 				{
+					section : "interior",
 					positions : [
-								{x:310,y:50,z:-580,visible:true,sc:31},
-								{x:310,y:50,z:-580,visible:true,sc:31},
-								{x:310,y:50,z:-580,visible:true,sc:31},
-								{x:310,y:50,z:-580,visible:true,sc:31}
-					],
-					name : "test",
-					manifestId : "interiorhotspot1",
-					action : "showOverlay",
-				},
-				{
-					positions : [
-								{x:150,y:220,z:-620,visible:true,sc:30},
-								{x:150,y:220,z:-620,visible:true,sc:30},
-								{x:150,y:220,z:-620,visible:true,sc:30},
-								{x:150,y:220,z:-620,visible:true,sc:30}
+								{x:150,y:200,z:-620,visible:true,sc:30},
+								{x:90,y:80,z:-620,visible:true,sc:30},
+								{x:1500,y:200,z:-620,visible:false,sc:30},
+								{x:1500,y:200,z:-620,visible:false,sc:30}
 					],						
 					name : "test",
-					manifestId : "interiorhotspot1",
+					manifestIds : ["interiorhotspotBK","interiorhotspotFR"],
 					action : "showOverlay",
 				},
+				{
+					section : "interior",
+					positions : [
+								{x:310,y:50,z:-620,visible:true,sc:30},
+								{x:210,y:-10,z:-620,visible:true,sc:30},
+								{x:3100,y:50,z:-620,visible:false,sc:30},
+								{x:580,y:190,z:-620,visible:true,sc:30}
+					],
+					name : "test",
+					manifestIds : ["interiorhotspotBK","interiorhotspotFR"],
+					action : "showOverlay",
+				},
+				
 			]
 		}
 };

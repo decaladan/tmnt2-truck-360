@@ -48,11 +48,9 @@ Hotspots.prototype = {
 	onHotspotClick:function(event){
 		console.log(this.data.hotspots, event);
 		this.data.hotspots[event.target.getAttribute("data-index")].index = event.target.getAttribute("data-index");
-		if(this.section === 'exterior'){
-			this.dispatcher.dispatch("HOTSPOT_CLICK",this.data.hotspots[ event.target.getAttribute("data-index")]);
-		} else {
-			this.dispatcher.dispatch("HOTSPOT_CLICK",this.data.hotspots[ event.target.getAttribute("data-index")]);
-		}
+		this.data.hotspots[ event.target.getAttribute("data-index")].section = "exterior"
+		this.dispatcher.dispatch("HOTSPOT_CLICK",this.data.hotspots[ event.target.getAttribute("data-index")]);
+	
 	},
 	
 	onNavClick : function (event){
