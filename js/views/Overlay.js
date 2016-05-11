@@ -2,6 +2,7 @@ Overlay = function(data) {
 	/*---------------------------------------------------
 		VARIABLES
 	--------------------------------------------------*/
+	this.overlayVideo = "";
 	this.data = data;
 	this.view = document.getElementById("overlay");
 	this.dispatcher = new Dispatcher();
@@ -121,6 +122,20 @@ Overlay.prototype = {
 
 		if (info[index].type === 'video'){
 			this.content.innerHTML = '<div class="share-content__video"><iframe src="//www.youtube.com/embed/'+info[index].content+'?&amp;autohide=1&amp;fs=1&amp;autoplay=0&amp;iv_load_policy=3&amp;rel=0&amp;modestbranding=1&amp;showinfo=0&amp;hd=1">';
+		}
+
+		if (info[index].type === 'video_custom'){
+			if(this.overlayVideo) this.overlayVideo.destroy();
+			this.overlayVideo = null
+			this.overlayVideo = new Video5(info[index].content,settings.videoTypeOthers);
+			this.overlayVideo.addStandardVideo();
+			this.content.innerHTML = "";
+			var iDiv = document.createElement('div');
+			iDiv.className = 'share-content__video';
+			iDiv.appendChild(this.overlayVideo.video)
+			this.content.appendChild(iDiv);
+
+//			this.content.innerHTML = '<div class="share-content__video">';
 		}
 	},
 

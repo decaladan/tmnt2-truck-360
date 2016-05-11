@@ -185,6 +185,8 @@ var app ={
 			// bind events
 			app.bindEvents();
 			app.initialized = true;
+			//mobile title treatment tweak
+			if(Detectizr.device.type === "mobile") $(".logo").addClass("logo--extraIndex");
 		}
 	},
 	
@@ -309,8 +311,69 @@ var app ={
 	onExteriorAnimationDone : function(){
 		app.hotspots.show();
 	},
+
+	onLegalsToggle:function() {
+		$('#legalsSlider').toggleClass('show');
+	},
 	
+	onMobileMenu:function() {
 	
+		//alert(settings.menuMobileOpen);
+		
+		//Prevent animation retriggering until complete
+		aniFin = function() {
+			$('#menuToggle a').toggleClass('active');
+			$('#menuToggle i').toggleClass('icon-cross','icon-menu' );
+			settings.menuMobileAnimating = false;
+		};
+		
+		var tl;
+
+		if( !settings.menuMobileOpen && !settings.menuMobileAnimating) {
+		//	app.hideShowUIMobile("block");
+			settings.menuMobileAnimating = true;
+			tl = new TimelineMax({onComplete:aniFin});
+			tl
+				.set('.nav--bottom', {display:'block'})
+				.set('.logo', {display:'block'})
+				.set('#menuOverlay', {display:'block'})
+				.from('#menuOverlay', 0.5, {alpha:0, ease:Circ.easeInOut})
+				.from('#overlaybkg', 0.3, {width: 1, ease:Circ.easeInOut})
+				.from('#overlaybkg', 0.3, {height: 1 ,ease:Circ.easeInOut})
+				.from('.logo', 0.5, {alpha: 0, ease:Circ.easeInOut})
+				.from('#mobileMenu', 0.5, {alpha: 0, ease:Circ.easeInOut})
+				.from('.nav--bottom', 0.5, {alpha: 0, ease:Circ.easeInOut});
+				
+			settings.menuMobileOpen = true;
+			
+			//alert(settings.menuMobileOpen);
+			
+		} else if (settings.menuMobileOpen && !settings.menuMobileAnimating){
+			
+			settings.menuMobileAnimating = true;
+			tl = new TimelineMax({onComplete:aniFin});
+			tl
+				
+				.to('.logo', 0.2, {alpha: 0, ease:Circ.easeInOut})
+				.to('#mobileMenu', 0.5, {alpha: 0, ease:Circ.easeInOut})
+				.to('.nav--bottom', 0.2, {alpha: 0, ease:Circ.easeInOut})
+				.to('#overlaybkg', 0.3, {height: 1 ,ease:Circ.easeInOut})
+				.to('#overlaybkg', 0.3, {width: 1, ease:Circ.easeInOut})
+				.to('#menuOverlay', 0.5, {alpha:0, ease:Circ.easeInOut})
+				.set('#menuOverlay', {clearProps:'all'})
+				.set('#mobileMenu', {clearProps:'all'})
+				.set('#overlaybkg', {clearProps:'all'})
+				.set('.logo', {alpha:1})
+				.set('.logo', {display:'none'})
+				.set('.nav--bottom', {alpha:1})
+				.set('.nav--bottom', {display:'none'});
+				
+
+			settings.menuMobileOpen = false;
+			//alert(settings.menuMobileOpen);
+		}
+		
+	},
 	/*--------------------------------------------*/
 	
 	/*---------------------------------------------------
@@ -404,55 +467,6 @@ var app ={
 		}
 	},
 	
-	legalsToggle:function() {
-		$('#legalsSlider').toggleClass('show');
-	},
-	
-	mobileMenu:function() {
-		//alert(settings.menuMobileOpen);
-		
-		//Prevent animation retriggering until complete
-		aniFin = function() {
-			$('#menuToggle a').toggleClass('active');
-			$('#menuToggle i').toggleClass('icon-cross','icon-menu' );
-			settings.menuMobileAnimating = false;
-		};
-		
-		var tl;
-
-		if( !settings.menuMobileOpen && !settings.menuMobileAnimating) {
-			settings.menuMobileAnimating = true;
-			tl = new TimelineMax({onComplete:aniFin});
-			tl
-				.set('#menuOverlay', {display:'block'})
-				.from('#menuOverlay', 0.5, {alpha:0, ease:Circ.easeInOut})
-				.from('#overlaybkg', 0.3, {width: 1, ease:Circ.easeInOut})
-				.from('#overlaybkg', 0.3, {height: 1 ,ease:Circ.easeInOut})
-				.from('#mobileMenu', 0.5, {alpha: 0, ease:Circ.easeInOut});
-				
-			settings.menuMobileOpen = true;
-			
-			//alert(settings.menuMobileOpen);
-			
-		} else if (settings.menuMobileOpen && !settings.menuMobileAnimating){
-			settings.menuMobileAnimating = true;
-			tl = new TimelineMax({onComplete:aniFin});
-			tl
-				.to('#mobileMenu', 0.5, {alpha: 0, ease:Circ.easeInOut})
-				.to('#overlaybkg', 0.3, {height: 1 ,ease:Circ.easeInOut})
-				.to('#overlaybkg', 0.3, {width: 1, ease:Circ.easeInOut})
-				.to('#menuOverlay', 0.5, {alpha:0, ease:Circ.easeInOut})
-				.set('#menuOverlay', {clearProps:'all'})
-				.set('#mobileMenu', {clearProps:'all'})
-				.set('#overlaybkg', {clearProps:'all'});
-				
-
-			settings.menuMobileOpen = false;
-			//alert(settings.menuMobileOpen);
-		}
-		
-	},
-	
 	showHelp:function(){
 		var tl = new TimelineMax();
 			tl.set('#overlayHelp', {display:'block'})
@@ -483,9 +497,9 @@ var app ={
 		
 		app.trailerBtn.addEventListener("click", app.onShowTrailer);
 		$('#socialToggle').click(app.mobileShareToggle);
-		$('#loc-legal').click(app.legalsToggle);
-		$('#legalsClose').click(app.legalsToggle);
-		$('#menuToggle a').click(app.mobileMenu);
+		$('#loc-legal').click(app.onLegalsToggle);
+		$('#legalsClose').click(app.onLegalsToggle);
+		$('#menuToggle a').click(app.onMobileMenu);
 		$('#help-btn').click(app.showHelp);
 		$('#help-close-button').click(app.hideHelp);
 	},

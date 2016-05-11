@@ -13,17 +13,31 @@ Interior = function(sections,container) {
 	this.canHover = false;
 	this.cameraHoverCounter = 0;
 	this.checkHitTest = false;
-
 	this.currentMesh = ""; //REFERENCE FOR UPDATING MESH IT COULD BE MESHA OR MESHB.
+
+	this.mobile = {
+		swipe : {
+			x : 0, 
+			y : 0
+		},
+		maxRotation  : {
+			x : 18 * (Math.PI/180),
+			y : 5 * (Math.PI/180)
+		},
+		minRotation :  {
+			x : -18 * (Math.PI/180),
+			y : -5 * (Math.PI/180)
+		},
+		currentRotation :  {
+			x : 0,
+			y : 0
+		}
+
+	}
+	
+	this.currentRot = 0;
 	this.interiorNav = document.getElementById("loc-nav-int");
-	this.hotspotHolder = document.getElementById("interiorhotspotHolder");
-
-	this.forward_btn = document.getElementById("loc-int-fwd");
-	this.back_btn = document.getElementById("loc-int-bck");
-	this.right_btn = document.getElementById("loc-int-rht");
-	this.left_btn = document.getElementById("loc-int-lft");
-	this.home_btn = document.getElementById("loc-int-hom");
-
+	this.navBtns = ["loc-int-fwd","loc-int-bck","loc-int-lft","loc-int-rht","loc-int-hom"];
 };
 
 Interior.prototype = {
@@ -36,15 +50,17 @@ Interior.prototype = {
 
 	init:function(){
 		this.initGL();
-		this.initCurvedMeshes();
-		this.addHotspots1();
-		this.dispatcher.dispatch("SHOW_TRUCK")
+		this.initCurvedMesh();
+		this.initHotspots();
+		this.addHotspotMenuButtons();
 	},
 
 	/*---------------------------------------------------
 		SUPPOSED PUBLIC METHODS
 	--------------------------------------------------*/
 	showSection : function(sectionIndex){
+		
+
 		this.view.style.display = "block";
 		this.hotspots.scale.set(0,0,0);
 		this.updateHotspotsPosition(sectionIndex)
@@ -66,14 +82,11 @@ Interior.prototype = {
 
 	intro:function() {
 		if(this.comingFromOutside){
+			$("#loc-int-fwd").addClass("active");
 			app.soundManager.play("interior_panel_on");
-			
 			TweenMax.to(this.interiorNav,1.2, {opacity:1, autoAlpha: 1, display:'block'});
-
 			TweenMax.fromTo(this.camera.position,1,{delay:0.8,z:1000,y:20},{ y:0, z:60 ,onComplete : this.onIntroCompleted.bind(this) });
 		}
-		//if(Detectizr.os.name != "ios") this.videoTexture.video.play();
-		
 		TweenMax.to(this.hotspots.scale,0.3,{delay:0.8,x:1,y:1,z:1});
 		TweenMax.to(this.ambientLight,0.5,{delay:0.8,intensity:1});
 	},
@@ -84,13 +97,6 @@ Interior.prototype = {
 			this.comingFromOutside = false;
 			this.checkHitTest = true;
 			this.calculateVisibleRegion();
-		
-			// adding sections indexes to HTML elements
-			this.sections.forEach(this.addHotspotMenuButton.bind(this));
-
-			// add interior hotspots
-			//this.addHotspots();
-		
 		}
 		this.canHover = true;
 	},
@@ -108,6 +114,8 @@ Interior.prototype = {
 	},
 
 	hide : function(){
+		if(this.video)this.video.destroy();
+		this.video = null
 		this.unbindEvents();
 		this.view.style.display = "none";
 		this.dispatcher.dispatch("OUTRO_COMPLETE");
@@ -123,38 +131,79 @@ Interior.prototype = {
 	--------------------------------------------------*/
 	
 	onNavClick : function(event){
-		console.log(event);
-		console.log(event.target.getAttribute("data-index"));
-		if (event.target.getAttribute("data-index") == 4){
-			console.log('exiting interior');
-			this.outro();
-		}else{
-			this.showSection( event.target.getAttribute("data-index") );
+		if(this.currentMesh.material.map){
+			if(this.currentMesh.material.map.ready){
+				$("#loc-nav-int li").removeClass("active")
+				$("#"+event.currentTarget.id).addClass("active")
+				
+				if (event.target.getAttribute("data-index") == 4){
+					$("#loc-nav-int li").removeClass("active")
+					this.outro();
+				}else{
+					this.showSection( Number(event.target.getAttribute("data-index")) );
+				}
+			}
 		}
 	},
 
 	onMouseDown: function(event){
 		event.preventDefault();
 		this.mouseDown = true;
+			this.mouse.x = ( (Detectizr.device.type == "desktop" ? event.clientX : event.targetTouches[0].pageX) / window.innerWidth ) * 2 - 1;
+		this.mouse.y = - ( (Detectizr.device.type == "desktop" ? event.clientY : event.targetTouches[0].pageY) / window.innerHeight ) * 2 + 1;
+
+		if(Detectizr.device.type != "desktop"){
+				this.mobile.swipe.x = event.targetTouches[0].pageX;
+				this.mobile.swipe.y = event.targetTouches[0].pageY;
+			  	this.mobile.startTime = new Date().getTime();
+        }
 	},
 
 	onMouseMove : function(event){
 		event.preventDefault();
 		this.mouse.x = ( (Detectizr.device.type == "desktop" ? event.clientX : event.targetTouches[0].pageX) / window.innerWidth ) * 2 - 1;
 		this.mouse.y = - ( (Detectizr.device.type == "desktop" ? event.clientY : event.targetTouches[0].pageY) / window.innerHeight ) * 2 + 1;
-		var rotX = (214 * Math.PI/180) + (12 * (Math.PI/180) * this.mouse.x);
-		var rotXA =  (12 * (Math.PI/180) * this.mouse.x);
-		var rotY =  (3 * (Math.PI/180) * this.mouse.y);
-	
-		TweenMax.to(this.curvedMeshHolder.rotation,2, { x: -rotY, y: rotXA });
-		//TweenMax.to(this.hotspots.rotation,2, { x: -rotY, y: rotXA });
-		///TweenMax.to(this.meshB.rotation,2, { x: -rotY, y: rotX });
-		
+
+		if(Detectizr.device.type == "desktop"){
+			var rotXA =  ( 12 * (Math.PI/180) * this.mouse.x);
+			var rotY =  ( 3 * (Math.PI/180) * this.mouse.y);
+			TweenMax.to(this.curvedMeshHolder.rotation,2, { x: -rotY, y: rotXA });
+		}else{
+			threshold = 5; //required min distance traveled to be considered swipe
+    		restraint = 100;// maximum distance allowed at the same time in perpendicular direction
+    		allowedTime = 1000; 
+			var distX = event.targetTouches[0].pageX - this.mobile.swipe.x;
+			var distY = event.targetTouches[0].pageY - this.mobile.swipe.y;
+			
+			var speed = Math.min(Math.max(Math.abs(distX)/100, 0.4), 2);
+			var speedY = Math.min(Math.max(Math.abs(distY)/100, 0.1), 1);
+			if (Math.abs(distX) >= threshold && Math.abs(distY) <= restraint){ // 2nd condition for horizontal swipe met
+                (distX < 0) ? this.mobile.currentRotation.x += speed * 0.1 : this.mobile.currentRotation.x -= speed * 0.1 // if dist traveled is negative, it indicates left swipe
+                if( (this.mobile.currentRotation.x < this.mobile.maxRotation.x ) && (this.mobile.currentRotation.x > this.mobile.minRotation.x) ){
+                	this.mobile.swipe.x = event.targetTouches[0].pageX;
+                	TweenMax.to(this.curvedMeshHolder.rotation,0.9, {y:this.mobile.currentRotation.x});
+                }
+                else{
+                 	if(this.mobile.currentRotation.x > this.mobile.maxRotation.x) this.mobile.currentRotation.x = this.mobile.maxRotation.x - 0.02;
+                 	if(this.mobile.currentRotation.x < this.mobile.minRotation.x) this.mobile.currentRotation.x = this.mobile.minRotation.x + 0.02;
+                }
+            }
+            else if (Math.abs(distY) >= threshold && Math.abs(distX) <= restraint){
+					(distY < 0) ? this.mobile.currentRotation.y += speedY*0.1 : this.mobile.currentRotation.y -= speedY*0.1;
+            	 if( (this.mobile.currentRotation.y < this.mobile.maxRotation.y ) && (this.mobile.currentRotation.y > this.mobile.minRotation.y) ){
+                	
+                	this.mobile.swipe.y = event.targetTouches[0].pageY;
+                	TweenMax.to(this.curvedMeshHolder.rotation,0.9, { x : this.mobile.currentRotation.y});
+                }
+                else{
+                 	if(this.mobile.currentRotation.y > this.mobile.maxRotation.y) this.mobile.currentRotation.y = this.mobile.maxRotation.y - 0.02;
+                 	if(this.mobile.currentRotation.y < this.mobile.minRotation.y) this.mobile.currentRotation.y = this.mobile.minRotation.y + 0.02;
+                }
+            }
+		}
 	},
 
 	onMouseUp : function(event){
-
-		console.log("iuu")
 		event.preventDefault()
 		this.mouseDown = false;
 	},
@@ -180,10 +229,7 @@ Interior.prototype = {
 		this.intro();
 		this.ready = true;
 	},
-	
-	onClick : function(){
-		this.outro();
-	},
+
 	
 	orientationchange : function(event){
 		if(this.ready){
@@ -202,30 +248,57 @@ Interior.prototype = {
 	onOverlayClosed : function(){
 		this.bindEvents();
 		this.interiorNav.style.display = "block";
+		this.hospotsReset();
+		this.mouseDown = false;
 	},
 
 	/*---------------------------------------------------
 		FUNCTIONS
 	--------------------------------------------------*/
-	addHotspots:function(){
-		console.log('add interior hotspots');
-
-		// pass in interior hotspots and define it as interior so hotspots class inserts new data
-		this.hotspots = new Hotspots(settings.interiorHotspotData, this.container, 'interior');
-
-		// all hotspots are added but since no positioning data in settings.js they are overlayed on each other
-		this.hotspots.dispatcher.addEventlistener("HOTSPOT_CLICK",this.onHotSpotClicked);
-
-		// interior.hotspots.videoData = interior.truck.getVideoData();
+	initGL : function(){
+		this.rayCaster = new THREE.Raycaster();
+		this.camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.01, 4000 );
+		this.camera.position.z = 60;
 		
-		this.hotspots.data.hotspots.forEach( function(element){
-			element.img = app.preloader.getAsset(element.manifestId);
+		this.scene = new THREE.Scene();
+		
+		this.renderer = new THREE.WebGLRenderer( { antialias : false } );
+		this.renderer.setPixelRatio( window.devicePixelRatio );
+		this.renderer.setClearColor( 0x000000, 1 );
+		this.renderer.setSize( window.innerWidth, window.innerHeight );
+		
+		this.container.appendChild( this.renderer.domElement );
+		this.view = this.renderer.domElement;
+		this.view.style.display = "none";
+
+		this.ambientLight = new THREE.AmbientLight( 0xffffff, 1);
+		this.ambientLight.intensity = 0.01;
+		this.scene.add( this.ambientLight );
+	},
+	
+	initCurvedMesh : function(){
+		this.curvedMeshHolder = new THREE.Group();
+		// CREATE TO MESH THAT SHARE GEOMETRY TO SWAP SECTIONS ------
+		this.geometry = new THREE.SphereGeometry(300, 32, 16, 0, 2, 1, 1.2);
+
+		this.materialA = new THREE.MeshLambertMaterial({
+			color: 0xffffff,
+			wireframe: false,
+			side:2,
+			depthTest : false,
 		});
 		
-		this.hotspots.init();
-	},
 
-	addHotspots1 : function(){
+		this.meshA = new THREE.Mesh(this.geometry, this.materialA);
+		this.meshA.rotation.y = 214 * Math.PI/180;
+		this.meshA.renderDepth = 0
+		this.curvedMeshHolder.add(this.meshA);
+		this.scene.add(this.curvedMeshHolder);
+
+		this.meshA.scale.set(1,1,1);
+
+	},
+	initHotspots : function(){
 		this.hotspots = new THREE.Group();
 		this.hotspots.scale.set(0,0,0)
 		var imgBK = app.preloader.getAsset("interiorhotspotBK");
@@ -240,6 +313,9 @@ Interior.prototype = {
 			this.spriteFR = new THREE.Sprite( materialFR );
 			this.spriteFR
 			this.spriteBK = new THREE.Sprite( materialBK );
+			if(Detectizr.device.type === "mobile"){
+				data.positions[0].sc += 30
+			}
 			this.spriteBK.scale.set(data.positions[0].sc,data.positions[0].sc,data.positions[0].sc)
 			this.spriteFR.scale.set(data.positions[0].sc,data.positions[0].sc,data.positions[0].sc)
 			this.spriteGroup.add(this.spriteBK );
@@ -283,94 +359,15 @@ Interior.prototype = {
 		return material;
 	},
 
-	createMaterial : function(){
 
+	addHotspotMenuButtons : function(){
+		this.navBtns.forEach(function(item,index){
+			document.getElementById(item).setAttribute('data-index', index);
+			document.getElementById(item).addEventListener("click",this.onNavClick.bind(this));
+		}.bind(this))
 	},
+
 	
-	addHotspotMenuButton:function(element, index){
-		// needs to be tidied up?
-		switch(index){
-			case 0:
-				console.log(index, element, "FORWARD");
-				this.forward_btn.setAttribute('data-index', index);
-				this.forward_btn.addEventListener("click",this.onNavClick.bind(this));
-			break;
-			
-			case 1:
-				console.log(index, element, "BACK");
-				this.back_btn.setAttribute('data-index', index);
-				this.back_btn.addEventListener("click",this.onNavClick.bind(this));
-			break;
-			
-			case 2:
-				console.log(index, element, "LEFT");
-				this.left_btn.setAttribute('data-index', index);
-				this.left_btn.addEventListener("click",this.onNavClick.bind(this));
-			break;
-			
-			case 3:
-				console.log(index, element, "RIGHT");
-				this.right_btn.setAttribute('data-index', index);
-				this.right_btn.addEventListener("click",this.onNavClick.bind(this));
-			break;
-			
-			case 4:
-				console.log(index, element, "HOME");
-				this.home_btn.setAttribute('data-index', index);
-				this.home_btn.addEventListener("click",this.onNavClick.bind(this));
-			break;
-		}
-
-		// TweenMax.to(this.interiorNav,0.4, {autoAlpha: 1, display:'block'});
-    },
-
-
-	initGL : function(){
-		this.rayCaster = new THREE.Raycaster();
-		this.camera = new THREE.PerspectiveCamera( 45, window.innerWidth / window.innerHeight, 0.01, 4000 );
-		this.camera.position.z = 60;
-		
-		this.scene = new THREE.Scene();
-		
-		this.renderer = new THREE.WebGLRenderer( { antialias : false } );
-		this.renderer.setPixelRatio( window.devicePixelRatio );
-		this.renderer.setSize( window.innerWidth, window.innerHeight );
-		
-		this.container.appendChild( this.renderer.domElement );
-		this.view = this.renderer.domElement;
-		this.view.style.display = "none";
-
-		this.ambientLight = new THREE.AmbientLight( 0xffffff, 1);
-		this.ambientLight.intensity = 0.01;
-		this.scene.add( this.ambientLight );
-	},
-	
-	initCurvedMeshes : function(){
-		this.curvedMeshHolder = new THREE.Group();
-		// CREATE TO MESH THAT SHARE GEOMETRY TO SWAP SECTIONS ------
-		this.geometry = new THREE.SphereGeometry(300, 32, 16, 0, 2, 1, 1.2);
-
-		this.materialA = new THREE.MeshLambertMaterial({
-			color: 0xffffff,
-			wireframe: false,
-			side:2,
-			depthTest : false,
-		});
-		
-
-		this.meshA = new THREE.Mesh(this.geometry, this.materialA);
-		this.meshA.rotation.y = 214 * Math.PI/180;
-		this.meshA.renderDepth = 0
-		this.curvedMeshHolder.add(this.meshA);
-		this.scene.add(this.curvedMeshHolder);
-
-		this.meshA.scale.set(1,1,1);
-
-	},
-	
-	initHotspots : function(){
-
-	},
 
 	setVideoOnMesh:function(data){
 		this.disposeMaterialMap();
@@ -385,13 +382,14 @@ Interior.prototype = {
 	
 	disposeMaterialMap : function(){
 		if(this.currentMesh.material.map) {
-
+			this.currentMesh.material.map.ready = false;
 			this.currentMesh.material.map.dispose();
 		}
 		if(this.video){
 			this.video.destroy();
 			this.video = null;
 		}
+		
 	},
 
 	addVideo : function(src){
@@ -427,37 +425,7 @@ Interior.prototype = {
 		material.map = texture;
 	},
 
-	addCurvedMesh : function(){
-		this.geometry = new THREE.SphereGeometry(300, 32, 16, 0, 2, 1, 1.2);
-
-		this.material = new THREE.MeshBasicMaterial({
-			color: 0xffffff,
-			wireframe: false,
-			side:2,
-			depthTest : false
-		});
-
-		this.texture = new THREE.VideoTexture( this.videoTexture.video );
-		this.texture.minFilter = THREE.LinearFilter;
-		this.texture.magFilter = THREE.LinearFilter;
-		this.texture.format = THREE.RGBFormat;
-		this.texture.needsUpdate = true;
-
-		this.material.map = this.texture;
-		this.material.map.needsUpdate = true;
-		this.material.needsUpdate = true;
-		this.material.wireframe = true
-
-		this.mesh = new THREE.Mesh(this.geometry, this.material);
-
-		this.mesh.rotation.y = 214 * Math.PI/180;
-		this.scene.add(this.mesh);
-
-		this.mesh.scale.set(1,1,1);
-
-		this.calculateVisibleRegion();
-	},
-
+	
 	bindEvents:function(){
 		this.eventMouseDown = this.onMouseDown.bind(this);
 		this.container.addEventListener((Detectizr.device.type == "desktop" ? "mousedown" : "touchstart"), this.eventMouseDown, false);
@@ -517,7 +485,7 @@ Interior.prototype = {
 			}
 			if(this.checkHitTest) this.hitTest() //for sprite hotspots
 			if(this.canHover)  this.cameraHover();//for camera hover effect
-			this.renderer.render(this.scene, this.camera);
+			if(this.currentMesh.material.map.ready)	this.renderer.render(this.scene, this.camera);
 		}
 	},
 	
@@ -528,8 +496,12 @@ Interior.prototype = {
 		var intersects = this.rayCaster.intersectObjects( this.hotspots.children ,true);
 		if(intersects.length<1) this.hospotsReset();
 		else{
-			if(this.mouseDown) this.onHotSpotClicked(intersects[ 0 ].object.parent.data);
-			this.hotspotSet(intersects[ 0 ].object.parent,(90 * (Math.PI/180)),-0.5,1.1)
+			if(this.mouseDown){
+				this.mouseDown = false;
+				this.onHotSpotClicked(intersects[ 0 ].object.parent.data);
+				if(Detectizr.device.type != "desktop" ) this.hotspotSet(intersects[ 0 ].object.parent,(90 * (Math.PI/180)),-0.5,1.1);
+			} 
+			if(Detectizr.device.type === "desktop" ) this.hotspotSet(intersects[ 0 ].object.parent,(90 * (Math.PI/180)),-0.5,1.1);
 		}
 		
 	},

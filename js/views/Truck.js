@@ -142,6 +142,9 @@ Truck.prototype = {
 		if(this.stopTween){
 			this.stopTween.kill();
 		}
+		if(Detectizr.device.type === "mobile"){
+			$(".logo").css("display","none");
+		}
 	},
 
 	onMouseUp:function(event){

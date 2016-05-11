@@ -339,7 +339,7 @@ var data = {
 			},
 			{
 				id:3,
-				type:"photo",
+				type:"video_custom",
 				subtitle: "TARTARUGA TRUCK",
 				subtitle_fsize:'14px',
 				title:"PIZZA FINDER",
@@ -349,7 +349,7 @@ var data = {
 				copy: "The Turtles know their pizza and this monitor allows them to keep track of their favorite pizza parlors all over town.",
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
-				content:"http://madebytommy.com/tmnt/preview_15_04_16/img/social/shareimage.jpg",
+				content:"vid/pizza_finder.mp4",
 			},
 			{
 				id:4,
@@ -364,6 +364,7 @@ var data = {
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
 				content:"http://madebytommy.com/tmnt/preview_15_04_16/img/social/shareimage.jpg",
+				
 			},
 		],
 	

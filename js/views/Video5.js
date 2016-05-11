@@ -55,6 +55,12 @@ Video5.prototype = {
 		this.video.autoplay = this.autoPlay;
 		this.video.loop = this.loop;
 	},
+	
+	addStandardVideo : function(){
+		this.video = document.createElement("video");
+		this.video.appendChild(this.addSource(this.src,this.type));
+		if(Detectizr.device.type != "mobile") this.video.autoplay = true;
+	},
 
 	addSource:function(src,type){
 		var source = document.createElement("source");
