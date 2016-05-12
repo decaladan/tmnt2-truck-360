@@ -322,6 +322,7 @@ var data = {
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
 				content:"vid/tmnt_interior_numchuks.mp4",
+				poster:"vid/tmnt_interior_numchuks.png",
 			},
 			{
 				id:2,
@@ -336,6 +337,7 @@ var data = {
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
 				content:"vid/tmnt_interior_tracking_systems.mp4",
+				poster:"vid/tmnt_interior_tracking_systems.png",
 			},
 			{
 				id:3,
@@ -350,6 +352,7 @@ var data = {
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
 				content:"vid/tmnt_interior_pizza_finder.mp4",
+				poster:"vid/tmnt_interior_pizza_finder.png",
 			},
 			{
 				id:4,
@@ -364,6 +367,7 @@ var data = {
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
 				content:"vid/tmnt_interior_battle_view.mp4",
+				poster:"vid/tmnt_interior_battle_view.png",
 				
 			},
 		],

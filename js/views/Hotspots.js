@@ -3,11 +3,8 @@ Hotspots = function(data,container, section) {
 	// change between exterior and interior
 	console.log("in hotspot function",section);
 	this.section = section;
-	if(this.section === 'exterior'){
-		this.view = document.getElementById("hotspotHolder");
-	} else {
-		this.view = document.getElementById("interiorhotspotHolder");
-	}
+	this.view = document.getElementById("hotspotHolder");
+	
 	// this.navView = document.getElementById("hotspotNav"); /*Should have its own class,but maybe too much */
 	this.dispatcher = new Dispatcher();
 };
@@ -20,6 +17,7 @@ Hotspots.prototype = {
 	--------------------------------------------------*/
 	
 	init:function(){
+		this.view.style.display = "none";
 		this.data.hotspots.forEach(this.addHotspot.bind(this));
 		console.log("in init",this.section, " view is ", this.view, " data",this.data.hotspots );
 	},
@@ -28,8 +26,9 @@ Hotspots.prototype = {
 		SUPPOSED PUBLIC METHODS
 	--------------------------------------------------*/
 	show : function() {
-		this.view.style.opacity = 1;
 		this.view.style.display = "block";
+		TweenMax.set(this.view,{opacity:0});
+		TweenMax.to(this.view,1,{opacity:1});
 	},
 
 	hide : function(){

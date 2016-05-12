@@ -235,8 +235,9 @@ var app ={
 	onVideoReady:function(event){
 		app.animate();
 		app.onResize();
+		app.hotspots.show();
 	},
-	
+
 	onShowTrailer : function(event){
 		event.preventDefault();
 
@@ -432,6 +433,7 @@ var app ={
 			element.img = app.preloader.getAsset(element.manifestId);
 		});
 		
+		app.hotspots.hide();
 		app.hotspots.init();
 	},
 	

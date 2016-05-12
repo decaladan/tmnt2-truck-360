@@ -128,7 +128,7 @@ Overlay.prototype = {
 			if(this.overlayVideo) this.overlayVideo.destroy();
 			this.overlayVideo = null
 			this.overlayVideo = new Video5(info[index].content,settings.videoTypeOthers);
-			this.overlayVideo.addStandardVideo();
+			this.overlayVideo.addStandardVideo(info[index].poster);
 			this.content.innerHTML = "";
 			var iDiv = document.createElement('div');
 			iDiv.className = 'share-content__video';

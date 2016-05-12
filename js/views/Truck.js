@@ -137,6 +137,7 @@ Truck.prototype = {
 	--------------------------------------------------*/
 
 	onMouseDown:function(event){
+		this.container.classList.add("container-drag");
 		this.mouseDown = true;
 		this.canPlay = true;
 		if(this.stopTween){
@@ -149,6 +150,7 @@ Truck.prototype = {
 
 	onMouseUp:function(event){
 		this.mouseDown = false;
+		this.container.classList.remove("container-drag");
 	},
 
 

@@ -57,8 +57,9 @@ Video5.prototype = {
 		this.video.loop = this.loop;
 	},
 	
-	addStandardVideo : function(){
+	addStandardVideo : function(poster){
 		this.video = document.createElement("video");
+		if(poster) this.video.poster = poster
 		if(Detectizr.device.type == "desktop"){
 			 this.video.autoplay = true;
 		}else{
