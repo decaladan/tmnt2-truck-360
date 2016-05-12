@@ -311,7 +311,7 @@ var data = {
 		[
 			{
 				id:1,
-				type:"photo",
+				type:"video_custom",
 				subtitle: "TARTARUGA TRUCK",
 				subtitle_fsize:'14px',
 				title:"THE NUNCHUCK GIGANTICUS CONTROL ARMS",
@@ -321,11 +321,11 @@ var data = {
 				copy: "Michelangelo’s weapon of choice are nunchucks, especially when they are giant mechanical ones (a.k.a ‘The Nunchuck Giganticus’) attached to a speeding truck.",
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
-				content:"img/hotspot_gifs/tmnt2_int_id1.gif",
+				content:"vid/tmnt_interior_numchuks.mp4",
 			},
 			{
 				id:2,
-				type:"photo",
+				type:"video_custom",
 				subtitle: "TARTARUGA TRUCK",
 				subtitle_fsize:'14px',
 				title:"TRACKING SYSTEMS",
@@ -335,7 +335,7 @@ var data = {
 				copy: "Donatello has equipped the Tartaruga Brothers truck with state of the art tracking systems so the Turtles can come to the rescue any time.",
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
-				content:"http://madebytommy.com/tmnt/preview_15_04_16/img/social/shareimage.jpg",
+				content:"vid/tmnt_interior_tracking_systems.mp4",
 			},
 			{
 				id:3,
@@ -349,11 +349,11 @@ var data = {
 				copy: "The Turtles know their pizza and this monitor allows them to keep track of their favorite pizza parlors all over town.",
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
-				content:"vid/pizza_finder.mp4",
+				content:"vid/tmnt_interior_pizza_finder.mp4",
 			},
 			{
 				id:4,
-				type:"photo",
+				type:"video_custom",
 				subtitle: "TARTARUGA TRUCK",
 				subtitle_fsize:'14px',
 				title:"BATTLE VIEW",
@@ -363,7 +363,7 @@ var data = {
 				copy: "Using the battle view monitor, the Turtles are able to assess their environment and pinpoint the exact locations of their enemies.",
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
-				content:"http://madebytommy.com/tmnt/preview_15_04_16/img/social/shareimage.jpg",
+				content:"vid/tmnt_interior_battle_view.mp4",
 				
 			},
 		],

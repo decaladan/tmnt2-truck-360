@@ -8,6 +8,7 @@ Video5 = function(src,type) {
 	this.autoPlay  = false;
 	this.loop = false;
 	this.dispatcher = new Dispatcher();
+
 };
 
 Video5.prototype = {
@@ -58,8 +59,13 @@ Video5.prototype = {
 	
 	addStandardVideo : function(){
 		this.video = document.createElement("video");
+		if(Detectizr.device.type == "desktop"){
+			 this.video.autoplay = true;
+		}else{
+			this.video.loop = true;
+			this.video.controls = true;
+		}
 		this.video.appendChild(this.addSource(this.src,this.type));
-		if(Detectizr.device.type != "mobile") this.video.autoplay = true;
 	},
 
 	addSource:function(src,type){
