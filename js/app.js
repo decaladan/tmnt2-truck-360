@@ -188,6 +188,7 @@ var app ={
 			//mobile title treatment tweak
 			if(Detectizr.device.type === "mobile") $(".logo").addClass("logo--extraIndex");
 		}
+		social.proty
 	},
 	
 
@@ -235,12 +236,6 @@ var app ={
 		app.animate();
 		app.onResize();
 	},
-
-	// onHotSpotNavClicked:function(event,time){
-		// if(!app.truck.animatingTo){
-		//	app.truck.playTo(time);
-		// }
-	// },
 	
 	onShowTrailer : function(event){
 		event.preventDefault();
@@ -291,7 +286,7 @@ var app ={
 		app.state = 1;
 		app.truck.hide();
 		app.hotspots.hide();
-		
+		app.truck.unBindEvents();
 		app.interior.comingFromOutside  = true;
 
 		app.interior.showSection(0);
@@ -303,6 +298,7 @@ var app ={
 
 	onExitInterior : function(){
 		app.hotspots.show();
+		app.truck.bindEvents();
 		app.truck.show();
 		app.onResize();
 		app.state = 0;
