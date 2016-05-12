@@ -344,12 +344,16 @@ Truck.prototype = {
 		//TRUCK ROTATION NO ANIMS
 		if(this.info.time < 0){
 			this.info.time = this.info.duration;
+			TweenMax.set("#minimap-truck",{rotation:360});
 		}
 		else{
 			if (this.info.time > this.info.duration){
 				this.info.time = 0;
+				TweenMax.set("#minimap-truck",{rotation:0})
 			}
 		}
+		var angle = 360*(this.video.currentTime/this.info.duration);
+		TweenMax.set("#minimap-truck",{rotation:angle})
 		if(this.canPlay){
 			if (Number(this.video.currentTime.toString().match(/^\d+(?:\.\d{0,5})?/)) === Number(this.info.time.toString().match(/^\d+(?:\.\d{0,5})?/))){
 				return;

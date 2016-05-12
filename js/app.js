@@ -188,7 +188,7 @@ var app ={
 			//mobile title treatment tweak
 			if(Detectizr.device.type === "mobile") $(".logo").addClass("logo--extraIndex");
 		}
-		social.proty
+	
 	},
 	
 
