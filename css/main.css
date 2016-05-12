@@ -984,8 +984,10 @@ a:hover .eq__bar {
 	position: absolute;
 	bottom: 20px; left:30px;
 	width: 150px; height: 150px;
-	background: rgba(0,0,0,0.55);
-	border: 1px solid rgba(231, 186, 18, 1)
+	background: url('img/navIndicator/background.png') rgba(0,0,0,0.55);
+	background-size: cover;
+	border: 1px solid rgba(231, 186, 18, 1);
+	overflow: hidden;
 }
 @media (max-width: 749px) {
 	.minimap {
