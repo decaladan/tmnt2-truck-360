@@ -1048,7 +1048,7 @@ a:hover .eq__bar {
 
 }
 .overlay__share-content, .overlay__text {
-	display: table-cell;
+	display: block;
 	width: 100%; height: 100%;
 	vertical-align: middle;
 }
@@ -1107,16 +1107,18 @@ a:hover .eq__bar {
 }
 
 .overlay__close {
+	display: block;
 	position: absolute;
 	top:24px; right:20px;
 	border-color: rgba(231, 186, 18, 0.7);
 	color:rgb(231, 186, 18);
 }
 .overlay__share {
-	float: right;
 	display: block;
-	position: absolute;
-	bottom:-18px; right: 45px;
+	position: relative;
+	left:30px;
+	width: 100%;
+	margin-bottom: 40px;
 }
 .overlay__share li {
 	margin-left: 18px;
@@ -1156,11 +1158,13 @@ a:hover .eq__bar {
 		overflow-x: hidden;
 	} 
 	.overlay__share-content {
+		display: table-cell;
 		width: 100%;
 		max-width: 550px;
 		padding: 38px 20% 30px 35px;
 	}
 	.overlay__text {
+		display: table-cell;
 		max-width: 550px;
 		margin: auto;
 		padding: 0 20px;
@@ -1171,10 +1175,15 @@ a:hover .eq__bar {
 	}
 
 	.overlay__share {
-		top: 50%;
+		display: inline-block;
+		width: auto;
+		position: absolute;
+		top: 52%; right:35px;
 		bottom: auto;
 		transform: translateY(-50%);
-		right: 35px;
+		
+		margin-bottom: 0;
+		left:auto;
 	}
 	.overlay__share li {
 		display: table;

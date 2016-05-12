@@ -198,7 +198,13 @@ Overlay.prototype = {
 		switch (event.srcElement.id) {
 			case "loc-share-facebook":
 				console.log('facebook share called');
-				url = 'https://www.facebook.com/dialog/feed?&app_id='+data.socialSharing.fb_appid+'&redirect_uri='+data.socialSharing.social_sharingpath+'&description='+encodeURIComponent(data.hotspots[this.index].copy)+'&name='+encodeURIComponent(data.hotspots[this.index].title)+'&caption='+encodeURIComponent(data.socialSharing.social_caption)+'&picture='+data.socialSharing.social_image+'&display=popup';
+				url = 'https://www.facebook.com/dialog/feed?&app_id='+
+				data.socialSharing.fb_appid+
+				'&redirect_uri='+data.socialSharing.social_sharingpath+
+				'&description='+encodeURIComponent(data.hotspots[this.index].copy)+
+				'&name='+encodeURIComponent(data.hotspots[this.index].title)+
+				'&caption='+encodeURIComponent(data.socialSharing.social_caption)+
+				'&picture='+data.socialSharing.social_image+'&display=popup';
 				this.popupCenter(url, 'Share to Facebook', '550', '450');
 			break;
 			case "loc-share-twitter":
@@ -216,6 +222,32 @@ Overlay.prototype = {
 				// statements_def
 			break;
 		}
+	},
+
+	onShareVideoFacebook:function(){
+		var obj = {
+            display: 'popup',
+            method: 'share',
+            description: data.hotspots[this.index].copy,
+            name: data.socialSharing.hotspots[this.index].title,
+            caption: data.socialSharing.social_caption,
+            picture: data.socialSharing.social_image,
+            // pass video path here
+            href: data.socialSharing.video,
+        };
+
+        console.log(obj);
+        function callback2(response) {
+             if (response && !response.error_message) {
+              console.log('Posting completed.',response);
+            } else {
+              console.log('Error while posting.', response);
+            }
+            // console.log("Post ID: " + response['post_id']);
+        }
+
+        // FB SDK needs to exist
+        FB.ui(obj, callback2);
 	},
 
 	// center the popup
