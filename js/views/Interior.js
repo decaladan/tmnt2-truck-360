@@ -59,7 +59,6 @@ Interior.prototype = {
 		SUPPOSED PUBLIC METHODS
 	--------------------------------------------------*/
 	showSection : function(sectionIndex){
-		
 
 		this.view.style.display = "block";
 		this.hotspots.scale.set(0,0,0);
@@ -68,13 +67,14 @@ Interior.prototype = {
 		this.currentMesh = this.meshA;
 		this.canHover = false;
 		var camAnimData = this.sections[sectionIndex].camPosition
-	
+		
+		if(Detectizr.os.name === "android") this.setVideoOnMesh(this.sections[sectionIndex]); 
+
 		TweenMax.to(this.ambientLight,1,{intensity:0});
 
 		TweenMax.to(this.camera.position,1,{x:camAnimData.x,y:camAnimData.y,z:camAnimData.z});
 		TweenMax.to(this.camera.position,0.1,{delay:1,x:0,z:60,onComplete:function(){
-			this.setVideoOnMesh(this.sections[sectionIndex]); 
-			
+			if(Detectizr.os.name != "android") this.setVideoOnMesh(this.sections[sectionIndex])
 			this.canHover = true;
 		}.bind(this)});
 
@@ -291,7 +291,7 @@ Interior.prototype = {
 
 		this.meshA = new THREE.Mesh(this.geometry, this.materialA);
 		this.meshA.rotation.y = 214 * Math.PI/180;
-		this.meshA.renderDepth = 0
+		this.meshA.renderOrder = 0;
 		this.curvedMeshHolder.add(this.meshA);
 		this.scene.add(this.curvedMeshHolder);
 
@@ -477,7 +477,7 @@ Interior.prototype = {
 
 	render : function(){
 		if(this.ready){
-			if(Detectizr.os.name === "ios"){
+			if((Detectizr.os.name === "ios")||(Detectizr.os.name === "android")){
 				this.currentMesh.material.map.image.currentTime += 1/60;
 				if(this.currentMesh.material.map.image.currentTime >= 6 ){
 					this.currentMesh.material.map.image.currentTime = 0;

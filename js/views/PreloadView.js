@@ -44,6 +44,7 @@ PreloadView.prototype = {
 
 	onTabTostart:function(event){
 		this.animateOutro();
+		this.dispatcher.dispatch("OUTRO_DONE_EVENT");
 	},
 
 	onIntroComplete : function(event){
@@ -61,7 +62,7 @@ PreloadView.prototype = {
 		FUNCTIONS 
 	--------------------------------------------------*/
 	bindEvents:function(){
-		if(Detectizr.device.type != "desktop") document.getElementById("peloaderEnter").addEventListener("touchend",this.onTabTostart.bind(this));
+		if(Detectizr.device.type != "desktop") document.getElementById("peloaderEnter").addEventListener("click",this.onTabTostart.bind(this));
 	},
 	
 	browserCheck:function() {

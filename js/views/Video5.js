@@ -7,6 +7,7 @@ Video5 = function(src,type) {
 	this.type = type;
 	this.autoPlay  = false;
 	this.loop = false;
+	this.load = true;
 	this.dispatcher = new Dispatcher();
 
 };
@@ -32,6 +33,15 @@ Video5.prototype = {
 		this.video.load();
 		this.video = null;
 	},
+	
+	swapSrc : function(src){
+		console.log(src)
+		this.video.src = src;
+		console.log(this.video.src)
+		this.video.load();
+		this.videoHack();
+	},
+
 	/*---------------------------------------------------
 		EVENT HANDLERS
 	--------------------------------------------------*/
@@ -46,6 +56,7 @@ Video5.prototype = {
 	/*---------------------------------------------------
 		FUNCTIONS
 	--------------------------------------------------*/
+
 	addVideo:function(){
 		this.video = document.createElement("video");
 		this.video.preload = true;
@@ -80,13 +91,14 @@ Video5.prototype = {
 		this.video.load();
 		if(Detectizr.device.type != "desktop"){
 			this.video.play();
-			this.video.pause();
 			if(Detectizr.device.model == "iphone"){
+				this.video.pause();
 				this.video.currentTime = 0;
 			}else{
-				TweenMax.delayedCall(0.3,function(){
-					this.video.currentTime = 0;
-					this.video.pause();}.bind(this)
+				TweenMax.delayedCall(0.8,function(){
+					this.video.pause();
+					this.video.currentTime = 0.1;
+					}.bind(this)
 				);
 			}
 		}

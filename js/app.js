@@ -31,6 +31,7 @@ var app ={
 	wrapper : document.getElementById('wrapper'),
 	state : 0,
 	initialized : false,
+	//*GLOBAL VIDEO texture */
 
 	/*---------------------------------------------------
 		INITIALIZER
@@ -46,6 +47,8 @@ var app ={
 		app.initLocalisation();
 		// add stats if debug is true in settings.js
 		app.intiStats();
+
+		//app.initVideoTags();
 	},
 
 	initLocalisation: function(){
@@ -137,6 +140,15 @@ var app ={
 
 			document.body.appendChild( app.stats.domElement );
 		}
+	},
+	
+	initVideoTexture : function(){
+
+		app.video360 = new Video5("",settings.videoType);
+
+		app.video.init();
+		//document.body.appendChild(app.video.video)
+		
 	},
 
 	initPreload:function(){
@@ -388,7 +400,7 @@ var app ={
 		}
 
 		if( (Detectizr.browser.name  === "chrome") && ( Detectizr.os != "ios") ){
-			settings.videoType = settings.videoTypeOthers;
+			settings.videoType = settings.videoTypeChrome;
 			type = ".webm";
 		}
 		else{

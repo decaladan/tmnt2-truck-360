@@ -71,6 +71,8 @@ Truck.prototype = {
 	},
 
 	playTo:function(data,action){
+
+
 		this.currentHotspotData = data;
 		var time = data.timeStart / settings.videoData.fps;
 
@@ -90,7 +92,13 @@ Truck.prototype = {
 				myObject = {
 					value:0, to:value1, start:this.video.currentTime
 				};
-	
+				if((action == "showAnimation")&&(Detectizr.os.name == "android")) {
+						this.showAnimation();
+						this.info.time =Math.abs(value1)
+						///	app.preloader.getAsset(this.currentHotspotData.video).src
+
+					return
+				}
 				TweenMax.to(myObject,tweenTime,{ value: Math.abs(value1), ease: Power2.easeOut,
 				onUpdate:function(v){
 					this.info.time = v.target.start - (v.target.value / v.target.to) * v.target.to;
@@ -107,7 +115,12 @@ Truck.prototype = {
 				myObject = {
 					value:0, to:value2, start:this.video.currentTime
 				};
-	
+				if((action == "showAnimation") && (Detectizr.os.name == "android")) {
+						this.showAnimation();
+						this.info.time = value2;
+						///	
+					return
+				}
 				TweenMax.to(myObject,tweenTime,{ value:value2, ease: Power2.easeOut,
 					onUpdate:function(v){
 						this.info.time  = v.target.start  + (v.target.value/v.target.to) *  v.target.to;
@@ -311,7 +324,7 @@ Truck.prototype = {
 		//timeStart
 		//timeEnd
 
-		var vid = new Video5(this.currentHotspotData.video,"video/mp4");
+		var vid = new Video5(app.preloader.getAsset(this.currentHotspotData.video).src,"video/mp4");
 		vid.dispatcher.addEventlistener("VIDEO_READY",this.onAnimationVideoReady.bind(this));
 		vid.dispatcher.addEventlistener("VIDEO_END",this.onAnimationVideoEnded.bind(this));
 		this.video.currentTime = this.currentHotspotData.timeEnd / settings.videoData.fps ;

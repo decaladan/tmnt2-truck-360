@@ -108,14 +108,15 @@ Hotspots.prototype = {
 
 		this.scale = this.data.hotspots[index].scale[this.frame] / 100;
 
-		this.transfromString = "translate("+ this.x +"px,"+ this.y +"px)";
-		this.transfromString += "scale("+ this.scale +","+ this.scale +")";
+		//this.transfromString = "translate("+ this.x +"px,"+ this.y +"px)";
+		//this.transfromString += "scale("+ this.scale +","+ this.scale +")";
+		TweenMax.to(element.img,0.1,{x:this.x,y:this.y,scale:this.scale});
 
-		element.img.style.webkitTransform = this.transfromString;
-		element.img.style.MozTransform = this.transfromString;
-		element.img.style.msTransform = this.transfromString;
-		element.img.style.OTransform = this.transfromString;
-		element.img.style.transform = this.transfromString;
+		//element.img.style.webkitTransform = this.transfromString;
+		//element.img.style.MozTransform = this.transfromString;
+		//element.img.style.msTransform = this.transfromString;
+		//element.img.style.OTransform = this.transfromString;
+		//element.img.style.transform = this.transfromString;
 	},
 
 
