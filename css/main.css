@@ -1282,7 +1282,7 @@ p {
 	padding: 5px 20px;
 	border-top:1px solid rgba(37, 206, 0,0.45);
 	background: rgba(0, 0, 0, 0.9);
-	z-index: 300;
+	z-index: 9999;
 	transform: translateY(100%);
 	transition: all 0.25s ease 0s;
 	font-family: "canada-type-gibson",sans-serif;
@@ -1462,11 +1462,23 @@ p {
   left: 120px;
   backface-visibility: hidden;
 }
+.interior__fwdIE {
+ 	top: -152px !important;
+  	left: 120px !important;
+  	bottom: 0px !important;
+  	right:0px !important;
+}
+
 .interior__bck {
   width: 230px;
   bottom: 35px;
   right: 85px;
   backface-visibility: hidden;
+}
+.interior__bckIE {
+  bottom: 0px !important;
+  top : 60px !important;
+  right: 85px !important;
 }
 .interior__lft {
   width: 99px;
@@ -1474,18 +1486,32 @@ p {
   top: 28px;
   backface-visibility: hidden;
 }
+
+.interior__lftIE {
+  top: 6px  !important;
+}
+
 .interior__rht {
   width: 99px;
   right: 46px;
   top: 28px;
   backface-visibility: hidden;
 }
+.interior__rhtIE {
+	top: 6px !important;
+}
+
 .interior__hom {
   width: 105px;
   top: 43px;
   left: 148px;
   backface-visibility: hidden;
 }
+.interior__homIE{
+	top:0px;
+	left: 148px;
+}
+
 li .interior__btn {
   position: relative;
   top: 0;

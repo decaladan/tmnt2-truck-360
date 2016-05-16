@@ -94,10 +94,7 @@ Truck.prototype = {
 				};
 				if((action == "showAnimation")&&(Detectizr.os.name == "android")) {
 						this.showAnimation();
-						this.info.time =Math.abs(value1)
-						///	app.preloader.getAsset(this.currentHotspotData.video).src
-
-					return
+						return
 				}
 				TweenMax.to(myObject,tweenTime,{ value: Math.abs(value1), ease: Power2.easeOut,
 				onUpdate:function(v){
@@ -117,8 +114,6 @@ Truck.prototype = {
 				};
 				if((action == "showAnimation") && (Detectizr.os.name == "android")) {
 						this.showAnimation();
-						this.info.time = value2;
-						///	
 					return
 				}
 				TweenMax.to(myObject,tweenTime,{ value:value2, ease: Power2.easeOut,
@@ -193,6 +188,7 @@ Truck.prototype = {
 		console.log("video truck is ready");
 		this.ready = true;
 		this.video = this.videoTexture.video;
+		if (THREE.noVideoTextureSupport) this.video.currentTime = 0.2;
 		this.initGL();
 		this.bindEvents();
 		this.dispatcher.dispatch("VIDEO_READY");
@@ -205,7 +201,7 @@ Truck.prototype = {
 		this.calculateVisibleRegion();
 		this.videoAnimation = true;
 		app.soundManager.play(this.currentHotspotData.sound);
-		this.animationPlane.material.map.image.play();
+		( (THREE.noVideoTextureSupport) ? this.animationPlane.material.map.video.play(): this.animationPlane.material.map.image.play() )
 	},
 
 	onAnimationVideoEnded : function(){
@@ -245,7 +241,7 @@ Truck.prototype = {
 	},
 	
 	createVidTexture : function(video){
-		var texture = new THREE.VideoTexture( video );
+		var texture = new THREE.VideoTexture( video,720,720 );
 		texture.minFilter = THREE.LinearFilter;
 		texture.magFilter = THREE.LinearFilter;
 		texture.format = THREE.RGBFormat;
@@ -330,6 +326,7 @@ Truck.prototype = {
 		this.video.currentTime = this.currentHotspotData.timeEnd / settings.videoData.fps ;
 		this.info.time  = this.currentHotspotData.timeEnd / settings.videoData.fps  ;
 	//	vid.autoPlay = true;
+		if(Detectizr.os.name === "android") vid.hack = false;
 		vid.init();
 		var texture = this.createVidTexture(vid.video);
 		this.animationPlane = this.createVideoPlane(texture);

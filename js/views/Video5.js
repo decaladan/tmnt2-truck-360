@@ -3,6 +3,7 @@ Video5 = function(src,type) {
 		VARIABLES
 	--------------------------------------------------*/
 	this.video ="";
+	this.hack = true;
 	this.src = src;
 	this.type = type;
 	this.autoPlay  = false;
@@ -63,7 +64,8 @@ Video5.prototype = {
 		this.video.onloadeddata = this.onVideoReady.bind(this);
 		this.video.onended = this.onVideoEnded.bind(this);
 		this.video.appendChild(this.addSource(this.src,this.type));
-		this.videoHack();
+		this.video.load();
+		if(this.hack) this.videoHack();
 		this.video.autoplay = this.autoPlay;
 		this.video.loop = this.loop;
 	},
@@ -88,18 +90,18 @@ Video5.prototype = {
 	},
 	
 	videoHack:function(){
-		this.video.load();
+	
 		if(Detectizr.device.type != "desktop"){
 			this.video.play();
 			if(Detectizr.device.model == "iphone"){
 				this.video.pause();
 				this.video.currentTime = 0;
 			}else{
-				TweenMax.delayedCall(0.8,function(){
-					this.video.pause();
-					this.video.currentTime = 0.1;
-					}.bind(this)
-				);
+				TweenMax.delayedCall(0.5,function(){
+				this.video.pause();
+				this.video.currentTime = 0.2;
+				}.bind(this));
+				
 			}
 		}
 	},

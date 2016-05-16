@@ -1,4 +1,47 @@
-// Avoid `console` errors in browsers that lack a console.
+THREE.noVideoTextureSupport = true;
+
+THREE.VideoTexture = function ( video,width,height, mapping, wrapS, wrapT, magFilter, minFilter, format, type, anisotropy ) {
+	if (THREE.noVideoTextureSupport){
+		this.width = width;
+		this.height = height;
+        this.video = video;
+        this.ctx2d = document.createElement('canvas').getContext('2d');
+        this.canvas = this.ctx2d.canvas;
+        this.canvas.width  = width;
+        this.canvas.height = height;
+        this.ctx2d.drawImage(this.video, 0, 0, this.width, this.height);
+        THREE.Texture.call( this, this.canvas, mapping, wrapS, wrapT, magFilter, minFilter, format, type, anisotropy );
+    } else {
+		THREE.Texture.call( this, video, mapping, wrapS, wrapT, magFilter, minFilter, format, type, anisotropy );
+	}
+    this.generateMipmaps = false;
+    var scope = this;
+
+    if (THREE.noVideoTextureSupport) {
+        function update() {
+            requestAnimationFrame( update );
+            if ( video.readyState >= video.HAVE_CURRENT_DATA ) {
+            	scope.ctx2d.drawImage(scope.video, 0, 0, scope.width,scope.height);
+                scope.needsUpdate = true;
+            }
+        }
+    } else {
+        function update() {
+            requestAnimationFrame( update );
+            if ( video.readyState >= video.HAVE_CURRENT_DATA ) {
+                scope.needsUpdate = true;
+            }
+        }
+    }
+    update();
+};
+
+THREE.VideoTexture.prototype = Object.create( THREE.Texture.prototype );
+THREE.VideoTexture.prototype.constructor = THREE.VideoTexture;
+
+
+
+
 (function() {
 	var method;
 	var noop = function () {};
@@ -37,6 +80,7 @@ var app ={
 		INITIALIZER
 	--------------------------------------------------*/
 	init:function(){
+		
 		// for trailer playback on main screens
 		app.trailerBtn = document.getElementById("loc-trailer");
 		// delay fix for mobile devices
@@ -198,7 +242,11 @@ var app ={
 			app.bindEvents();
 			app.initialized = true;
 			//mobile title treatment tweak
-			if(Detectizr.device.type === "mobile") $(".logo").addClass("logo--extraIndex");
+
+			if(Detectizr.device.type === "mobile"){
+				$(".logo").addClass("logo--extraIndex");
+				TweenMax.from($(".logo"),0.5,{opacity:0,delay:3})
+			} 
 		}
 	
 	},
@@ -399,7 +447,7 @@ var app ={
 			size = settings.resolutionMobile;
 		}
 
-		if( (Detectizr.browser.name  === "chrome") && ( Detectizr.os != "ios") ){
+		if( (Detectizr.browser.name  === "firefox") || (Detectizr.browser.name  === "chrome") && ( Detectizr.os != "ios") ){
 			settings.videoType = settings.videoTypeChrome;
 			type = ".webm";
 		}
@@ -410,6 +458,8 @@ var app ={
 
 		settings.manifest.manifest[0].src += size + type;
 		settings.manifest.manifest[1].src += size + ".mp4";
+		if((Detectizr.browser.name === "edge") || (Detectizr.browser.name === "ie")) THREE.noVideoTextureSupport = true;
+
 	},
 	
 	initTruck : function(){

@@ -43,8 +43,8 @@ PreloadView.prototype = {
 	--------------------------------------------------*/
 
 	onTabTostart:function(event){
-		this.animateOutro();
 		this.dispatcher.dispatch("OUTRO_DONE_EVENT");
+		this.animateOutro();
 	},
 
 	onIntroComplete : function(event){

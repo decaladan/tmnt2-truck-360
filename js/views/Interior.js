@@ -38,6 +38,7 @@ Interior = function(sections,container) {
 	this.currentRot = 0;
 	this.interiorNav = document.getElementById("loc-nav-int");
 	this.navBtns = ["loc-int-fwd","loc-int-bck","loc-int-lft","loc-int-rht","loc-int-hom"];
+	this.navBtnsIE = ["interior__fwdIE" , "interior__bckIE", "interior__lftIE", "interior__rhtIE" ,"interior__homIE"];
 };
 
 Interior.prototype = {
@@ -364,7 +365,9 @@ Interior.prototype = {
 		this.navBtns.forEach(function(item,index){
 			document.getElementById(item).setAttribute('data-index', index);
 			document.getElementById(item).addEventListener("click",this.onNavClick.bind(this));
+			if (Detectizr.browser.name === "ie") document.getElementById(item).classList.add(this.navBtnsIE[index]);
 		}.bind(this))
+	
 	},
 
 	
@@ -413,7 +416,7 @@ Interior.prototype = {
 	},
 
 	addTexture : function(video){
-		var texture = new THREE.VideoTexture(video);
+		var texture = new THREE.VideoTexture(video,1280,720 );
 		texture.minFilter = THREE.LinearFilter;
 		texture.magFilter = THREE.LinearFilter;
 		texture.format = THREE.RGBFormat;
