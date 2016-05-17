@@ -234,7 +234,7 @@ var data = {
 				copy: "Built specifically for Michelangelo, the Nunchuck Giganticus are controlled by robot arms inside the truck and allow the Turtles to defend themselves against hostile vehicles.",
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
-				content:"img/hotspot_gifs/tmnt2_ext_id.gif",
+				content:"img/hotspot_gifs/tmnt2_ext_id2.gif",
 			},
 			{
 				id:4,

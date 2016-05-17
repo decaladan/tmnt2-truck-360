@@ -79,6 +79,9 @@ Overlay.prototype = {
 				.to('#loc-share-facebook', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1}, 'grp1')
 				.to('#loc-share-twitter', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.25}, 'grp1')
 				.to('#loc-share-tumblr', 0.5, {scale:1, alpha:1, ease:Circ.easeInOut, delay:1.55}, 'grp1');
+
+			$("#overlay").css("zIndex","999999");
+			$("#overlay-Background").css("display","block");
 	},
 
 	insertCopy:function(index, section){
@@ -186,6 +189,9 @@ Overlay.prototype = {
 				.set('#loc-share-facebook', {clearProps:'all'}, 'reset')
 				.set('#loc-share-twitter', {clearProps:'all'}, 'reset')
 				.set('#loc-share-tumblr', {clearProps:'all'}, 'reset');
+
+			$("#overlay").css("zIndex","230");
+			$("#overlay-Background").css("display","none");
 	},
 
 	/*---------------------------------------------------

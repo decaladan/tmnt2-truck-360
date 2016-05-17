@@ -72,7 +72,7 @@ var settings = {
 		direction : 0,
 		duration : 23.05,
 		time : 0,
-		speed : 0.5,
+		speed : 0.3,
 		fps : 30,
 		meshSize : 100,
  		cameraDistance : 100,

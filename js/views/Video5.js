@@ -90,16 +90,15 @@ Video5.prototype = {
 	},
 	
 	videoHack:function(){
-	
 		if(Detectizr.device.type != "desktop"){
 			this.video.play();
 			if(Detectizr.device.model == "iphone"){
 				this.video.pause();
 				this.video.currentTime = 0;
 			}else{
-				TweenMax.delayedCall(0.5,function(){
+				TweenMax.delayedCall(1,function(){
 				this.video.pause();
-				this.video.currentTime = 0.2;
+				this.video.currentTime = 0.3;
 				}.bind(this));
 				
 			}

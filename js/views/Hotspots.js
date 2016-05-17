@@ -1,11 +1,8 @@
 Hotspots = function(data,container, section) {
 	this.data = data;
-	// change between exterior and interior
-	console.log("in hotspot function",section);
+
 	this.section = section;
 	this.view = document.getElementById("hotspotHolder");
-	
-	// this.navView = document.getElementById("hotspotNav"); /*Should have its own class,but maybe too much */
 	this.dispatcher = new Dispatcher();
 };
 
@@ -18,7 +15,7 @@ Hotspots.prototype = {
 	
 	init:function(){
 		this.view.style.display = "none";
-		this.data.hotspots.forEach(this.addHotspot.bind(this));
+		this.data.hotspots.forEach(this.addHotspotButton.bind(this));
 		console.log("in init",this.section, " view is ", this.view, " data",this.data.hotspots );
 	},
 
@@ -35,9 +32,6 @@ Hotspots.prototype = {
 		TweenMax.to(this.view,0.2,{opacity:0,onComplete:function(){
 			this.view.style.display = "none";
 		}.bind(this)});
-
-		// hide the hotspot nav
-		// this.navView.style.display = "none";
 	},
 	
 	/*---------------------------------------------------
@@ -62,24 +56,6 @@ Hotspots.prototype = {
 	/*---------------------------------------------------
 		FUNCTIONS 
 	--------------------------------------------------*/
-
-	addHotspot:function(element, index){
-		console.log("addHotspot", element, index);
-		// bottom nav bar is now disabled barring conversation with PPI
-		// this.addHotspotMenuButton(element, index);
-
-		// add the hotspots themselves
-		this.addHotspotButton(element, index);
-	},
-	
-	// addHotspotMenuButton:function(element, index){
-	//     var btn = document.createElement("li");
-	//     btn.className = this.data.navBtnClass;
-	//     btn.setAttribute('data-index', index);
-	//     btn.addEventListener("click",this.onNavClick.bind(this));
-	//     this.navView.appendChild(btn);
-	// },
-
 	addHotspotButton:function(element, index){
 		element.img.id = element.img.title = "hotspot" + index;
 		element.img.className = element.class;
@@ -107,17 +83,8 @@ Hotspots.prototype = {
 		this.y += this.videoData.top;
 
 		this.scale = this.data.hotspots[index].scale[this.frame] / 100;
-
-		//this.transfromString = "translate("+ this.x +"px,"+ this.y +"px)";
-		//this.transfromString += "scale("+ this.scale +","+ this.scale +")";
 		TweenMax.to(element.img,0.1,{x:this.x,y:this.y,scale:this.scale});
-
-		//element.img.style.webkitTransform = this.transfromString;
-		//element.img.style.MozTransform = this.transfromString;
-		//element.img.style.msTransform = this.transfromString;
-		//element.img.style.OTransform = this.transfromString;
-		//element.img.style.transform = this.transfromString;
-	},
+	}
 
 
 };
