@@ -17,4 +17,9 @@ ffmpeg -i tmnt_interior_720.mp4 -c:v libvpx -minrate 1M -maxrate 4M  -lossless 1
 ffmpeg -i test.mov -c:v libvpx -quality good -minrate 1M -maxrate 4M  -lossless 1 -g 10 -b:v 1M -c:a libvorbis tmnt_interior_720.webm
 
 
-ffmpeg -i test.mov -codec:v libvpx -quality good -cpu-used 0 -b:v 500k -qmin 10 -qmax 42 -maxrate 500k -g 10 -bufsize 1000k -threads 4 -vf -codec:a libvorbis -b:a tmnt_interior_720.webm
+ffmpeg -i 360VIDEO.mov -codec:v libvpx -quality good -cpu-used 0 -b:v 500k -qmin 10 -qmax 42 -maxrate 500k -g 1 -bufsize 1000k -threads 4 -vf -codec:a libvorbis -b:a 360VIDEO.webm
+
+ffmpeg -i 360VIDEO.mov -c:v libvpx -minrate 4M -maxrate 8M -g 1 -b:v 8M -c:a libvorbis tmnt_truck_720.webm
+ffmpeg -i 360VIDEO.mov -c:v libvpx -minrate 4M -maxrate 8M -g 1 -b:v 8M -c:a libvorbis 360VIDEO.webm
+
+

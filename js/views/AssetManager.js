@@ -7,6 +7,7 @@ AssetManager = function(manifest) {
 	this.maxConections = 6;
 	this.view = false;
 	this.dispatcher = new Dispatcher();
+	this.videoSnap;
 };
 
 AssetManager.prototype = {
@@ -21,7 +22,13 @@ AssetManager.prototype = {
 		if(this.view){
 			this.view = new PreloadView();
 			this.view.dispatcher.addEventlistener("INTRO_DONE_EVENT",this.startLoad.bind(this));
-			this.view.dispatcher.addEventlistener("OUTRO_DONE_EVENT",this.onOutroDone.bind(this));
+
+			this.videoSnap = new videoSnap("vid/360.mp4",30.05,2,1024,512,24);
+            this.videoSnap.dispatcher.addEventlistener("VIDEO_SNAP_COMPLETE",this.onSnapFinished.bind(this));
+            this.videoSnap.init();
+
+
+			//this.view.dispatcher.addEventlistener("OUTRO_DONE_EVENT",this.onOutroDone.bind(this));
 			this.view.init();
 		}
 		else{
@@ -43,6 +50,12 @@ AssetManager.prototype = {
 	/*---------------------------------------------------
 		EVENT HANDLERS
 	--------------------------------------------------*/
+	onSnapFinished : function() {
+		this.textures = this.videoSnap.textures;
+		console.log(this.textures)
+		this.dispatcher.dispatch("COMPLETE_EVENT");
+	},
+
 	onOutroDone:function(){
 		if( this.error === true){
 			return;

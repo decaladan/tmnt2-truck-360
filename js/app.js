@@ -209,14 +209,14 @@ var app ={
 		}
 
 		settings.manifest.manifest[0].src += size + type;
-		settings.manifest.manifest[1].src += size + ".mp4";
+		//settings.manifest.manifest[1].src += size + ".mp4";
 		if((Detectizr.browser.name === "edge") || (Detectizr.browser.name === "ie")) THREE.noVideoTextureSupport = true;
 
 	},
 	
 	initTruck : function(){
 		console.log("init truck");
-		app.truck = new Truck(settings.videoData,app.container);
+		app.truck = new TruckDesktop(settings.videoData,app.container);
 		app.truck.src = app.preloader.getAsset("video360").src;
 		app.truck.type = settings.manifest.manifest[0].type;
 
@@ -316,7 +316,7 @@ var app ={
 			if(settings.debug) app.stats.update();
 				if(app.state === 0){
 					app.truck.render();
-					app.hotspots.render(app.truck.video.currentTime);
+					//app.hotspots.render(app.truck.info.time);
 				}else{
 					app.interior.render();
 				}

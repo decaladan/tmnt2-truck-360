@@ -1,7 +1,7 @@
 // all site functionality settings should reside here. But not the LOCALIZATION options. 
 var settings = {
 	
-	debug : false,
+	debug : true,
 	preloaded : false,
 	plAnimating : true,
 	olayAnimating : false,
@@ -23,11 +23,11 @@ var settings = {
 	manifest : {
 		path : "",
 		manifest: [
-				{id : "video360", src : "vid/tmnt_exterior"},
-				{id : "interior", src : "vid/tmnt_interior"},
+				{id : "video360", src : "vid/360VIDEO"},
 				{id : "manhole", src : "vid/manhole.mp4"},
 				{id : "numchucks", src : "vid/numchuks.mp4"},
 				{id : "exhaust", src : "vid/exhaust.mp4"},
+
 				
 				// need to clean this up and not reload same hotspot a millon times
 				{id : "hotspot1", src : "img/hotspot/hotspot.svg"},
@@ -65,15 +65,15 @@ var settings = {
 		typeWeb : "video/webm",
 		id : "bgvid",
 		class :  "fullscreen-bg__video",
-		width : 720,
-		height : 720,
+		width : 1280,
+		height : 1280,
 		stopTime : 0.1,
 		vidEaseTime : 0.4,
 		direction : 0,
-		duration : 23.05,
+		duration : 30.05,
 		time : 0,
 		speed : 0.3,
-		fps : 30,
+		fps : 24,
 		meshSize : 100,
  		cameraDistance : 100,
  		camearNear : 0,
