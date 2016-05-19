@@ -8,7 +8,7 @@ var settings = {
 	menuMobileOpen : false,
 	menuMobileAnimating : false,
 	language : 'en',
-	music_on:false,
+	music_on:true,
 	music_playing: false,
 	music_volume: 0.05,
 	music_loop:true,
@@ -41,6 +41,7 @@ var settings = {
 				{id : "hotspot9", src : "img/hotspot/hotspot_door.svg"},
 				{id : "interiorhotspotBK", src : "img/hotspot/hostspotInterior_bg.png"},
 				{id : "interiorhotspotFR", src : "img/hotspot/hostspotInterior_fr.png"},
+				// sound effects
 				{id : "music_mp3", src : "sound/TMNT2_theme.mp3"},
 				{id : "numchuck_movement", src : "sound/numchuks_1.mp3"},
 				{id : "flames", src : "sound/exhaust_1.mp3"},
@@ -51,13 +52,13 @@ var settings = {
 		]
 	},
 	sounds : [
-		{ loop : true, type : "mp3", volume : 1 , id : "music_mp3" },
-		{ loop : false, type : "mp3", volume : 1 , id : "numchuck_movement" }, 
-		{ loop : false, type : "mp3", volume : 1 , id : "interior_panel_off" },
-		{ loop : false, type : "mp3", volume : 1 , id : "flames" },
-		{ loop : false, type : "mp3", volume : 1 , id : "horn_blast" }, 
-		{ loop : false, type : "mp3", volume : 1 , id : "interior_panel_on" }, 
-		{ loop : false, type : "mp3", volume : 1 , id : "manhole_fire" }
+		{ loop : true, type : "mp3", volume : 0.5 , id : "music_mp3" },
+		{ loop : false, type : "mp3", volume : 0.5 , id : "numchuck_movement" }, 
+		{ loop : false, type : "mp3", volume : 0.5 , id : "interior_panel_off" },
+		{ loop : false, type : "mp3", volume : 0.5 , id : "flames" },
+		{ loop : false, type : "mp3", volume : 0.5 , id : "horn_blast" }, 
+		{ loop : false, type : "mp3", volume : 0.5 , id : "interior_panel_on" }, 
+		{ loop : false, type : "mp3", volume : 0.5 , id : "manhole_fire" }
 	],
 
 	videoData:{
@@ -160,7 +161,7 @@ var settings = {
 
 	/* scale and position are x y z values */
 	hotspotData : {
-			id : "hotspotHolder", 
+			id : "hotspotHolder",
 			class : "hotspots",
 			navBtnClass : "hotspotNav-button", 
 			hotspots:[{

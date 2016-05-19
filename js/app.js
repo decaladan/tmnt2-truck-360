@@ -89,8 +89,8 @@ var app ={
 
 			if(Detectizr.device.type === "mobile"){
 				$(".logo").addClass("logo--extraIndex");
-				TweenMax.from($(".logo"),0.5,{opacity:0,delay:3})
-			} 
+				TweenMax.from($(".logo"),0.5,{opacity:0,delay:3});
+			}
 		}
 	
 	},
@@ -233,6 +233,8 @@ var app ={
 	initSound:function(){
 		app.sound = new SoundPlayer();
 		app.sound.init();
+		// play horn
+		app.soundManager.play("horn_blast");
 	},
 
 	initInterior : function(){
