@@ -22,12 +22,6 @@ AssetManager.prototype = {
 		if(this.view){
 			this.view = new PreloadView();
 			this.view.dispatcher.addEventlistener("INTRO_DONE_EVENT",this.startLoad.bind(this));
-
-			this.videoSnap = new videoSnap("vid/360.mp4",30.05,2,1024,512,24);
-            this.videoSnap.dispatcher.addEventlistener("VIDEO_SNAP_COMPLETE",this.onSnapFinished.bind(this));
-            this.videoSnap.init();
-
-
 			//this.view.dispatcher.addEventlistener("OUTRO_DONE_EVENT",this.onOutroDone.bind(this));
 			this.view.init();
 		}
@@ -41,7 +35,7 @@ AssetManager.prototype = {
 	--------------------------------------------------*/
 
 	getAsset:function(id,clone,type){
-		if(!clone) return this.preload._loadedResults["" + id];
+		if(!clone) return this.preload._loadedResults["" + id].cloneNode(true);
 		else{
 			return this.preload._loadedResults["" + id].cloneNode();
 		}
@@ -53,7 +47,14 @@ AssetManager.prototype = {
 	onSnapFinished : function() {
 		this.textures = this.videoSnap.textures;
 		console.log(this.textures)
+		this.view.outro();
 		this.dispatcher.dispatch("COMPLETE_EVENT");
+	},
+	
+	onSnapProgress : function(event,data){
+		if(this.view){
+			this.view.updateProgress(data * 100);
+		}
 	},
 
 	onOutroDone:function(){
@@ -66,13 +67,13 @@ AssetManager.prototype = {
 	
 	onProgress:function(){
 		if(this.view){
-			this.view.updateProgress(this.preload.progress * 100);
+			//this.view.updateProgress(this.preload.progress * 100);
 		}
 	},
 
 	onComplete:function(){
 		if(this.view && !this.error){
-			this.view.outro();
+			//this.view.outro();
 		}
 	},
 
@@ -87,6 +88,14 @@ AssetManager.prototype = {
 		this.preload.loadManifest(this.manifest);
 		this.bindEvents();
 		this.preload.setMaxConnections(this.maxConections);
+		this.startSnap()
+	},
+	
+	startSnap : function(){
+		this.videoSnap = new videoSnap("vid/360.mp4",30.05,2,1024,512,24);
+        this.videoSnap.dispatcher.addEventlistener("VIDEO_SNAP_COMPLETE",this.onSnapFinished.bind(this));
+        this.videoSnap.dispatcher.addEventlistener("VIDEO_SNAP_PROGRESS",this.onSnapProgress.bind(this));
+        this.videoSnap.init();
 	},
 
 	bindEvents:function(){

@@ -25,10 +25,11 @@ TruckDesktop.prototype = {
 	--------------------------------------------------*/
 
 	init:function(){
+		this.ready = true;
 		this.info.time = 0;
 		this.initGL();
 		this.bindEvents();
-		this.dispatcher.dispatch("VIDEO_READY");
+		TweenMax.delayedCall(2,function(){this.dispatcher.dispatch("VIDEO_READY")}.bind(this));
 	},
 
 	/*---------------------------------------------------
@@ -43,7 +44,7 @@ TruckDesktop.prototype = {
 			obj.top  = - (window.innerWidth - window.innerHeight) / 2;
 			obj.left = 0;
 		}else{
-			obj.height = window.innerHeight / this.info.width;
+			obj.height = window.innerHeight / this.info.height;
 			obj.width = obj.height ;
 			obj.top  = 0;
 			obj.left =  - (window.innerHeight - window.innerWidth) / 2;
@@ -79,7 +80,7 @@ TruckDesktop.prototype = {
 		// action is a function name
 		// showAnimation -> play animation with new texture =)
 		// bindEvents -> No animations just tween to the position (maybe for nav)
-		if(time != this.video.currentTime){
+		if(time != this.info.time){
 			this.animatingTo = true;
 			this.unBindEvents();
 			var obj = this.calculateDistances(time);
@@ -90,7 +91,7 @@ TruckDesktop.prototype = {
 			if( Math.abs(value1) < Math.abs(value2) ) {
 				tweenTime = Math.abs( (value1 * this.info.animateToTime) / this.info.duration); //
 				myObject = {
-					value:0, to:value1, start:this.video.currentTime
+					value:0, to:value1, start:this.info.time
 				};
 				if((action == "showAnimation")&&(Detectizr.os.name == "android")) {
 						this.showAnimation();
@@ -110,7 +111,7 @@ TruckDesktop.prototype = {
 			else {
 				tweenTime = Math.abs((value2 * this.info.animateToTime) / this.info.duration );
 				myObject = {
-					value:0, to:value2, start:this.video.currentTime
+					value:0, to:value2, start:this.info.time
 				};
 				if((action == "showAnimation") && (Detectizr.os.name == "android")) {
 						this.showAnimation();
@@ -223,10 +224,17 @@ TruckDesktop.prototype = {
 		this.resize();
 	},
 	
+	createDataTexture2 : function(){
+		var texture = new THREE.Texture();
+		texture.image = app.preloader.textures[0];
+		texture.needsUpdate = true;
+		return texture;
+	},
 	createDataTexture : function(){
-		var texture = new THREE.DataTexture( app.preloader.textures[0].data,1024,512,THREE.RGBFormat );
-		//texture.minFilter = THREE.Nearest;
-		//texture.magFilter = THREE.Nearest;
+		var texture = new THREE.DataTexture( app.preloader.textures[0],1024,512,THREE.RGBAFormat );
+		texture.minFilter = THREE.NearestFilter;
+		texture.magFilter = THREE.NearestFilter;
+		texture.flipY = true;
 		//texture.format = THREE.RGBFormat;
 		texture.needsUpdate = true;
 		return texture;
@@ -236,6 +244,7 @@ TruckDesktop.prototype = {
 		var texture = new THREE.VideoTexture( video,1280,720 );
 		texture.minFilter = THREE.LinearFilter;
 		texture.magFilter = THREE.LinearFilter;
+
 		texture.format = THREE.RGBFormat;
 		texture.needsUpdate = true;
 		return texture;
@@ -278,8 +287,9 @@ TruckDesktop.prototype = {
 			ratio = GLwidth / this.aspect;
 		}
 
-		this.planeMesh.scale.y = (ratio / this.info.meshSize*0.56);
+		this.planeMesh.scale.y = (ratio / this.info.meshSize*0.5);
 		this.planeMesh.scale.x = (ratio / this.info.meshSize);
+
 		if(this.animationPlane){
 			this.animationPlane.scale.y = (ratio / this.info.meshSize);
 			this.animationPlane.scale.x = (ratio / this.info.meshSize);
@@ -315,7 +325,7 @@ TruckDesktop.prototype = {
 		var vid = new Video5(app.preloader.getAsset(this.currentHotspotData.video).src,"video/mp4");
 		vid.dispatcher.addEventlistener("VIDEO_READY",this.onAnimationVideoReady.bind(this));
 		vid.dispatcher.addEventlistener("VIDEO_END",this.onAnimationVideoEnded.bind(this));
-		this.video.currentTime = this.currentHotspotData.timeEnd / settings.videoData.fps ;
+		this.info.time = this.currentHotspotData.timeEnd / settings.videoData.fps ;
 		this.info.time  = this.currentHotspotData.timeEnd / settings.videoData.fps  ;
 	//	vid.autoPlay = true;
 		if(Detectizr.os.name === "android") vid.hack = false;
@@ -358,8 +368,11 @@ TruckDesktop.prototype = {
 			//if (Number(this.video.currentTime.toString().match(/^\d+(?:\.\d{0,5})?/)) === Number(this.info.time.toString().match(/^\d+(?:\.\d{0,5})?/))){
 			//	return;
 			//}
-
-			//this.dataTexture.image.data[Math.round(this.info.time*24)]
+			var pos = Math.round(this.info.time*24)
+			 if(app.preloader.textures[pos]!=null) this.dataTexture.image.data = app.preloader.textures[pos];
+			//this.dataTexture.image = 
+			this.dataTexture.needsUpdate = true;
+			//console.log(pos)
 
 			this.renderer.render(this.scene, this.camera);
 		}

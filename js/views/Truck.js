@@ -241,7 +241,7 @@ Truck.prototype = {
 	},
 	
 	createVidTexture : function(video){
-		var texture = new THREE.VideoTexture( video,1280,720 );
+		var texture = new THREE.VideoTexture( video,720,720 );
 		texture.minFilter = THREE.LinearFilter;
 		texture.magFilter = THREE.LinearFilter;
 		texture.format = THREE.RGBFormat;
@@ -250,7 +250,7 @@ Truck.prototype = {
 	},
 	
 	createVideoPlane : function(texture){
-		var planeGeo = new THREE.PlaneBufferGeometry( this.info.meshSize,this.info.meshSize);
+		var planeGeo = new THREE.PlaneBufferGeometry( this.info.meshSize,this.info.meshSize );
 		var vidMat = new THREE.MeshBasicMaterial( { color: 0xffffff,map: texture } );
 		vidMat.needsUpdate = true;
 	
@@ -286,7 +286,7 @@ Truck.prototype = {
 			ratio = GLwidth / this.aspect;
 		}
 
-		this.planeMesh.scale.y = (ratio / this.info.meshSize*0.56);
+		this.planeMesh.scale.y = (ratio / this.info.meshSize);
 		this.planeMesh.scale.x = (ratio / this.info.meshSize);
 		if(this.animationPlane){
 			this.animationPlane.scale.y = (ratio / this.info.meshSize);

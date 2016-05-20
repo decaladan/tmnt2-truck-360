@@ -85,6 +85,8 @@ var app ={
 			// bind events
 			app.bindEvents();
 			app.initialized = true;
+
+
 			//mobile title treatment tweak
 
 			if(Detectizr.device.type === "mobile"){
@@ -110,6 +112,7 @@ var app ={
 	},
 
 	onResize:function(event){
+		alert("resize")
 		app.truck.resize();
 		app.interior.resize();
 		app.hotspots.videoData = app.truck.getVideoData();
@@ -208,7 +211,7 @@ var app ={
 			type = ".mp4";
 		}
 
-		settings.manifest.manifest[0].src += size + type;
+		//settings.manifest.manifest[0].src += size + type;
 		//settings.manifest.manifest[1].src += size + ".mp4";
 		if((Detectizr.browser.name === "edge") || (Detectizr.browser.name === "ie")) THREE.noVideoTextureSupport = true;
 
@@ -217,7 +220,7 @@ var app ={
 	initTruck : function(){
 		console.log("init truck");
 		app.truck = new TruckDesktop(settings.videoData,app.container);
-		app.truck.src = app.preloader.getAsset("video360").src;
+		//app.truck.src = app.preloader.getAsset("video360").src;
 		app.truck.type = settings.manifest.manifest[0].type;
 
 		app.truck.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
@@ -318,7 +321,7 @@ var app ={
 			if(settings.debug) app.stats.update();
 				if(app.state === 0){
 					app.truck.render();
-					//app.hotspots.render(app.truck.info.time);
+					app.hotspots.render(app.truck.info.time);
 				}else{
 					app.interior.render();
 				}

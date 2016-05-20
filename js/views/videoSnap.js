@@ -1,5 +1,7 @@
 videoSnap = function(src,duration,snapSpeed,videoWidth,videoHeight,videoFps) {
 	this.src = src;
+	this.videoFps = videoFps;
+	this.totalFps = Math.round(videoFps * duration)
 	this.fps = videoFps * snapSpeed;
 	this.duration = duration;
 	this.snapSpeed = snapSpeed;
@@ -7,7 +9,7 @@ videoSnap = function(src,duration,snapSpeed,videoWidth,videoHeight,videoFps) {
 	this.videoHeight = videoHeight;
 	this.snapSpeed = snapSpeed;
 	this.shadowCanvas,this.interval,this.shadowContext,this.video,this.videoPlaying,this.frame,this.now,this.delta,this.then;
-    
+    this.counter=0;
     this.textures = [];
 	this.dispatcher = new Dispatcher();
 };
@@ -22,6 +24,7 @@ videoSnap.prototype = {
 	--------------------------------------------------*/
 	
 	init:function(){
+		this.initArray();
 		this.initFps();
         this.initShadowCanvas();
         this.initShadowVideo();
@@ -41,8 +44,11 @@ videoSnap.prototype = {
 	--------------------------------------------------*/
 	onVideoEnded : function(){
 		window.cancelAnimationFrame(this.loop);
+		//alert(this.textures.length)
+		console.log(this.textures.length)
+		//this.createImages();
 		this.dispatcher.dispatch("VIDEO_SNAP_COMPLETE");
-		this.dispose();
+		//this.dispose();
 		//document.body.appendChild(this.shadowCanvas);
 		//this.shadowContext.fillRect(0, 0, this.videoWidth, this.videoHeight);
 		//this.shadowContext.putImageData(this.textures[20], 0, 0);
@@ -62,6 +68,13 @@ videoSnap.prototype = {
 	/*---------------------------------------------------
 		FUNCTIONS 
 	----------------------------------------------------*/
+	initArray : function(){
+		var totalFps = this.duration * this.videoFps;
+		for(var i=0;i<totalFps;i++){
+			this.textures.push(null);
+		}
+	},
+
 	initFps : function() {
 		this.now = 0;
         this.then = Date.now();
@@ -86,18 +99,38 @@ videoSnap.prototype = {
 		this.video.appendChild(source);
 	},
 
-	takeSnap : function(){
+	takeSnap : function(fps){
 		this.shadowContext.fillRect(0, 0, this.videoWidth, this.videoHeight);
         this.shadowContext.drawImage(this.video, 0, 0, this.videoWidth, this.videoHeight);
-       // this.textures.push( new Uint8Array( this.shadowContext.getImageData( 0, 0, this.videoWidth, this.videoHeight).data));
-       this.textures.push( this.shadowContext.getImageData( 0, 0, this.videoWidth, this.videoHeight));
+        var data = this.shadowContext.getImageData( 0, 0, this.videoWidth, this.videoHeight).data;
+
+		var pixels = new Uint8Array(2097152);
+		for(var i = 0; i < pixels.length; i++){
+			pixels[i] = data[i]
+		}	
+		this.textures[fps] = pixels
+
+        this.dispatcher.dispatch("VIDEO_SNAP_PROGRESS",fps/this.totalFps)
+        this.counter++;
+    },
+
+	createImages : function(){
+		var neo= []
+		for(var i =0;i<this.textures.length;i++){
+			var image = new Image();
+			this.shadowContext.putImageData(this.textures[i],0,0);
+			image.src = this.shadowCanvas.toDataURL("image/png");
+			neo.push(image);
+		}
+		this.textures = neo;
 	},
 
 	render : function(){
  		this.now = Date.now();
 		this.delta = this.now - this.then;
         if (this.delta > this.interval) {
-            this.takeSnap();
+
+            this.takeSnap(Math.round(this.video.currentTime * 24));
             this.then = this.now - (this.delta % this.interval);
         }
         this.loop = window.requestAnimationFrame(this.render.bind(this));		
