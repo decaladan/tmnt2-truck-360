@@ -76,14 +76,15 @@ Hotspots.prototype = {
 	},
 
 	moveHotSpot:function (element,index){
+	
 		this.x = element.imageWidth + ((this.data.hotspots[index].position[this.frame])) * this.videoData.width;
 		this.y = element.imageHeight + ((this.data.hotspots[index].position[this.frame + 1])) * this.videoData.width;
- 
+
 		this.x += this.videoData.left;
 		this.y += this.videoData.top;
 
 		this.scale = this.data.hotspots[index].scale[this.frame] / 100;
-		TweenMax.to(element.img,0.1,{x:this.x,y:this.y,scale:this.scale});
+		TweenMax.set(element.img,{x:this.x,y:this.y,scale:this.scale});
 	}
 
 

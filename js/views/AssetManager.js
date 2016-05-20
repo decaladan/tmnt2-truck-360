@@ -35,9 +35,9 @@ AssetManager.prototype = {
 	--------------------------------------------------*/
 
 	getAsset:function(id,clone,type){
-		if(!clone) return this.preload._loadedResults["" + id].cloneNode(true);
+		if(clone) return this.preload._loadedResults["" + id].cloneNode(true);
 		else{
-			return this.preload._loadedResults["" + id].cloneNode();
+			return this.preload._loadedResults["" + id];
 		}
 	},
 

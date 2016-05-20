@@ -40,8 +40,9 @@ TruckDesktop.prototype = {
 		var obj = {};
 		if(this.aspect > 1){
 			obj.width = window.innerWidth / this.info.width;
-			obj.height = obj.width;
-			obj.top  = - (window.innerWidth - window.innerHeight) / 2;
+			var dif = window.innerHeight -  (window.innerWidth  * 0.5) 
+			obj.height = window.innerHeight / this.info.height; ;
+			obj.top  =  dif/2
 			obj.left = 0;
 		}else{
 			obj.height = window.innerHeight / this.info.height;
@@ -183,7 +184,7 @@ TruckDesktop.prototype = {
 		this.scene.remove(this.planeMesh);
 		this.calculateVisibleRegion();
 		this.videoAnimation = true;
-		app.soundManager.play(this.currentHotspotData.sound);
+		//app.soundManager.play(this.currentHotspotData.sound);
 		( (THREE.noVideoTextureSupport) ? this.animationPlane.material.map.video.play(): this.animationPlane.material.map.image.play() )
 	},
 
@@ -222,13 +223,6 @@ TruckDesktop.prototype = {
 		this.calculateVisibleRegion();
 
 		this.resize();
-	},
-	
-	createDataTexture2 : function(){
-		var texture = new THREE.Texture();
-		texture.image = app.preloader.textures[0];
-		texture.needsUpdate = true;
-		return texture;
 	},
 	createDataTexture : function(){
 		var texture = new THREE.DataTexture( app.preloader.textures[0],1024,512,THREE.RGBAFormat );
@@ -291,7 +285,7 @@ TruckDesktop.prototype = {
 		this.planeMesh.scale.x = (ratio / this.info.meshSize);
 
 		if(this.animationPlane){
-			this.animationPlane.scale.y = (ratio / this.info.meshSize);
+			this.animationPlane.scale.y = (ratio / this.info.meshSize*0.5);
 			this.animationPlane.scale.x = (ratio / this.info.meshSize);
 		}
 	},
@@ -365,15 +359,15 @@ TruckDesktop.prototype = {
 		var angle = 360*(this.info.time/this.info.duration);
 		TweenMax.set("#minimap-truck",{rotation:angle})
 		if(this.canPlay){
-			//if (Number(this.video.currentTime.toString().match(/^\d+(?:\.\d{0,5})?/)) === Number(this.info.time.toString().match(/^\d+(?:\.\d{0,5})?/))){
-			//	return;
-			//}
 			var pos = Math.round(this.info.time*24)
-			 if(app.preloader.textures[pos]!=null) this.dataTexture.image.data = app.preloader.textures[pos];
-			//this.dataTexture.image = 
-			this.dataTexture.needsUpdate = true;
-			//console.log(pos)
-
+			 if((app.preloader.textures[pos]!=null)&&(this.dataTexture.image.data != app.preloader.textures[pos])){
+			 	this.dataTexture.image.data = app.preloader.textures[pos];
+			 	this.dataTexture.needsUpdate = true
+			 	this.updating = true;
+			}else{
+				this.updating = false;
+				return
+			}
 			this.renderer.render(this.scene, this.camera);
 		}
 

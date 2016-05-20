@@ -112,7 +112,6 @@ var app ={
 	},
 
 	onResize:function(event){
-		alert("resize")
 		app.truck.resize();
 		app.interior.resize();
 		app.hotspots.videoData = app.truck.getVideoData();
@@ -257,7 +256,7 @@ var app ={
 		app.hotspots.videoData = app.truck.getVideoData();
 
 		app.hotspots.data.hotspots.forEach( function(element){
-			element.img = app.preloader.getAsset(element.manifestId);
+			element.img = app.preloader.getAsset(element.manifestId,true);
 		});
 		
 		app.hotspots.hide();

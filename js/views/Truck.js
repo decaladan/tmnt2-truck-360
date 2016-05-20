@@ -39,11 +39,11 @@ Truck.prototype = {
 		var obj = {};
 		if(this.aspect > 1){
 			obj.width = window.innerWidth / this.info.width;
-			obj.height = obj.width;
-			obj.top  = - (window.innerWidth - window.innerHeight) / 2;
+			obj.height = obj.width/2;
+			obj.top  =0 //- (window.innerWidth - window.innerHeight) / 2;
 			obj.left = 0;
 		}else{
-			obj.height = window.innerHeight / this.info.width;
+			obj.height = window.innerHeight / this.info.height;
 			obj.width = obj.height ;
 			obj.top  = 0;
 			obj.left =  - (window.innerHeight - window.innerWidth) / 2;

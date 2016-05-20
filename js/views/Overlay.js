@@ -94,7 +94,7 @@ Overlay.prototype = {
 		}
 
 
-		console.log(index, this.title.innerHTML,info[index].type);
+		console.log(info[index]);
 		// the title from data.js
 		this.title.innerHTML = info[index].title;
 		if (	Detectizr.device.type == "mobile" ) {

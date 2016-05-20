@@ -48,6 +48,7 @@ videoSnap.prototype = {
 		console.log(this.textures.length)
 		//this.createImages();
 		this.dispatcher.dispatch("VIDEO_SNAP_COMPLETE");
+
 		//this.dispose();
 		//document.body.appendChild(this.shadowCanvas);
 		//this.shadowContext.fillRect(0, 0, this.videoWidth, this.videoHeight);
@@ -107,7 +108,8 @@ videoSnap.prototype = {
 		var pixels = new Uint8Array(2097152);
 		for(var i = 0; i < pixels.length; i++){
 			pixels[i] = data[i]
-		}	
+		}
+
 		this.textures[fps] = pixels
 
         this.dispatcher.dispatch("VIDEO_SNAP_PROGRESS",fps/this.totalFps)
