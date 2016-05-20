@@ -210,7 +210,7 @@ var data = {
 			},
 			{
 				id:2,
-				type:"photo",
+				type:"video",
 				subtitle: "Tartaruga Truck",
 				subtitle_fsize:'14px',
 				title:"LIGHT CLUSTER",
@@ -220,7 +220,7 @@ var data = {
 				copy: "This powerful light cluster enables the Turtles to temporarily blind their enemies.",
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
-				content:"img/hotspot_gif/hotspot_02.gif",
+				content:"iUoYH5GrDoc",
 			},
 			{
 				id:3,
@@ -290,7 +290,7 @@ var data = {
 				copy: "The Italian word for “Turtle” paired with the word “Brothers” is proudly displayed on each side of the truck, allowing the Turtles to venture out into the city under the pseudonym of a family business.",
 				copy_fsize_mob:'16px',
 				copy_fsize_desk:'18px',
-				content:"img/hotspot_gif/hotspot_08.gif",
+				content:"img/hotspot_gif/hotspot_07.gif",
 			},
 			{
 				id:8,
