@@ -28,8 +28,11 @@ var app ={
 
 
 	initPreload : function(){
+		// CHECK WEBGL VIDEO TEXTURE SUPPORT
+		if((Detectizr.browser.name === "edge") || (Detectizr.browser.name === "ie")) THREE.noVideoTextureSupport = true;
+
 		// edit the manifest depending on devices
-		app.editManifest();
+	   if(Detectizr.device.type != "desktop")	app.editManifest();
 		// start Assetmanager
 		app.preloader = new AssetManager( settings.manifest);
 		// wait for preloader to finish loading all assets
@@ -193,6 +196,7 @@ var app ={
 	FUNCTIONS
 	--------------------------------------------------*/
 	editManifest : function() {
+	//	settings.manifest.manifest = settings.manifest.manifestMobile
 		var size = "";
 		var type = "";
 		if(Detectizr.device.type === "desktop"){
@@ -210,21 +214,22 @@ var app ={
 			type = ".mp4";
 		}
 
-		//settings.manifest.manifest[0].src += size + type;
-		//settings.manifest.manifest[1].src += size + ".mp4";
-		if((Detectizr.browser.name === "edge") || (Detectizr.browser.name === "ie")) THREE.noVideoTextureSupport = true;
-
+		settings.manifest.manifest[0].src += size + type;
+		settings.manifest.manifest[1].src += size + ".mp4";
 	},
 	
 	initTruck : function(){
 		console.log("init truck");
-		app.truck = new TruckDesktop(settings.videoData,app.container);
-		//app.truck.src = app.preloader.getAsset("video360").src;
+		if(Detectizr.device.type != "desktop") {
+			app.truck = new Truck(settings.videoData,app.container);
+			app.truck.src = app.preloader.getAsset("video360").src;
+		}else{
+			app.truck = new TruckDesktop(settings.videoData,app.container);
+		}
 		app.truck.type = settings.manifest.manifest[0].type;
 
 		app.truck.dispatcher.addEventlistener("VIDEO_READY",app.onVideoReady);
 		app.truck.dispatcher.addEventlistener("ANIMATION_COMPLETE",app.onExteriorAnimationDone);
-
 		app.truck.init();
 	},
 	
@@ -320,7 +325,7 @@ var app ={
 			if(settings.debug) app.stats.update();
 				if(app.state === 0){
 					app.truck.render();
-					app.hotspots.render(app.truck.info.time);
+					app.hotspots.render((Detectizr.device.type === "desktop") ? app.truck.info.time : app.truck.video.currentTime);
 				}else{
 					app.interior.render();
 				}

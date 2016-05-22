@@ -14,6 +14,7 @@ Truck = function(info,container) {
 	this.videoAnimation = false;
 	this.dispatcher = new Dispatcher();
 	this.currentHotspotData = ""; //USE TO STORE HOTSPOT DATA WHEN AN ANIMATION IS TRIGGERED
+	this.updating = true; //update hotspots
 };
 
 Truck.prototype = {
@@ -354,6 +355,7 @@ Truck.prototype = {
 
 		//////////////////////////////////////////
 		//TRUCK ROTATION NO ANIMS
+	
 		if(this.info.time < 0){
 			this.info.time = this.info.duration;
 			TweenMax.set("#minimap-truck",{rotation:360});
@@ -371,6 +373,7 @@ Truck.prototype = {
 				return;
 			}
 			this.video.currentTime = this.info.time;
+			console.log(this.video.currentTime)
 			this.renderer.render(this.scene, this.camera);
 		}
 

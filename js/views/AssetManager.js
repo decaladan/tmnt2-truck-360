@@ -22,7 +22,7 @@ AssetManager.prototype = {
 		if(this.view){
 			this.view = new PreloadView();
 			this.view.dispatcher.addEventlistener("INTRO_DONE_EVENT",this.startLoad.bind(this));
-			//this.view.dispatcher.addEventlistener("OUTRO_DONE_EVENT",this.onOutroDone.bind(this));
+			if(Detectizr.device.type != "desktop") this.view.dispatcher.addEventlistener("OUTRO_DONE_EVENT",this.onOutroDone.bind(this));
 			this.view.init();
 		}
 		else{
@@ -67,13 +67,13 @@ AssetManager.prototype = {
 	
 	onProgress:function(){
 		if(this.view){
-			//this.view.updateProgress(this.preload.progress * 100);
+			if(Detectizr.device.type != "desktop") this.view.updateProgress(this.preload.progress * 100);
 		}
 	},
 
 	onComplete:function(){
 		if(this.view && !this.error){
-			//this.view.outro();
+			if(Detectizr.device.type != "desktop") this.view.outro();
 		}
 	},
 
@@ -88,7 +88,7 @@ AssetManager.prototype = {
 		this.preload.loadManifest(this.manifest);
 		this.bindEvents();
 		this.preload.setMaxConnections(this.maxConections);
-		this.startSnap()
+		if(Detectizr.device.type === "desktop") this.startSnap()
 	},
 	
 	startSnap : function(){

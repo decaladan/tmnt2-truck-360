@@ -130,7 +130,12 @@ TruckDesktop.prototype = {
 			}
 		}
 		else{
-			this.animatingTo = false;
+			if(!this.animatingTo){
+				this.unBindEvents();
+				this.showAnimation();
+
+			} 
+			else this.animatingTo = false;
 		}
 	},
 
@@ -346,6 +351,8 @@ TruckDesktop.prototype = {
 
 		//////////////////////////////////////////
 		//TRUCK ROTATION NO ANIMS
+		//	this.cameraHover();
+
 		if(this.info.time < 0){
 			this.info.time = this.info.duration;
 			TweenMax.set("#minimap-truck",{rotation:360});
@@ -372,6 +379,11 @@ TruckDesktop.prototype = {
 		}
 
 		
+	},
+	cameraHover : function (){
+		this.cameraHoverCounter += 0.01;
+		//this.camera.position.x = (2 * Math.sin(this.cameraHoverCounter));
+		this.camera.position.z = this.info.cameraDistance + (1 + (1 * Math.cos(this.cameraHoverCounter)));
 	}
 
 };

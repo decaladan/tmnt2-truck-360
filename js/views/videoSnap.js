@@ -9,7 +9,7 @@ videoSnap = function(src,duration,snapSpeed,videoWidth,videoHeight,videoFps) {
 	this.videoHeight = videoHeight;
 	this.snapSpeed = snapSpeed;
 	this.shadowCanvas,this.interval,this.shadowContext,this.video,this.videoPlaying,this.frame,this.now,this.delta,this.then;
-    this.counter=0;
+    this.counter = 0;
     this.textures = [];
 	this.dispatcher = new Dispatcher();
 };
@@ -44,16 +44,7 @@ videoSnap.prototype = {
 	--------------------------------------------------*/
 	onVideoEnded : function(){
 		window.cancelAnimationFrame(this.loop);
-		//alert(this.textures.length)
-		console.log(this.textures.length)
-		//this.createImages();
 		this.dispatcher.dispatch("VIDEO_SNAP_COMPLETE");
-
-		//this.dispose();
-		//document.body.appendChild(this.shadowCanvas);
-		//this.shadowContext.fillRect(0, 0, this.videoWidth, this.videoHeight);
-		//this.shadowContext.putImageData(this.textures[20], 0, 0);
-		//console.log(this.textures.length)
 	},
 	
 	onVideoCanPlay : function (){
@@ -61,7 +52,7 @@ videoSnap.prototype = {
 		this.video.play();
 		this.render();
 	},
-
+	
 	/*--------------------------------------------------*/
 
 	
@@ -71,7 +62,7 @@ videoSnap.prototype = {
 	----------------------------------------------------*/
 	initArray : function(){
 		var totalFps = this.duration * this.videoFps;
-		for(var i=0;i<totalFps;i++){
+		for(var i = 0; i < totalFps; i++){
 			this.textures.push(null);
 		}
 	},
@@ -79,7 +70,7 @@ videoSnap.prototype = {
 	initFps : function() {
 		this.now = 0;
         this.then = Date.now();
-        this.interval = 1000/this.fps;
+        this.interval = 1000 / this.fps;
         this.delta = 0;
 	},
 
@@ -112,15 +103,15 @@ videoSnap.prototype = {
 
 		this.textures[fps] = pixels
 
-        this.dispatcher.dispatch("VIDEO_SNAP_PROGRESS",fps/this.totalFps)
+        this.dispatcher.dispatch("VIDEO_SNAP_PROGRESS",fps/this.totalFps);
         this.counter++;
     },
 
 	createImages : function(){
 		var neo= []
-		for(var i =0;i<this.textures.length;i++){
+		for(var i =0; i < this.textures.length; i++){
 			var image = new Image();
-			this.shadowContext.putImageData(this.textures[i],0,0);
+			this.shadowContext.putImageData(this.textures[i], 0, 0);
 			image.src = this.shadowCanvas.toDataURL("image/png");
 			neo.push(image);
 		}
@@ -145,13 +136,4 @@ videoSnap.prototype = {
 	}
 
 	/*--------------------------------------------------*/
-};
-
-Function.prototype.bind = function(scope) {
-	var _function = this;
-
-	return function() {
-		return _function.apply(scope, arguments);
-	};
-
 };

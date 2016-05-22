@@ -23,7 +23,8 @@ var settings = {
 	manifest : {
 		path : "",
 		manifest: [
-
+				{id : "video360", src : "vid/360VIDEO"},
+				{id : "interior", src : "vid/tmnt_interior"},
 				{id : "manhole", src : "vid/manhole.mp4"},
 				{id : "numchucks", src : "vid/arms.mp4"},
 				{id : "exhaust", src : "vid/exhaust.mp4"},
@@ -67,7 +68,7 @@ var settings = {
 		direction : 0,
 		duration : 30.05,
 		time : 0,
-		speed : 0.3,
+		speed : 0.6,
 		fps : 24,
 		meshSize : 100,
  		cameraDistance : 100,
