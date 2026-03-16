@@ -23,8 +23,8 @@ var settings = {
 	manifest : {
 		path : "",
 		manifest: [
-				{id : "video360", src : "vid/360VIDEO"},
-				{id : "interior", src : "vid/tmnt_interior"},
+				{id : "video360", src : "vid/360.mp4"},
+				{id : "interior", src : "vid/tmnt_interior_720.mp4"},
 				{id : "manhole", src : "vid/manhole.mp4"},
 				{id : "numchucks", src : "vid/arms.mp4"},
 				{id : "exhaust", src : "vid/exhaust.mp4"},

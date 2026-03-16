@@ -14,6 +14,8 @@ TruckDesktop = function(info,container) {
 	this.videoAnimation = false;
 	this.dispatcher = new Dispatcher();
 	this.currentHotspotData = ""; //USE TO STORE HOTSPOT DATA WHEN AN ANIMATION IS TRIGGERED
+	this.velocity = 0;
+	this.decayTween = null;
 };
 
 TruckDesktop.prototype = {
@@ -155,22 +157,42 @@ TruckDesktop.prototype = {
 		this.container.classList.add("container-drag");
 		this.mouseDown = true;
 		this.canPlay = true;
-		if(this.stopTween){
-			this.stopTween.kill();
+		this.velocity = 0;
+		this.mouse.lastX = (Detectizr.device.type == "desktop" ? event.clientX : event.targetTouches[0].pageX);
+		if(this.decayTween){
+			this.decayTween.kill();
+		}
+		if(this.timeTween){
+			this.timeTween.kill();
 		}
 	},
 
 	onMouseUp:function(event){
 		this.mouseDown = false;
 		this.container.classList.remove("container-drag");
+		// inertia: decay the velocity smoothly to zero
+		if(Math.abs(this.velocity) > 0.005){
+			var self = this;
+			this.decayTween = TweenMax.to(self, 1.2, {
+				velocity: 0,
+				ease: Power3.easeOut,
+				onUpdate: function(){
+					self.info.time += self.velocity;
+				}
+			});
+		}
 	},
 
 
 	onMouseMove:function(event){
 		event.preventDefault();
 		if(this.mouseDown){
-			this.mouse.x = ((Detectizr.device.type == "desktop" ? event.clientX :event.targetTouches[0].pageX) / window.innerWidth );
-			this.setVideoDirection();
+			var currentX = (Detectizr.device.type == "desktop" ? event.clientX : event.targetTouches[0].pageX);
+			var dx = (currentX - this.mouse.lastX) / window.innerWidth;
+			this.mouse.lastX = currentX;
+			// velocity based on actual drag distance, scaled by sensitivity
+			this.velocity = -dx * 12;
+			this.info.time += this.velocity;
 		}
 	},
 
@@ -190,7 +212,8 @@ TruckDesktop.prototype = {
 		this.calculateVisibleRegion();
 		this.videoAnimation = true;
 		//app.soundManager.play(this.currentHotspotData.sound);
-		( (THREE.noVideoTextureSupport) ? this.animationPlane.material.map.video.play(): this.animationPlane.material.map.image.play() )
+		var v = (THREE.noVideoTextureSupport) ? this.animationPlane.material.map.video : this.animationPlane.material.map.image;
+		var p = v.play(); if (p !== undefined) p.catch(function(e){ console.log('animation autoplay prevented'); });
 	},
 
 	onAnimationVideoEnded : function(){
@@ -367,13 +390,14 @@ TruckDesktop.prototype = {
 		TweenMax.set("#minimap-truck",{rotation:angle})
 		if(this.canPlay){
 			var pos = Math.round(this.info.time*24)
-			 if((app.preloader.textures[pos]!=null)&&(this.dataTexture.image.data != app.preloader.textures[pos])){
-			 	this.dataTexture.image.data = app.preloader.textures[pos];
-			 	this.dataTexture.needsUpdate = true
-			 	this.updating = true;
-			}else{
-				this.updating = false;
-				return
+			if(pos < 0) pos = 0;
+			if(pos >= app.preloader.textures.length) pos = app.preloader.textures.length - 1;
+			if(app.preloader.textures[pos]!=null){
+				if(this.dataTexture.image.data != app.preloader.textures[pos]){
+					this.dataTexture.image.data = app.preloader.textures[pos];
+					this.dataTexture.needsUpdate = true;
+					this.updating = true;
+				}
 			}
 			this.renderer.render(this.scene, this.camera);
 		}

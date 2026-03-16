@@ -215,7 +215,7 @@ var app ={
 		}
 
 		settings.manifest.manifest[0].src += size + type;
-		settings.manifest.manifest[1].src += size + ".mp4";
+		// interior now has full path in settings, no need to append
 	},
 	
 	initTruck : function(){

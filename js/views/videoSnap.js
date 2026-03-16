@@ -49,7 +49,10 @@ videoSnap.prototype = {
 	
 	onVideoCanPlay : function (){
 		this.video.playbackRate = this.snapSpeed;
-		this.video.play();
+		var p = this.video.play();
+		if (p !== undefined) {
+			p.catch(function(e){ console.log('videoSnap autoplay prevented'); });
+		}
 		this.render();
 	},
 	
@@ -78,11 +81,13 @@ videoSnap.prototype = {
 		this.shadowCanvas = document.createElement('canvas');
         this.shadowCanvas.width  = this.videoWidth;
         this.shadowCanvas.height = this.videoHeight;
-       	this.shadowContext = this.shadowCanvas.getContext('2d');
+       	this.shadowContext = this.shadowCanvas.getContext('2d', { willReadFrequently: true });
 	},
 
 	initShadowVideo : function() {
 		this.video = document.createElement("video");
+		this.video.muted = true;
+		this.video.setAttribute('playsinline', '');
 		this.video.onended = this.onVideoEnded.bind(this);
 		this.video.oncanplay = this.onVideoCanPlay.bind(this);
 		var source = document.createElement("source");

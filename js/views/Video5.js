@@ -61,6 +61,10 @@ Video5.prototype = {
 	addVideo:function(){
 		this.video = document.createElement("video");
 		this.video.preload = true;
+		this.video.muted = true;
+		this.video.setAttribute('playsinline', '');
+		this.video.setAttribute('webkit-playsinline', '');
+		this.video.crossOrigin = 'anonymous';
 		this.video.onloadeddata = this.onVideoReady.bind(this);
 		this.video.onended = this.onVideoEnded.bind(this);
 		this.video.appendChild(this.addSource(this.src,this.type));
@@ -91,7 +95,10 @@ Video5.prototype = {
 	
 	videoHack:function(){
 		if(Detectizr.device.type != "desktop"){
-			this.video.play();
+			var p = this.video.play();
+			if (p !== undefined) {
+				p.catch(function(e){ console.log('autoplay prevented, waiting for interaction'); });
+			}
 			if(Detectizr.device.model == "iphone"){
 				this.video.pause();
 				this.video.currentTime = 0;
@@ -100,7 +107,7 @@ Video5.prototype = {
 				this.video.pause();
 				this.video.currentTime = 0.3;
 				}.bind(this));
-				
+
 			}
 		}
 	},
